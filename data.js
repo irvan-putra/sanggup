@@ -360,6 +360,7 @@ window.SANGGUP_TRACKS = [
         practice:
           "Do a ten-minute capture: write down everything on your mind, real or fictional, without organizing. Then take three items and write the next concrete action for each, starting with a verb. Finish by scheduling one weekly review moment.",
         tools: [
+          { label: "tindak web", url: "https://vanipy.com/tindak/", note: "tasks stay in this browser: no Android or DeltaChat sync, no alerts" },
         ],
       },
       {
