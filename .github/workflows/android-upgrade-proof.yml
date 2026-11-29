@@ -1,9 +1,9 @@
 name: Sanggup upgrade progress-retention proof
 
-# Scoped synthetic upgrade test: install the actual published OLD test APK,
+# Scoped synthetic upgrade test: install the exact archived OLD test APK,
 # seed synthetic learner progress through the real UI (done stages across a
-# merged path plus a pending sign-off request), update in place to the actual
-# published NEW APK under the same signer, then verify the seeded progress and
+# merged path plus a pending sign-off request), update in place to the exact
+# archived NEW APK under the same signer, then verify the seeded progress and
 # the pending request survive. Artifacts carry screenshots and UI dumps for
 # visual inspection. This proves in-place-update retention for the seeded
 # shape; it does not exercise every path or a physical phone.
@@ -12,12 +12,22 @@ on:
   workflow_dispatch:
     inputs:
       old_tag:
-        description: Published tag to upgrade from
-        default: v0.1.4
+        description: Version tag of the archived OLD APK
         required: true
       new_tag:
-        description: Published tag to upgrade to
-        default: v0.2.0
+        description: Version tag of the archived NEW APK
+        required: true
+      old_apk_url:
+        description: HTTPS archived OLD APK URL
+        required: true
+      old_apk_sha256:
+        description: Exact OLD APK SHA-256
+        required: true
+      new_apk_url:
+        description: HTTPS archived NEW APK URL
+        required: true
+      new_apk_sha256:
+        description: Exact NEW APK SHA-256
         required: true
 
 permissions:
@@ -29,14 +39,22 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - name: Download both published test APKs
+      - name: Fetch archived OLD fixture
         env:
-          GH_TOKEN: ${{ github.token }}
+          FIXTURE_URL: ${{ inputs.old_apk_url }}
+          FIXTURE_SHA256: ${{ inputs.old_apk_sha256 }}
+          OLD_TAG: ${{ inputs.old_tag }}
         run: |
-          set -euo pipefail
-          gh release download "${{ inputs.old_tag }}" --repo "${{ github.repository }}" --pattern "sanggup-${{ inputs.old_tag }}.apk" --dir dist
-          gh release download "${{ inputs.new_tag }}" --repo "${{ github.repository }}" --pattern "sanggup-${{ inputs.new_tag }}.apk" --dir dist
-          ls -la dist
+          [[ "$OLD_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Invalid old version tag'; exit 1; }
+          python3 ci/fetch_archived_apk.py "dist/sanggup-$OLD_TAG.apk"
+      - name: Fetch archived NEW fixture
+        env:
+          FIXTURE_URL: ${{ inputs.new_apk_url }}
+          FIXTURE_SHA256: ${{ inputs.new_apk_sha256 }}
+          NEW_TAG: ${{ inputs.new_tag }}
+        run: |
+          [[ "$NEW_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Invalid new version tag'; exit 1; }
+          python3 ci/fetch_archived_apk.py "dist/sanggup-$NEW_TAG.apk"
       - name: Both APKs carry the same signing certificate
         run: |
           set -euo pipefail
