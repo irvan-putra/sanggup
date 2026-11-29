@@ -74,6 +74,6 @@ Signed with the Sanggup release key. Certificate SHA-256:
 
 `C22B004F08852CDB330BCF3A5D899FA0E1CD14FA2D3D5E1A44D15DC7EFBB7C23`
 
-The attached `.sha256` file records the APK checksum. Future releases must preserve this signing identity to update this installation. The signing key is stored in encrypted repository secrets, not in source control.
+Future releases must preserve this signing identity to update this installation. The signing key is stored in encrypted repository secrets, not in source control.
 
 Source is available in this repository under AGPL-3.0. See `docs/mascot-similarity.md` for the limited mascot review, which is not legal clearance.

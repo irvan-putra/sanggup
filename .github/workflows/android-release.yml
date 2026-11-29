@@ -50,7 +50,6 @@ jobs:
           grep -q "package: name='com.vanipy.sanggup' versionCode='10' versionName='0.2.4'" /tmp/badging.txt
           grep -q "sdkVersion:'26'" /tmp/badging.txt
           ! grep -q 'uses-permission:' /tmp/badging.txt
-          sha256sum sanggup-v0.2.4.apk > sanggup-v0.2.4.apk.sha256
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -82,7 +81,6 @@ jobs:
           name: candidate-apk
           path: |
             sanggup-v0.2.4.apk
-            sanggup-v0.2.4.apk.sha256
           retention-days: 1
 
   candidate-bytes:
@@ -107,7 +105,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.2.4 dist/sanggup-v0.2.4.apk dist/sanggup-v0.2.4.apk.sha256 --title 'Sanggup 0.2.4 test' --notes-file android/TEST-RELEASE.md --prerelease --target "$GITHUB_SHA"
+          gh release create v0.2.4 dist/sanggup-v0.2.4.apk --title 'Sanggup 0.2.4 test' --notes-file android/TEST-RELEASE.md --prerelease --target "$GITHUB_SHA"
 
   verify:
     # post-publish: verifies the live release (tag, APK name, checksum,
