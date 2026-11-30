@@ -2954,6 +2954,7 @@ window.SANGGUP_TRACKS = [
       { label: "Kaji: five conflict modes, explained", url: "https://vanipy.com/kaji/conflict-modes/" },
       { label: "Wikipedia: DARVO", url: "https://en.wikipedia.org/wiki/DARVO" },
       { label: "Kaji: DARVO, explained", url: "https://vanipy.com/kaji/darvo/" },
+      { label: "Kaji: Ali Abdaal's 8-step business roadmap, read (one creator's advice, unverified)", url: "https://vanipy.com/kaji/start-a-business/" },
     ],
     stages: [
       {
@@ -3000,6 +3001,42 @@ window.SANGGUP_TRACKS = [
           "Clients buy evidence. A small portfolio of two or three real examples outperforms a long CV, because it shows the actual deliverable they would receive. Structure each example as a STAR story: the Situation, the Task you owned, the Action you took and the Result. Shared skill: the STAR structure is also practiced in <a href='#branding/br4'>Branding and creator</a> and elsewhere in this Career path.",
         practice:
           "Put two or three examples of real work in one shareable place: a profile, a public repo list or a single page. If you have no client work yet, make one small sample project and label it as a sample.",
+      },
+      {
+        id: "fr7",
+        kind: "practice",
+        title: "Choose between ideas: like it, can help, will pay",
+        lesson:
+          "If you have two or three service ideas, one quick filter is three yes/no questions: do I like helping these people, can I actually help them, and will they be happy to pay? An idea that gets three yeses is worth testing. This comes from one creator's advice (see the Kaji explainer, where it is marked as unverified), so treat it as a way to decide, not as proof.",
+        practice:
+          "Write your two or three ideas down and answer the three questions for each, honestly. Pick the one with the most yeses, and note which answer you are least sure about.",
+      },
+      {
+        id: "fr8",
+        kind: "practice",
+        title: "Talk to about 30 people before you commit",
+        lesson:
+          "Before building anything, talk to people who could have the problem. A common rule of thumb is about 30 conversations. You are listening for how they describe the problem now, what they have tried and what it costs them, not pitching. The number is a rule of thumb from the Kaji explainer, not a tested threshold.",
+        practice:
+          "Make a list of 30 people or places where your possible clients are. Talk to five this week and write down, in their words, the problem and what they do about it today.",
+      },
+      {
+        id: "fr9",
+        kind: "practice",
+        title: "Sell before you build: a small paid pre-order",
+        lesson:
+          "Words are cheap, money is not. A small paid pre-order from people you know is a stronger test than a compliment. Only take money for something you can really deliver, say clearly what and when, and check the rules where you live (for food or regulated services this is not covered here). Do not copy price targets from videos made for other countries; set a price that fits your clients.",
+        practice:
+          "Offer one small, specific thing to three people you know, with a date and a price, and ask whether they would pay for it. Write down who said yes, who said no and what they said.",
+      },
+      {
+        id: "fr10",
+        kind: "practice",
+        title: "Run a three-month test",
+        lesson:
+          "Give one idea a fixed trial instead of drifting between ideas: three months, one clear success mark such as one paying customer, and a date to review. At the review you keep, change or stop on purpose. The three-month window is one creator's suggestion, not a rule.",
+        practice:
+          "Write your idea, your success mark and your review date on one line. Put the review date in your calendar.",
       },
       {
         id: "ca3",
