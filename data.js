@@ -3039,6 +3039,15 @@ window.SANGGUP_TRACKS = [
           "Write your idea, your success mark and your review date on one line. Put the review date in your calendar.",
       },
       {
+        id: "fr11",
+        kind: "practice",
+        title: "When they say 'let me think about it'",
+        lesson:
+          "A prospect who wants time to think often goes quiet. One approach from the Kaji explainer (a summary of Step 7 of one creator's video, second-hand and unchecked): book the next meeting before the current one ends, so the decision has a date. For a larger commitment, move forward as if it is a yes, collect what you need to start, and give a clear call-off deadline, such as 5 p.m. tomorrow. Only start work or take money in a way that is fair to them and legal where you live, and respect a no.",
+        practice:
+          "Write two sentences you could say at the end of a consultation: one that books the follow-up meeting right then, and one that offers a clear deadline to call it off. Say both aloud once, then use them in your next real conversation.",
+      },
+      {
         id: "ca3",
         kind: "practice",
         title: "Practice the interview",
