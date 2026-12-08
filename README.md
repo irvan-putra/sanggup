@@ -47,6 +47,10 @@ Indonesian licence path and how to find proper instruction only. For skills
 like swimming and driving the model is: preparation and reflection in the app, practical milestones with real
 instruction. No quiz will ever claim someone is safe to swim or drive.
 
+Scope: Sanggup holds tutorials only - guided, hands-on exercises. How-to
+guides, reference and explanations live in [Kaji](https://vanipy.com/kaji/),
+and exercises link to the Kaji reading rather than duplicating it.
+
 ## Prototype scope
 
 - Static site, no build step, no dependencies, no server.
