@@ -56,6 +56,10 @@ instruction. No quiz will ever claim someone is safe to swim or drive.
 - Not built yet: accounts, instructor dashboards across students, streaks,
   content for the planned tracks.
 
+## Roadmap ideas
+
+- **Continue-learning pill (idea).** Sanggup is mostly reading: each stage is a short written lesson you read and then log. While a lesson is open on Android, show it as an Android 16 Live Update (promoted ongoing notification) in the style of a "continue reading" pill: the skill and stage title as the status-bar chip, Sang as the icon, and one action to jump back into that stage. It would exist only while a lesson is actually open or paused mid-read, and clear when the stage is logged or closed. Below Android 16 it degrades to a normal ongoing notification. It must be tied to that real reading session, not used as a reminder or streak nudge. Open question: what counts as "reading in progress" is not settled, because the app has no per-stage reading position yet (only self-logged practice and a streak). From the [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/) note. Nothing built.
+
 ## License
 
 AGPL-3.0. See [LICENSE](LICENSE).
