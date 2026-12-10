@@ -28,6 +28,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Check this version's notes file exists
+        # fail before the build, not after it: every release needs its own
+        # android/release-notes/<version>.md and never borrows another version's notes
+        run: |
+          test -s android/release-notes/0.2.4.md || { echo "missing android/release-notes/0.2.4.md: write this version's notes before releasing"; exit 1; }
       - name: Test and build release
         working-directory: android
         run: gradle --no-daemon testDebugUnitTest assembleRelease
@@ -98,14 +103,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4   # notes-file lives in the repo
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: android/release-notes
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with: { name: candidate-apk, path: dist }
       - name: Publish test prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.2.4 dist/sanggup-v0.2.4.apk --title 'Sanggup 0.2.4 test' --notes-file android/TEST-RELEASE.md --prerelease --target "$GITHUB_SHA"
+          # Body = this version's own notes file only. Older versions are never
+          # repeated here, and there is no shared or accumulated fallback: a
+          # missing notes file stops the release. Bump this path with the version.
+          NOTESFILE="android/release-notes/0.2.4.md"
+          [ -s "$NOTESFILE" ] || { echo "missing $NOTESFILE: write this version's notes first"; exit 1; }
+          gh release create v0.2.4 dist/sanggup-v0.2.4.apk --title 'Sanggup 0.2.4 test' --notes-file "$NOTESFILE" --prerelease --target "$GITHUB_SHA"
 
   verify:
     # post-publish: verifies the live release (tag, APK name, checksum,
