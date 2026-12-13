@@ -195,21 +195,34 @@ function setRole(role) {
   else renderTracks();
 }
 
+// The view lives in the address: #map, #teach, #<skill>, and nothing for home.
+// The hash never reloads the page, so ?edit stays in the query and the editor
+// keeps its state; ?edit on its own means the map, and boot settles it there.
 $("map-btn").addEventListener("click", () => {
-  mapOpen = true;
-  currentTrack = null; // leave any open path: the map replaces it
-  if (location.hash) location.hash = "";
-  setRole("learner");
-  renderTracks();
-  const el = $("skill-map");
-  if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+  if (location.hash === "#map") {
+    mapOpen = true;
+    currentTrack = null;
+    setRole("learner");
+    return;
+  }
+  location.hash = "map";
 });
 
 $("role-learner").addEventListener("click", () => {
+  if (location.hash === "#teach") {
+    location.hash = "";
+    return;
+  }
   mapOpen = false;
   setRole("learner");
 });
-$("role-teacher").addEventListener("click", () => setRole("teacher"));
+$("role-teacher").addEventListener("click", () => {
+  if (location.hash === "" || location.hash === "#map") {
+    location.hash = "teach";
+    return;
+  }
+  setRole("teacher");
+});
 
 // ---------- learner: skill map ----------
 
@@ -1118,10 +1131,26 @@ function applyRoute() {
   const slash = raw.indexOf("/");
   const id = slash === -1 ? raw : raw.slice(0, slash);
   const stageId = slash === -1 ? "" : raw.slice(slash + 1);
+  if (id === "map") {
+    mapOpen = true;
+    currentTrack = null;
+    setRole("learner");
+    const el = $("skill-map");
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+    return;
+  }
+  if (id === "teach") {
+    mapOpen = false;
+    currentTrack = null;
+    setRole("teacher");
+    return;
+  }
   if (!id) {
+    mapOpen = false;
     renderTracks();
     return;
   }
+  mapOpen = false;
   const alias = { career: "work", clientwork: "work", firstaid: "disaster", languages: "language", presenting: "speaking" };
   const track = (window.SANGGUP_TRACKS || []).find(
     (t) => t.id === (alias[id] || id) && t.status !== "planned"
@@ -1156,6 +1185,10 @@ window.addEventListener("hashchange", applyRoute);
 
 // ---------- boot ----------
 
+// ?edit is the map in edit mode, so the address says so without a second entry
+if (/[?&]edit(&|=|$)/.test(location.search) && !location.hash) {
+  history.replaceState(null, "", location.pathname + location.search + "#map");
+}
 setRole("learner");
 applyRoute();
 
