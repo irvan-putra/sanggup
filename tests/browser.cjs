@@ -393,6 +393,39 @@ async function openTile(page,name){
  assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
  assert.equal(land.statsText, '', 'the map still explains its own numbers under the picture');
 
+ // map edit mode is behind ?edit and changes nothing by default
+ await page.goto(url);
+ await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
+ await page.goto(url + '/?edit');
+ await page.waitForTimeout(900);
+ assert.equal(await page.locator('.map-edit').count(),1,'edit mode did not open');
+ assert.match(await page.locator('#me-stats').innerText(),/Overlaps \d+ · straight-line crossings \d+ · wires through a tile \d+/);
+ const outText = await page.locator('#me-out').inputValue();
+ assert.equal(outText.split('\n').length,25,'the FIXED table should have one line per skill');
+ assert.match(outText,/^  '[^']+': \[\d+, \d+\],$/m);
+ // drag the tile through the same pointer path the browser uses
+ const movedText = await page.evaluate(async () => {
+  const tile = document.querySelector('.map-node-net[aria-label^="Swimming:"]');
+  const net = document.getElementById('map-net');
+  const r = net.getBoundingClientRect();
+  const box = tile.getBoundingClientRect();
+  const opts = (x, y) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true });
+  tile.dispatchEvent(new PointerEvent('pointerdown', opts(box.x + box.width / 2, box.y + box.height / 2)));
+  net.dispatchEvent(new PointerEvent('pointermove', opts(r.x + r.width * 0.25, r.y + r.height * 0.8)));
+  net.dispatchEvent(new PointerEvent('pointerup', opts(r.x + r.width * 0.25, r.y + r.height * 0.8)));
+  await new Promise((res) => setTimeout(res, 200));
+  return document.getElementById('me-out').value;
+ });
+ assert.notEqual(movedText, outText, 'the table did not follow the drag');
+ assert.match(movedText, /'Swimming': \[\d+, \d+\]/);
+ await page.reload();
+ await page.waitForTimeout(900);
+ assert.equal(await page.locator('#me-out').inputValue(), movedText, 'the arrangement did not survive a reload');
+ await page.locator('#me-reset').click();
+ await page.waitForTimeout(300);
+ assert.equal(await page.locator('#me-out').inputValue(), outText, 'reset did not restore the committed layout');
+ await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
+
  // the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
  assert.equal(await page.locator('.map-joint').count(),22);
