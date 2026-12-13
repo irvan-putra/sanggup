@@ -180,6 +180,11 @@ const $ = (id) => document.getElementById(id);
 const learnerView = $("learner-view");
 const teacherView = $("teacher-view");
 
+// Home is the list of paths. The map is its own view, opened by the Map tab:
+// it is a thing to sit with, not a banner above the list, so nothing of it is
+// drawn on home.
+let mapOpen = false;
+
 function setRole(role) {
   learnerView.hidden = role !== "learner";
   teacherView.hidden = role !== "teacher";
@@ -187,18 +192,23 @@ function setRole(role) {
   $("role-teacher").classList.toggle("active", role === "teacher");
   if (role === "teacher") renderTeacher();
   else if (currentTrack) renderPath(currentTrack);
+  else renderTracks();
 }
 
 $("map-btn").addEventListener("click", () => {
-  setRole("learner");
+  mapOpen = true;
+  currentTrack = null; // leave any open path: the map replaces it
   if (location.hash) location.hash = "";
-  else renderTracks();
-  renderMap();
+  setRole("learner");
+  renderTracks();
   const el = $("skill-map");
   if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
 });
 
-$("role-learner").addEventListener("click", () => setRole("learner"));
+$("role-learner").addEventListener("click", () => {
+  mapOpen = false;
+  setRole("learner");
+});
 $("role-teacher").addEventListener("click", () => setRole("teacher"));
 
 // ---------- learner: skill map ----------
@@ -511,10 +521,12 @@ function renderTracks() {
   const wrap = $("track-list");
   wrap.innerHTML = "";
   $("path-view").hidden = true;
+  // the map view replaces the list rather than sitting above it
+  wrap.hidden = mapOpen;
   const mapSection = $("skill-map");
   if (mapSection) {
-    mapSection.hidden = false;
-    renderMap();
+    mapSection.hidden = !mapOpen;
+    if (mapOpen) renderMap();
   }
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
@@ -612,6 +624,7 @@ function renderPath(track) {
   currentTrack = track;
   $("track-list").innerHTML = "";
   $("path-view").hidden = false;
+  mapOpen = false;
   const mapSection = $("skill-map");
   if (mapSection) mapSection.hidden = true;
   $("path-title").textContent = track.title;
