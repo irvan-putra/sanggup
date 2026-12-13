@@ -390,8 +390,7 @@ async function openTile(page,name){
  assert.ok(land.dotDrift < 2, 'a joint dot sits ' + land.dotDrift + 'px from its routed spot');
  assert.ok(land.hereLeft !== null, 'the you-are-here marker is missing');
  assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
- assert.match(land.statsText, new RegExp('[Oo]f ' + land.stats.pairs + ' pairs of skills, ' + land.stats.tiedPairs + ' share a step'));
- assert.match(land.statsText, new RegExp('about ' + land.stats.meanTiedPx + 'px apart'));
+ assert.equal(land.statsText, '', 'the map still explains its own numbers under the picture');
 
  // the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
