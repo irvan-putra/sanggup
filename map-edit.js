@@ -25,7 +25,10 @@
 
   const committed = {};
   for (const [name, s] of Object.entries(L.skills)) committed[name] = [s.at[0], s.at[1]];
+  const committedDots = {};
+  for (const [id, at] of Object.entries((E && E.dots) || {})) committedDots[id] = [at[0], at[1]];
   let pos = load();
+  let dotPos = loadDots();
 
   function load() {
     try {
@@ -40,6 +43,19 @@
   }
   const save = () => localStorage.setItem(KEY, JSON.stringify(pos));
 
+  function loadDots() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY + '-dots') || 'null');
+      if (raw && typeof raw === 'object') {
+        const out = {};
+        for (const [id, at] of Object.entries(committedDots)) out[id] = Array.isArray(raw[id]) ? raw[id] : at;
+        return out;
+      }
+    } catch {}
+    return { ...committedDots };
+  }
+  const saveDots = () => localStorage.setItem(KEY + '-dots', JSON.stringify(dotPos));
+
   const clampX = (x) => Math.min(BOX[0] - halfW, Math.max(halfW, x));
   const clampY = (y) => Math.min(BOX[1] - halfH, Math.max(halfH, y));
   const snap = (v) => Math.round(v / SNAP) * SNAP;
@@ -49,10 +65,14 @@
   panel.className = 'map-edit';
   panel.innerHTML =
     '<p class="map-edit-title">Map edit mode</p>' +
-    '<p class="map-edit-note">Drag a tile. It snaps to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
+    '<p class="map-edit-note">Drag a tile or a dot. Both snap to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
     '<p class="map-edit-stats" id="me-stats"></p>' +
     '<div class="map-edit-actions"><button type="button" id="me-reset" class="link-btn">Reset to the committed layout</button><button type="button" id="me-copy" class="role-btn">Copy FIXED table</button></div>' +
-    '<textarea id="me-out" class="map-edit-out" readonly spellcheck="false" aria-label="FIXED table for tools/landscape.mjs"></textarea>';
+    '<label class="map-edit-label" for="me-out">Tiles: FIXED for tools/landscape.mjs</label>' +
+    '<textarea id="me-out" class="map-edit-out" readonly spellcheck="false" aria-label="FIXED table for tools/landscape.mjs"></textarea>' +
+    '<div class="map-edit-actions"><button type="button" id="me-copy-dots" class="role-btn">Copy dots table</button></div>' +
+    '<label class="map-edit-label" for="me-dots">Dots: DOTS for tools/landscape-edges.mjs</label>' +
+    '<textarea id="me-dots" class="map-edit-out" readonly spellcheck="false" aria-label="DOTS table for tools/landscape-edges.mjs"></textarea>';
 
   function tiles() {
     return [...document.querySelectorAll('.map-node-net')].map((el) => ({
@@ -64,7 +84,7 @@
   function segments() {
     const out = [];
     for (const [id, joint] of Object.entries(L.joints)) {
-      const dot = (E && E.dots[id]) || null;
+      const dot = dotPos[id] || null;
       if (!dot) continue;
       for (const m of joint.members) {
         if (!pos[m]) continue;
@@ -110,6 +130,12 @@
     return { pairs, through, clashes };
   }
 
+  function dotsText() {
+    return Object.keys(committedDots)
+      .map((id) => "  '" + id + "': [" + dotPos[id][0] + ', ' + dotPos[id][1] + '],')
+      .join('\n');
+  }
+
   function fixedText() {
     return Object.keys(L.skills)
       .map((n) => "  '" + n + "': [" + pos[n][0] + ', ' + pos[n][1] + '],')
@@ -132,6 +158,15 @@
     }
     const out = document.getElementById('me-out');
     if (out) out.value = fixedText();
+    const dotsOut = document.getElementById('me-dots');
+    if (dotsOut) dotsOut.value = dotsText();
+    for (const btn of document.querySelectorAll('.map-joint')) {
+      const at = dotPos[btn.dataset.joint];
+      if (at) {
+        btn.style.left = (at[0] / BOX[0]) * 100 + '%';
+        btn.style.top = (at[1] / BOX[1]) * 100 + '%';
+      }
+    }
   }
 
   function straightWires() {
@@ -177,11 +212,19 @@
 
     let drag = null;
     net.addEventListener('pointerdown', (e) => {
+      const dotEl = e.target.closest('.map-joint');
+      if (dotEl) {
+        drag = { dot: dotEl.dataset.joint, el: dotEl };
+        try { dotEl.setPointerCapture(e.pointerId); } catch {}
+        dotEl.classList.add('map-dragging');
+        e.preventDefault();
+        return;
+      }
       const el = e.target.closest('.map-node-net');
       if (!el) return;
       const name = el.querySelector('.map-name').textContent.trim();
       drag = { name, el };
-      el.setPointerCapture(e.pointerId);
+      try { el.setPointerCapture(e.pointerId); } catch {}
       el.classList.add('map-dragging');
       e.preventDefault();
     });
@@ -190,15 +233,17 @@
       const r = net.getBoundingClientRect();
       const x = snap(clampX(((e.clientX - r.left) / r.width) * BOX[0]));
       const y = snap(clampY(((e.clientY - r.top) / r.height) * BOX[1]));
-      pos[drag.name] = [x, y];
+      if (drag.dot) dotPos[drag.dot] = [x, y];
+      else pos[drag.name] = [x, y];
       drag.el.style.left = (x / BOX[0]) * 100 + '%';
       drag.el.style.top = (y / BOX[1]) * 100 + '%';
     });
     const stop = () => {
       if (!drag) return;
       drag.el.classList.remove('map-dragging');
+      const wasDot = !!drag.dot;
       drag = null;
-      save();
+      if (wasDot) saveDots(); else save();
       straightWires();
       paint();
     };
@@ -207,9 +252,22 @@
 
     document.getElementById('me-reset').addEventListener('click', () => {
       pos = { ...committed };
+      dotPos = { ...committedDots };
       save();
+      saveDots();
       straightWires();
       paint();
+    });
+    document.getElementById('me-copy-dots').addEventListener('click', async () => {
+      const out = document.getElementById('me-dots');
+      out.value = dotsText();
+      try {
+        await navigator.clipboard.writeText(out.value);
+        document.getElementById('me-copy-dots').textContent = 'Copied';
+        setTimeout(() => (document.getElementById('me-copy-dots').textContent = 'Copy dots table'), 1500);
+      } catch {
+        out.select();
+      }
     });
     document.getElementById('me-copy').addEventListener('click', async () => {
       const out = document.getElementById('me-out');

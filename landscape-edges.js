@@ -19,6 +19,8 @@ window.SANGGUP_LANDSCAPE_EDGES = {
   "threats",
   "urgency"
  ],
+ "dotsHandPlaced": false,
+ "dotViolations": [],
  "labels": {
   "Cooking": {
    "x": 173.4,

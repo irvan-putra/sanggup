@@ -418,12 +418,33 @@ async function openTile(page,name){
  });
  assert.notEqual(movedText, outText, 'the table did not follow the drag');
  assert.match(movedText, /'Swimming': \[\d+, \d+\]/);
+ // dots drag the same way, and the counts follow the dragged dot
+ const dotMoved = await page.evaluate(async () => {
+  const dot = document.querySelector('.map-joint');
+  const net = document.getElementById('map-net');
+  const r = net.getBoundingClientRect();
+  const box = dot.getBoundingClientRect();
+  const before = document.getElementById('me-dots').value;
+  const statsBefore = document.getElementById('me-stats').textContent;
+  const o = (x, y) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 2, pointerType: 'touch', isPrimary: true });
+  dot.dispatchEvent(new PointerEvent('pointerdown', o(box.x + box.width / 2, box.y + box.height / 2)));
+  net.dispatchEvent(new PointerEvent('pointermove', o(r.x + r.width * 0.5, r.y + r.height * 0.3)));
+  net.dispatchEvent(new PointerEvent('pointerup', o(r.x + r.width * 0.5, r.y + r.height * 0.3)));
+  await new Promise((res) => setTimeout(res, 200));
+  return { before, after: document.getElementById('me-dots').value, statsBefore, statsAfter: document.getElementById('me-stats').textContent };
+ });
+ assert.notEqual(dotMoved.after, dotMoved.before, 'the dots table did not follow the dot drag');
+ assert.equal(dotMoved.after.split('\n').length, 22, 'the dots table should have one line per shared step');
+ assert.notEqual(dotMoved.statsAfter, dotMoved.statsBefore, 'the counts did not respond to the dot move');
+
  await page.reload();
  await page.waitForTimeout(900);
  assert.equal(await page.locator('#me-out').inputValue(), movedText, 'the arrangement did not survive a reload');
+ assert.equal(await page.locator('#me-dots').inputValue(), dotMoved.after, 'the dots did not survive a reload');
  await page.locator('#me-reset').click();
  await page.waitForTimeout(300);
  assert.equal(await page.locator('#me-out').inputValue(), outText, 'reset did not restore the committed layout');
+ assert.equal(await page.locator('#me-dots').inputValue(), dotMoved.before, 'reset did not restore the committed dots');
  await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
 
  // the map is one net: every path is on it, and nothing is left outside
