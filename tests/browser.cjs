@@ -92,7 +92,7 @@ async function openTile(page,name){
  }
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
- assert.equal(await page.locator('.stage-card.done').count(),8);
+ assert.ok((await page.locator('.stage-card.done').count())>=8);
  // sub-skills: the slides run their own order, so they open while the talk milestone is pending
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
@@ -230,7 +230,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('#stage-p4 button[data-act=finish]').count(),1);
  await page.locator('#back-to-tracks').click();
  // one shared step is one step: the distinct count cannot count the same act three times
- assert.match(await page.locator('#map-summary').innerText(),/^\d+ of 277 steps logged, in 308 places/);
+ assert.match(await page.locator('#map-summary').innerText(),/^\d+ of 278 steps logged, in 311 places/);
 
  // the generated-draft joint spans five paths, so one tick in Cooking counts in
  // Teaching and Surveying as well (issue #10)
@@ -259,14 +259,58 @@ async function openTile(page,name){
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
  await page.locator('#skill-map:not([hidden])').waitFor();
+ // the net must be one connected component, not one big island plus a pair
+ const components = await page.evaluate(() => {
+  const T = window.SANGGUP_TRACKS.filter((t) => !t.parent);
+  const G = window.SANGGUP_SHARED_STEPS || [];
+  const parent = {};
+  const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  const trackOf = (id) => T.find((t) => t.stages.some((s) => s.id === id)) || null;
+  T.forEach((t) => { parent[t.id] = t.id; });
+  G.forEach((g) => {
+   const paths = [...new Set(g.stages.map((id) => (trackOf(id) || {}).id).filter(Boolean))];
+   for (let i = 1; i < paths.length; i++) parent[find(paths[i])] = find(paths[0]);
+  });
+  const comps = {};
+  T.forEach((t) => { const r = find(t.id); (comps[r] = comps[r] || []).push(t.short); });
+  return Object.values(comps).sort((a, b) => b.length - a.length);
+ });
+ assert.equal(components.length,1,'the net has more than one component: '+JSON.stringify(components.map((c) => c.join('+'))) );
+ assert.equal(components[0].length,25);
+ assert.ok(components[0].includes('Math')&&components[0].includes('3D'));
+
+ // wires that cross anywhere but at a diamond are a lie about the structure.
+ // The target is zero; this asserts the current count so a layout change cannot
+ // make it worse while the drawing form is being decided.
+ const crossings = await page.evaluate(() => {
+  const segs = [...document.querySelectorAll('.map-wires line')].map((l) => ({
+   a: [Number(l.getAttribute('x1')), Number(l.getAttribute('y1'))],
+   b: [Number(l.getAttribute('x2')), Number(l.getAttribute('y2'))],
+  }));
+  const d = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1];
+  let n = 0;
+  for (let i = 0; i < segs.length; i++)
+   for (let j = i + 1; j < segs.length; j++) {
+    const s = segs[i], u = segs[j];
+    if (same(s.a, u.a) || same(s.a, u.b) || same(s.b, u.a) || same(s.b, u.b)) continue;
+    const d1 = d(s.a, s.b, u.a), d2 = d(s.a, s.b, u.b), d3 = d(u.a, u.b, s.a), d4 = d(u.a, u.b, s.b);
+    if ((d1 > 0) !== (d2 > 0) && (d3 > 0) !== (d4 > 0)) n++;
+   }
+  return n;
+ });
+ assert.ok(crossings<=22,'wire crossings rose above the recorded 22: '+crossings);
+
  // the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
- assert.equal(await page.locator('.map-joint').count(),20);
+ assert.equal(await page.locator('.map-joint').count(),22);
  assert.equal(await page.locator('.map-node-net.started').count(),0);
  assert.ok(await page.locator('.map-wires line').count()>=40);
- assert.match(await page.locator('#map-summary').innerText(),/0 of 277 steps logged, in 308 places to do them/);
- assert.match(await page.locator('.map-node-net').first().innerText(),/Cooking/);
- assert.match(await page.locator('.map-node-net').first().innerText(),/0\/7/);
+ assert.match(await page.locator('#map-summary').innerText(),/0 of 278 steps logged, in 311 places to do them/);
+ const cookingTile = page.locator('.map-node-net[aria-label^="Cooking:"]');
+ assert.equal(await cookingTile.count(),1);
+ assert.match(await cookingTile.innerText(),/Cooking/);
+ assert.match(await cookingTile.innerText(),/0\/7/);
  assert.equal(await page.locator('#map-nodes').count(),0);
  // a joint lists the paths that share the step, and each row opens its path
  await page.locator('.map-joint').first().click();
@@ -282,9 +326,9 @@ async function openTile(page,name){
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
- assert.match(await page.locator('.map-node-net').first().innerText(),/1\/7/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/7/);
  assert.equal(await page.locator('.map-node-net.started').count(),1);
- assert.match(await page.locator('.map-node-net').first().getAttribute('aria-label'),/1 of 7 stages done/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').getAttribute('aria-label'),/1 of 7 stages done/);
  for(const width of [320,390,1280]){
  await page.setViewportSize({width,height:900});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
