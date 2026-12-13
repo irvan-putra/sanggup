@@ -362,7 +362,7 @@ footer {
    overlapping, so it gets a different shape as well as a different colour: a
    dashed amber outline, which sits outside the red ring and the purple
    selection ring and survives both being on the same tile. */
-.map-node-net.map-through .map-ring { outline: 2px dashed #b26a00; outline-offset: 5px; }
+.map-node-net.map-through { outline: 2px dashed #b26a00; outline-offset: 3px; border-radius: 0.6rem; }
 .map-edit-label { display: block; margin: 0.5rem 0 0.2rem; font-weight: 600; }
 .map-joint { touch-action: none; }
 /* A selected object in edit mode has to be obvious at phone size, and it has to
