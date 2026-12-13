@@ -316,6 +316,14 @@ footer {
 .map-node-net .map-ring svg { width: 0.95em; height: 0.95em; }
 .map-node-net .map-name { font-size: 0.62em; }
 .map-node-net .map-count { font-size: 0.6em; }
+.map-here { position: absolute; transform: translate(-50%, -50%); width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0.35em color-mix(in srgb, var(--accent) 22%, transparent); pointer-events: none; }
+.map-here span { position: absolute; left: 50%; top: -1.5em; transform: translateX(-50%); white-space: nowrap; font-size: 0.62em; font-weight: 700; color: var(--accent-dark); }
+.map-nearest { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.6rem 0.7rem; margin: 0.5rem 0 0.6rem; }
+.map-nearest .nearest-title { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 700; }
+.nearest-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 0.45rem 0; cursor: pointer; }
+.nearest-row:first-of-type { border-top: 0; }
+.nearest-row .nr-name { display: block; font-weight: 700; font-size: 0.9rem; }
+.nearest-row .nr-why { display: block; font-size: 0.76rem; color: var(--muted); }
 .map-joint { position: absolute; transform: translate(-50%, -50%) rotate(45deg); width: 1.5em; height: 1.5em; padding: 0; border: 0; border-radius: 0.2em; background: var(--accent); color: #fff; cursor: pointer; }
 .map-joint span { display: block; transform: rotate(-45deg); font-size: 0.62em; font-weight: 700; line-height: 1.5em; }
 .map-joint:hover, .map-joint:focus-visible { background: var(--accent-dark); }
