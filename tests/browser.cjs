@@ -704,7 +704,57 @@ assert.match(bothStates.shadow, /179, 38, 30/, 'the overlap ring is missing besi
 assert.ok(bothStates.text.includes(bothStates.name), 'the panel does not name the crossed tile');
  await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
 
- // the map is one net: every path is on it, and nothing is left outside
+ // a dot's name floats next to the dot, over the map, and never pushes anything
+await page.goto(url);
+await page.locator('#map-btn').click();
+await page.locator('#skill-map:not([hidden])').waitFor();
+await page.waitForTimeout(500);
+assert.equal(await page.locator('.map-joint-tip').count(), 1, 'the map has no joint label');
+assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the joint label is showing with nothing pointed at');
+const noReflow = async () => page.evaluate(() => {
+ const net = document.getElementById('map-net').getBoundingClientRect();
+ return { h: +net.height.toFixed(2), w: +net.width.toFixed(2) };
+});
+const beforeTip = await noReflow();
+const edgesOf = await page.evaluate(() => {
+ const net = document.getElementById('map-net').getBoundingClientRect();
+ const dots = [...document.querySelectorAll('.map-joint')].map((d) => {
+  const r = d.getBoundingClientRect();
+  return { id: d.dataset.joint, name: d.dataset.name, x: r.x + r.width / 2, y: r.y + r.height / 2 };
+ });
+ const pick = (f) => dots.reduce((a, b) => (f(b) < f(a) ? b : a));
+ return { left: pick((d) => d.x), right: pick((d) => -d.x), top: pick((d) => d.y), bottom: pick((d) => -d.y), mid: pick((d) => Math.abs(d.x - (net.x + net.width / 2)) + Math.abs(d.y - (net.y + net.height / 2))) };
+});
+for (const [where, dot] of Object.entries(edgesOf)) {
+ await page.locator('.map-joint[data-joint="' + dot.id + '"]').hover();
+ await page.waitForTimeout(120);
+ const shown = await page.evaluate(() => {
+  const tip = document.querySelector('.map-joint-tip');
+  const net = document.getElementById('map-net').getBoundingClientRect();
+  const r = tip.getBoundingClientRect();
+  const cs = getComputedStyle(tip);
+  return {
+   visible: cs.display !== 'none',
+   text: tip.textContent,
+   z: +cs.zIndex || 0,
+   inside: r.left >= net.left - 0.5 && r.right <= net.right + 0.5 && r.top >= net.top - 0.5 && r.bottom <= net.bottom + 0.5,
+   box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+   net: [Math.round(net.left), Math.round(net.top), Math.round(net.width), Math.round(net.height)],
+  };
+ });
+ assert.ok(shown.visible, 'pointing at the ' + where + ' dot did not show its name');
+ assert.equal(shown.text, dot.name, 'the label does not carry the dot\'s name at the ' + where + ' dot');
+ assert.ok(shown.z > 0, 'the label is not layered above the map');
+ assert.ok(shown.inside, 'the label runs off the canvas at the ' + where + ' dot: ' + JSON.stringify(shown));
+}
+const afterTip = await noReflow();
+assert.deepEqual(afterTip, beforeTip, 'showing the label moved the map: ' + JSON.stringify({ beforeTip, afterTip }));
+assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.map-joint-tip')).position), 'absolute', 'the label is in the flow, so it can push the map');
+await page.mouse.move(2, 2);
+await page.waitForTimeout(150);
+assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the label stayed after the pointer left');
+
+// the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
  assert.equal(await page.locator('.map-joint').count(),22);
  assert.equal(await page.locator('.map-node-net.started').count(),0);
