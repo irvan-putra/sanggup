@@ -230,27 +230,49 @@ async function openTile(page,name){
  assert.equal(await page.locator('#stage-p4 button[data-act=finish]').count(),1);
  await page.locator('#back-to-tracks').click();
  // one shared step is one step: the distinct count cannot count the same act three times
- assert.match(await page.locator('#map-summary').innerText(),/^\d+ of 292 steps logged, in 305 places/);
+ assert.match(await page.locator('#map-summary').innerText(),/^\d+ of 277 steps logged, in 308 places/);
+
+ // the generated-draft joint spans five paths, so one tick in Cooking counts in
+ // Teaching and Surveying as well (issue #10)
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^Cooking,/);
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ // the milestone gates the next stage, so sign it off through the flow
+ await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
+ await page.getByRole('button',{name:"I'm teaching"}).click();
+ await page.locator('.request-row').first().click();
+ await page.getByRole('button',{name:'Sign off',exact:true}).click();
+ await page.getByRole('button',{name:"I'm learning"}).click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ assert.equal(await page.locator('#stage-c6 button[data-act=finish]').count(),1);
+ await page.locator('#stage-c6 button[data-act=finish]').click();
+ await page.locator('#back-to-tracks').click();
+ await openTile(page,/^Teaching and mentoring,/);
+ assert.equal(await page.locator('#stage-tm6.stage-card.done').count(),1);
+ await page.locator('#back-to-tracks').click();
+ await openTile(page,/^Surveying people,/);
+ assert.equal(await page.locator('#stage-sv6.stage-card.done').count(),1);
 
  // skill map: 25 nodes on the home, hidden inside a path, reachable from the top menu, and it moves with progress
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
  await page.locator('#skill-map:not([hidden])').waitFor();
- // the map is a net: 10 paths that share a step are drawn joined, the other 15 stay in the grid
- assert.equal(await page.locator('#map-nodes .map-node').count(),15);
- assert.equal(await page.locator('.map-node-net').count(),10);
- assert.equal(await page.locator('#map-nodes .map-node').count()+await page.locator('.map-node-net').count(),25);
- assert.equal(await page.locator('.map-joint').count(),11);
- assert.ok(await page.locator('.map-wires line').count()>=13);
- assert.match(await page.locator('#map-summary').innerText(),/0 of 292 steps logged, in 305 places to do them/);
- assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/Cooking/);
- assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/0\/7/);
- assert.equal(await page.locator('#map-nodes .map-node.started').count(),0);
+ // the map is one net: every path is on it, and nothing is left outside
+ assert.equal(await page.locator('.map-node-net').count(),25);
+ assert.equal(await page.locator('.map-joint').count(),20);
+ assert.equal(await page.locator('.map-node-net.started').count(),0);
+ assert.ok(await page.locator('.map-wires line').count()>=40);
+ assert.match(await page.locator('#map-summary').innerText(),/0 of 277 steps logged, in 308 places to do them/);
+ assert.match(await page.locator('.map-node-net').first().innerText(),/Cooking/);
+ assert.match(await page.locator('.map-node-net').first().innerText(),/0\/7/);
+ assert.equal(await page.locator('#map-nodes').count(),0);
  // a joint lists the paths that share the step, and each row opens its path
  await page.locator('.map-joint').first().click();
  assert.match(await page.locator('#map-joint-detail').innerText(),/Conflict modes/);
  assert.equal(await page.locator('#map-joint-detail .joint-row').count(),3);
- assert.match(await page.locator('#map-joint-detail').innerText(),/8 of 9/);
+ assert.match(await page.locator('#map-joint-detail').innerText(),/8 of 10/);
  await page.locator('#map-joint-detail .joint-row').first().click();
  assert.match(await page.locator('#path-title').innerText(),/Decisions and priorities/);
  await page.locator('#map-btn').click();
@@ -260,9 +282,9 @@ async function openTile(page,name){
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
- assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/1\/7/);
- assert.equal(await page.locator('#map-nodes .map-node.started').count(),1);
- assert.match(await page.locator('#map-nodes .map-node').first().getAttribute('aria-label'),/1 of 7 stages done/);
+ assert.match(await page.locator('.map-node-net').first().innerText(),/1\/7/);
+ assert.equal(await page.locator('.map-node-net.started').count(),1);
+ assert.match(await page.locator('.map-node-net').first().getAttribute('aria-label'),/1 of 7 stages done/);
  for(const width of [320,390,1280]){
  await page.setViewportSize({width,height:900});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

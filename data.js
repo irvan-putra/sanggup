@@ -279,6 +279,15 @@ window.SANGGUP_TRACKS = [
         practice:
           "At the end of tomorrow, write which of your three got done, what got in the way, and what you would change in how you ranked them.",
       },
+      {
+        id: "d6",
+        kind: "practice",
+        title: "Fix, call, or leave it",
+        lesson:
+          "Most household problems are not decisions about repair, they are decisions about who does it. Two questions sort them: is it safe for you to touch, and can your attempt be undone? Gas, mains wiring and anything structural are call-someone every time, because the cost of being wrong is not a repair bill. A loose hinge, a nail hole or a wobbly leg are yours if you can undo your attempt. Everything else can wait, and waiting is a decision too as long as you write down what would make you act. The same two questions decide whether a work task is yours to fix or someone else's to own.",
+        practice:
+          "Take one real thing in your home that is broken or wearing out. Write the two tests for it: is it safe for you to touch, and can your attempt be undone. Then pick one of three: fix it yourself, call someone with a name and a number, or leave it and write the condition that would change your mind.",
+      },
     ],
   },
   {
@@ -440,6 +449,15 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "menit", url: "https://vanipy.com/menit/", note: "web version: estimates your time in AI apps from minutes you type in from Digital Wellbeing; no automatic usage access" },
         ],
+      },
+      {
+        id: "h13",
+        kind: "practice",
+        title: "Log where the attention went",
+        lesson:
+          "Attention is easier to change when you can see it. A three-day log is enough: for each day write the block you planned, what actually interrupted it, and one number for how you felt at midday. Numbers beat adjectives, and three days is short enough that you finish it. The same three days can carry a sleep and energy check, which is why the two are worth doing together: one log, two columns, one change.",
+        practice:
+          "Keep a three-day log with three columns: the block you planned, what interrupted it, and your energy at midday from one to five. At the end, write one change you would make to the block and one to the day.",
       },
     ],
   },
@@ -1528,6 +1546,15 @@ window.SANGGUP_TRACKS = [
           "Plan every trip so you are rested, sober and unhurried, with your phone out of use. Wear a helmet on a motorbike and a seatbelt in a car. These are basic habits that instructors teach and reinforce.",
         practice:
           "Write your personal driving rules and check that you follow them on your next five trips as a passenger or driver.",
+      },
+      {
+        id: "v_6",
+        kind: "practice",
+        title: "Rehearse the evacuation drive",
+        lesson:
+          "A route you have only looked at is not a route you know. Evacuation guidance is to leave early, take one known route and have a second, and keep enough fuel that you are not queuing at a pump when everyone else is. The rehearsal is the point: drive the way once in ordinary conditions and notice the two junctions you would miss in the dark, where you would turn if the road was blocked, and how long it actually takes. A plan that has never been driven is a guess with a map.",
+        practice:
+          "Drive your household's agreed evacuation route once, with the meeting point and the alternative road written down before you start. If no route is agreed yet, agree one first or use the way you would actually leave. Note the two junctions you would miss at night, where you would turn if the road was blocked, and the real travel time.",
       },
       {
         id: "v_5",
@@ -3354,14 +3381,23 @@ window.SANGGUP_TRACKS = [
 // BATNA versus a sponsorship offer). Issue #8.
 window.SANGGUP_SHARED_STEPS = [
   { id: "conflict-modes", name: "Conflict modes (Thomas-Kilmann)", stages: ["d5", "ca17", "nt20"] },
-  { id: "sop", name: "Write the SOP once", stages: ["bu3", "cb5"] },
+  { id: "sop", name: "Write the SOP once", stages: ["bu3", "cb5", "tm1"] },
   { id: "raci", name: "RACI roles", stages: ["bu4", "cb3"] },
   { id: "continuity", name: "Continuity plan", stages: ["bu5", "s14"] },
   { id: "sponsor", name: "Sponsor offer", stages: ["cb6", "mk9"] },
   { id: "first-contact", name: "First contact message", stages: ["fr5", "nt14"] },
   { id: "water-rescue", name: "Reach or throw, don't go", stages: ["s8", "w_4"] },
-  { id: "review-revise", name: "Get it reviewed, then revise", stages: ["w7", "sp6"] },
-  { id: "retrospective", name: "Retrospective", stages: ["p4", "j4"] },
+  { id: "review-revise", name: "Get it reviewed, then revise", stages: ["w7", "sp6", "cd8", "u_6"] },
+  { id: "retrospective", name: "Retrospective", stages: ["p4", "j4", "x_5"] },
   { id: "star", name: "STAR stories", stages: ["br4", "ca2", "fr2"] },
   { id: "urgency", name: "Urgent versus important", stages: ["p2", "f2"] },
+  { id: "ai-claims", name: "Check the AI draft's claims", stages: ["c6", "tm6", "w6", "mk10", "pr6", "ca7", "sv6"] },
+  { id: "ai-model", name: "Check the model or the solution", stages: ["dm7", "a_7"] },
+  { id: "spacing", name: "Space your practice", stages: ["h8", "l_2"] },
+  { id: "budget-cashflow", name: "One month of money in and out", stages: ["b2", "bs2"] },
+  { id: "threats", name: "Name the threats before you act", stages: ["x_4", "sec1"] },
+  { id: "rehearse-pushback", name: "Rehearse against the hardest pushback", stages: ["pr5", "ng6"] },
+  { id: "fix-or-call", name: "Fix it, call someone, or leave it", stages: ["d6", "hm2"] },
+  { id: "evacuation-drive", name: "Rehearse the evacuation route", stages: ["v_6", "s3"] },
+  { id: "energy-log", name: "Keep a three-day log", stages: ["h13", "sc2"] },
 ];

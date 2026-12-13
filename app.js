@@ -208,31 +208,55 @@ $("role-teacher").addEventListener("click", () => setRole("teacher"));
 // between them. Paths that share nothing stay in the plain grid below.
 // Coordinates live in one fixed 390 x 660 box so the wires and the tiles cannot
 // drift apart; the box scales with the phone.
-const NET_BOX = [390, 660];
+const NET_BOX = [390, 1120];
 const NET_TILE_AT = {
-  Network: [196, 196],
-  Projects: [104, 334],
-  Career: [302, 334],
-  Decisions: [122, 132],
-  Branding: [302, 132],
-  Focus: [40, 50],
-  Safety: [52, 466],
-  Swimming: [40, 600],
-  Writing: [196, 548],
-  Speaking: [330, 546],
+  "Cooking": [284, 529],
+  "Home": [160, 442],
+  "Decisions": [271, 225],
+  "Focus": [189, 594],
+  "Projects": [108, 321],
+  "Safety": [251, 371],
+  "Security": [98, 539],
+  "Network": [191, 201],
+  "Money": [194, 777],
+  "Writing": [46, 421],
+  "Swimming": [344, 93],
+  "Driving": [273, 827],
+  "Languages": [65, 113],
+  "Music": [338, 649],
+  "Math": [75, 867],
+  "Chess": [242, 80],
+  "Branding": [256, 675],
+  "Self care": [34, 266],
+  "Speaking": [335, 398],
+  "Surveying": [126, 690],
+  "Teaching": [159, 60],
+  "Negotiation": [356, 801],
+  "Coding": [43, 658],
+  "Career": [356, 246],
+  "3D": [221, 1086],
 };
 const NET_JOINT_AT = {
-  'conflict-modes': [206, 272],
-  sop: [140, 244],
-  raci: [152, 300],
-  continuity: [80, 400],
-  sponsor: [252, 158],
-  'first-contact': [258, 276],
-  'water-rescue': [74, 532],
-  'review-revise': [262, 520],
-  retrospective: [98, 218],
-  star: [324, 230],
-  urgency: [86, 86],
+  "conflict-modes": [293, 109],
+  "sop": [107, 171],
+  "raci": [73, 209],
+  "continuity": [227, 273],
+  "sponsor": [241, 472],
+  "first-contact": [288, 34],
+  "water-rescue": [310, 289],
+  "review-revise": [203, 500],
+  "retrospective": [147, 155],
+  "star": [287, 436],
+  "urgency": [198, 365],
+  "ai-claims": [210, 431],
+  "ai-model": [176, 910],
+  "spacing": [157, 348],
+  "budget-cashflow": [150, 535],
+  "threats": [149, 265],
+  "rehearse-pushback": [356, 558],
+  "fix-or-call": [185, 294],
+  "evacuation-drive": [240, 582],
+  "energy-log": [108, 435],
 };
 
 function trackOfStageId(id) {
@@ -302,7 +326,7 @@ function renderNet(joints) {
     }
   }
   net.appendChild(svg);
-  for (const short of placed) {
+  for (const short of Object.keys(NET_TILE_AT)) {
     const track = window.SANGGUP_TRACKS.find((t) => (t.short || t.title) === short);
     if (!track) continue;
     const node = mapTile(track);
@@ -375,9 +399,8 @@ function showJoint(j) {
 // you are, not a scoreboard: nothing is compared across people, and an
 // untouched path is drawn quiet rather than empty.
 function renderMap() {
-  const wrap = $('map-nodes');
-  if (!wrap) return;
-  wrap.innerHTML = '';
+  const net = $('map-net');
+  if (!net) return;
   const where = $('map-where');
   const summary = $('map-summary');
   const counts = stepCounts();
@@ -400,14 +423,7 @@ function renderMap() {
     detail.hidden = true;
     detail.dataset.open = '';
   }
-  const joined = new Set();
-  joints.forEach((j) => j.tracks.forEach((t) => joined.add(t.short || t.title)));
   const started = [];
-  for (const track of window.SANGGUP_TRACKS) {
-    if (track.parent) continue;
-    if (joined.has(track.short || track.title)) continue;
-    wrap.appendChild(mapTile(track));
-  }
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
     const total = track.stages.length;

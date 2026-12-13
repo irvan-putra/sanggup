@@ -307,7 +307,7 @@ footer {
    aspect ratio so the wires and the tiles share one coordinate space, and its
    font-size scales with the phone so the labels keep their proportions. */
 .map-summary { font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0 0; }
-.map-net { position: relative; width: 100%; aspect-ratio: 390 / 660; font-size: 4.1vw; margin: 0.6rem 0 0.2rem; }
+.map-net { position: relative; width: 100%; aspect-ratio: 390 / 1120; font-size: 4.1vw; margin: 0.6rem 0 0.2rem; }
 @media (min-width: 560px) { .map-net { font-size: 22px; max-width: 430px; } }
 .map-net svg.map-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .map-net svg.map-wires line { stroke: var(--line); stroke-width: 2.5; }
