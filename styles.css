@@ -301,3 +301,29 @@ footer {
 .map-count { font-size: 0.64rem; color: var(--muted); line-height: 1.1; }
 .map-where { font-size: 0.82rem; margin: 0.5rem 0 0; }
 .map-legend { font-size: 0.78rem; margin-top: 0.2rem; }
+
+/* The skill map is a net: paths that share a step are drawn joined, with the
+   shared step as a numbered diamond between them. The net box keeps a fixed
+   aspect ratio so the wires and the tiles share one coordinate space, and its
+   font-size scales with the phone so the labels keep their proportions. */
+.map-summary { font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0 0; }
+.map-net { position: relative; width: 100%; aspect-ratio: 390 / 660; font-size: 4.1vw; margin: 0.6rem 0 0.2rem; }
+@media (min-width: 560px) { .map-net { font-size: 22px; max-width: 430px; } }
+.map-net svg.map-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-net svg.map-wires line { stroke: var(--line); stroke-width: 2.5; }
+.map-node-net { position: absolute; transform: translate(-50%, -50%); width: 5.2em; }
+.map-node-net .map-ring { width: 2.4em; height: 2.4em; }
+.map-node-net .map-ring svg { width: 0.95em; height: 0.95em; }
+.map-node-net .map-name { font-size: 0.62em; }
+.map-node-net .map-count { font-size: 0.6em; }
+.map-joint { position: absolute; transform: translate(-50%, -50%) rotate(45deg); width: 1.5em; height: 1.5em; padding: 0; border: 0; border-radius: 0.2em; background: var(--accent); color: #fff; cursor: pointer; }
+.map-joint span { display: block; transform: rotate(-45deg); font-size: 0.62em; font-weight: 700; line-height: 1.5em; }
+.map-joint:hover, .map-joint:focus-visible { background: var(--accent-dark); }
+.map-joint-detail { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.8rem; margin: 0.4rem 0 0.6rem; }
+.map-joint-detail .joint-title { font-weight: 700; margin: 0 0 0.2rem; font-size: 0.92rem; }
+.map-joint-detail .joint-note { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--muted); }
+.joint-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 0.45rem 0; cursor: pointer; color: inherit; }
+.joint-row .jr-path { display: block; font-weight: 600; font-size: 0.85rem; }
+.joint-row .jr-stage { display: block; font-size: 0.8rem; }
+.joint-row .jr-at { display: block; font-size: 0.72rem; color: var(--muted); }
+.map-sub { font-size: 0.9rem; margin: 1rem 0 0; }

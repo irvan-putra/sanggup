@@ -5,6 +5,18 @@
 
 const STORE_KEY = "sanggup-demo-v1";
 
+// Shared steps (data.js): a stage can be the same act as stages in other paths.
+// Done is a group question, so one tick counts in every path that teaches the
+// step, and the step unlocks the next stage in each of them. Issue #8.
+const SHARED_STEPS = window.SANGGUP_SHARED_STEPS || [];
+const sharedGroupOf = {};
+SHARED_STEPS.forEach((g) => g.stages.forEach((id) => { sharedGroupOf[id] = g; }));
+function isDone(stageId) {
+  const group = sharedGroupOf[stageId];
+  if (!group) return !!state.done[stageId];
+  return group.stages.some((id) => state.done[id]);
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
@@ -100,15 +112,15 @@ function planWeekStages(plan, track, w) {
 function checkInText(plan, track) {
   const w = planWeekIndex(plan);
   const total = Math.ceil(plan.stageIds.length / plan.perWeek);
-  const isDone = (s) => stageState(track, s) === "done";
+  const finished = (s) => stageState(track, s) === "done";
   const titles = (arr) => arr.map((s) => s.title).join("; ");
   const lines = ["Week " + (w + 1) + " of " + total + " - " + plan.name];
   if (w >= total) {
     lines.push("Plan finished: all " + plan.stageIds.length + " stages covered.");
   } else {
     const target = planWeekStages(plan, track, w);
-    const doneT = target.filter(isDone);
-    const left = target.filter((s) => !isDone(s));
+    const doneT = target.filter(finished);
+    const left = target.filter((s) => !finished(s));
     lines.push("Target this week: " + titles(target));
     lines.push("Done: " + (doneT.length ? titles(doneT) : "nothing yet"));
     if (left.length) lines.push("Still working: " + titles(left));
@@ -191,57 +203,226 @@ $("role-teacher").addEventListener("click", () => setRole("teacher"));
 
 // ---------- learner: skill map ----------
 
-// One node per path, in grid order, showing stages done out of that path's
-// stages. A started path also names the stage the learner would do next. This
-// is a map of where you are, not a scoreboard: nothing is compared across
-// people, and an untouched path is drawn quiet rather than empty.
+// The map is a net, not a forest. A step taught in two paths is a joint, so the
+// paths that share one are drawn joined, with the shared step as a diamond
+// between them. Paths that share nothing stay in the plain grid below.
+// Coordinates live in one fixed 390 x 660 box so the wires and the tiles cannot
+// drift apart; the box scales with the phone.
+const NET_BOX = [390, 660];
+const NET_TILE_AT = {
+  Network: [196, 196],
+  Projects: [104, 334],
+  Career: [302, 334],
+  Decisions: [122, 132],
+  Branding: [302, 132],
+  Focus: [40, 50],
+  Safety: [52, 466],
+  Swimming: [40, 600],
+  Writing: [196, 548],
+  Speaking: [330, 546],
+};
+const NET_JOINT_AT = {
+  'conflict-modes': [206, 272],
+  sop: [140, 244],
+  raci: [152, 300],
+  continuity: [80, 400],
+  sponsor: [252, 158],
+  'first-contact': [258, 276],
+  'water-rescue': [74, 532],
+  'review-revise': [262, 520],
+  retrospective: [98, 218],
+  star: [324, 230],
+  urgency: [86, 86],
+};
+
+function trackOfStageId(id) {
+  return window.SANGGUP_TRACKS.find((t) => t.stages.some((s) => s.id === id));
+}
+
+// Distinct steps versus places to do them: a shared step is one step that sits
+// in two or three paths, so the map cannot say "N of 305" any more without
+// saying which one it means.
+function stepCounts() {
+  const seen = new Set();
+  const doneSeen = new Set();
+  let places = 0;
+  for (const track of window.SANGGUP_TRACKS) {
+    if (track.parent) continue;
+    for (const s of track.stages) {
+      places += 1;
+      const key = sharedGroupOf[s.id] ? 'g:' + sharedGroupOf[s.id].id : s.id;
+      seen.add(key);
+      if (isDone(s.id)) doneSeen.add(key);
+    }
+  }
+  return { places: places, steps: seen.size, done: doneSeen.size };
+}
+
+function mapTile(track) {
+  const total = track.stages.length;
+  const done = track.stages.filter((s) => isDone(s.id)).length;
+  const next = track.stages.find((s) => !isDone(s.id));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const node = document.createElement('div');
+  node.className =
+    'map-node' + (done ? ' started' : '') + (total && done === total ? ' complete' : '');
+  node.setAttribute(
+    'aria-label',
+    track.title + ': ' + done + ' of ' + total + ' stages done' +
+      (next ? ', next is ' + next.title : ', all stages done')
+  );
+  node.innerHTML =
+    `<span class="map-ring" style="--p:${pct}%"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${track.icon}</svg></span>` +
+    `<span class="map-name">${escapeText(track.short || track.title)}</span>` +
+    `<span class="map-count">${done}/${total}</span>`;
+  return node;
+}
+
+function renderNet(joints) {
+  const net = $('map-net');
+  if (!net) return;
+  net.innerHTML = '';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${NET_BOX[0]} ${NET_BOX[1]}`);
+  svg.setAttribute('class', 'map-wires');
+  svg.setAttribute('aria-hidden', 'true');
+  const placed = new Set();
+  for (const j of joints) {
+    for (const track of j.tracks) {
+      const from = NET_TILE_AT[track.short];
+      if (!from || !j.at) continue;
+      placed.add(track.short);
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', from[0]);
+      line.setAttribute('y1', from[1]);
+      line.setAttribute('x2', j.at[0]);
+      line.setAttribute('y2', j.at[1]);
+      svg.appendChild(line);
+    }
+  }
+  net.appendChild(svg);
+  for (const short of placed) {
+    const track = window.SANGGUP_TRACKS.find((t) => (t.short || t.title) === short);
+    if (!track) continue;
+    const node = mapTile(track);
+    node.classList.add('map-node-net');
+    node.style.left = (NET_TILE_AT[short][0] / NET_BOX[0]) * 100 + '%';
+    node.style.top = (NET_TILE_AT[short][1] / NET_BOX[1]) * 100 + '%';
+    net.appendChild(node);
+  }
+  for (const j of joints) {
+    if (!j.at) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-joint';
+    btn.dataset.joint = j.group.id;
+    btn.style.left = (j.at[0] / NET_BOX[0]) * 100 + '%';
+    btn.style.top = (j.at[1] / NET_BOX[1]) * 100 + '%';
+    btn.innerHTML = `<span>${j.number}</span>`;
+    btn.setAttribute(
+      'aria-label',
+      j.group.name + ': ' + j.tracks.map((t) => t.title).join(', ') +
+        '. Opens the stages that share this step.'
+    );
+    btn.addEventListener('click', () => showJoint(j));
+    net.appendChild(btn);
+  }
+}
+
+// A joint lists the paths that share the step, and each row opens that path.
+function showJoint(j) {
+  const box = $('map-joint-detail');
+  if (!box) return;
+  if (box.dataset.open === j.group.id) {
+    box.hidden = true;
+    box.dataset.open = '';
+    return;
+  }
+  const rows = j.tracks
+    .map((track) => {
+      const stage = track.stages.find((s) => j.group.stages.includes(s.id));
+      const idx = track.stages.indexOf(stage) + 1;
+      return (
+        `<button type="button" class="joint-row" data-path="${escapeText(track.id)}">` +
+        `<span class="jr-path">${escapeText(track.short || track.title)}</span>` +
+        `<span class="jr-stage">${escapeText(stage.title)}</span>` +
+        `<span class="jr-at">${idx} of ${track.stages.length}` +
+        (isDone(stage.id) ? ' &middot; done' : '') +
+        `</span></button>`
+      );
+    })
+    .join('');
+  box.innerHTML =
+    `<p class="joint-title">${j.number}. ${escapeText(j.group.name)}</p>` +
+    `<p class="joint-note">One step, ${j.tracks.length} places. Ticking it in any of them ticks it in all.</p>` +
+    rows;
+  box.hidden = false;
+  box.dataset.open = j.group.id;
+  box.querySelectorAll('button.joint-row').forEach((b) => {
+    b.addEventListener('click', () => {
+      const track = window.SANGGUP_TRACKS.find((t) => t.id === b.dataset.path);
+      if (!track) return;
+      location.hash = track.id;
+      renderPath(track);
+      window.scrollTo(0, 0);
+    });
+  });
+}
+
+// One node per path, showing stages done out of that path's stages. A started
+// path also names the stage the learner would do next. This is a map of where
+// you are, not a scoreboard: nothing is compared across people, and an
+// untouched path is drawn quiet rather than empty.
 function renderMap() {
-  const wrap = $("map-nodes");
+  const wrap = $('map-nodes');
   if (!wrap) return;
-  wrap.innerHTML = "";
-  const where = $("map-where");
+  wrap.innerHTML = '';
+  const where = $('map-where');
+  const summary = $('map-summary');
+  const counts = stepCounts();
+  if (summary) {
+    summary.textContent =
+      counts.done + ' of ' + counts.steps + ' steps logged, in ' +
+      counts.places + ' places to do them.';
+  }
+  const joints = SHARED_STEPS.map((group, i) => {
+    const tracks = [];
+    for (const id of group.stages) {
+      const track = trackOfStageId(id);
+      if (track && !tracks.includes(track)) tracks.push(track);
+    }
+    return { number: i + 1, group: group, tracks: tracks, at: NET_JOINT_AT[group.id] || null };
+  }).filter((j) => j.tracks.length > 1);
+  renderNet(joints);
+  const detail = $('map-joint-detail');
+  if (detail) {
+    detail.hidden = true;
+    detail.dataset.open = '';
+  }
+  const joined = new Set();
+  joints.forEach((j) => j.tracks.forEach((t) => joined.add(t.short || t.title)));
   const started = [];
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
+    if (joined.has(track.short || track.title)) continue;
+    wrap.appendChild(mapTile(track));
+  }
+  for (const track of window.SANGGUP_TRACKS) {
+    if (track.parent) continue;
     const total = track.stages.length;
-    const done = track.stages.filter((s) => state.done[s.id]).length;
-    const next = track.stages.find((s) => !state.done[s.id]);
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    const node = document.createElement("div");
-    node.className =
-      "map-node" +
-      (done ? " started" : "") +
-      (total && done === total ? " complete" : "");
-    node.setAttribute(
-      "aria-label",
-      track.title +
-        ": " +
-        done +
-        " of " +
-        total +
-        " stages done" +
-        (next ? ", next is " + next.title : ", all stages done")
+    const done = track.stages.filter((s) => isDone(s.id)).length;
+    if (!done) continue;
+    const next = track.stages.find((s) => !isDone(s.id));
+    started.push(
+      escapeText(track.title) + ': ' + done + ' of ' + total +
+        (next ? ', next ' + escapeText(next.title) : ', all stages done')
     );
-    node.innerHTML =
-      `<span class="map-ring" style="--p:${pct}%"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${track.icon}</svg></span>` +
-      `<span class="map-name">${escapeText(track.short || track.title)}</span>` +
-      `<span class="map-count">${done}/${total}</span>`;
-    wrap.appendChild(node);
-    if (done) {
-      started.push(
-        escapeText(track.title) +
-          ": " +
-          done +
-          " of " +
-          total +
-          (next ? ", next " + escapeText(next.title) : ", all stages done")
-      );
-    }
   }
   if (where) {
     where.textContent = started.length
-      ? "You are here. " + started.join(". ") + "."
-      : "Nothing started yet. Any tile above opens a path, and the ring fills as you log stages.";
+      ? 'You are here. ' + started.join('. ') + '.'
+      : 'Nothing started yet. Any tile below opens a path, and the ring fills as you log stages.';
   }
 }
 
@@ -330,7 +511,7 @@ function subSkills(track) {
 }
 
 function stageState(track, stage) {
-  if (state.done[stage.id]) return "done";
+  if (isDone(stage.id)) return "done";
   if (stage.kind === "milestone") {
     const req = state.requests.find(
       (r) => r.stageId === stage.id && r.status === "pending"
@@ -345,7 +526,7 @@ function stageState(track, stage) {
   const unlocked = track.stages
     .slice(0, idx)
     .filter((s) => (s.sub || null) === sub)
-    .every((s) => state.done[s.id]);
+    .every((s) => isDone(s.id));
   return unlocked ? "open" : "locked";
 }
 
