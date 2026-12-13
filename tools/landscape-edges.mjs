@@ -158,8 +158,14 @@ function placeDots(L, labels) {
     const py = best ? best[2] : my;
     dots[id] = [Math.round(px * 100) / 100, Math.round(py * 100) / 100];
   }
-  // The chosen spots can still fight: a dot pushed off a tile lands on another
-  // dot. Settle the whole set together instead of one at a time.
+  settleDots(dots, L, labels);
+  return dots;
+}
+
+// The chosen spots can still fight: a dot pushed off a tile lands on another
+// dot, or on a wire that belongs to a different step. Settle the whole set
+// together until nothing moves.
+export function settleDots(dots, L, labels) {
   const ids = Object.keys(dots);
   for (let pass = 0; pass < 200; pass++) {
     let moved = false;
@@ -191,6 +197,46 @@ function placeDots(L, labels) {
   }
   for (const id of ids) dots[id] = [Math.round(dots[id][0] * 100) / 100, Math.round(dots[id][1] * 100) / 100];
   return dots;
+}
+
+// A dot sitting on another step's wire reads as a bend in that wire, not as a
+// step of its own. Push every dot off every wire that is not its own, then let
+// the dots settle against tiles, labels and each other again.
+export function pushDotsOffWires(dots, L, labels, paths) {
+  const WIRE_CLEAR = 12; // px between a dot's centre and a wire that is not its own
+  const curves = Object.entries(paths).map(([key, d]) => ({ key, pts: samplePath(d, 16) }));
+  const moved = new Set();
+  for (const id of Object.keys(dots)) {
+    let [x, y] = dots[id];
+    for (let guard = 0; guard < 6; guard++) {
+      let worst = null;
+      for (const { key, pts } of curves) {
+        if (key.split('|')[0] === id) continue; // its own wires leave from here
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [ax, ay] = pts[i];
+          const [bx, by] = pts[i + 1];
+          const dx = bx - ax;
+          const dy = by - ay;
+          const len2 = dx * dx + dy * dy || 1;
+          let t = ((x - ax) * dx + (y - ay) * dy) / len2;
+          t = Math.max(0, Math.min(1, t));
+          const px = ax + dx * t;
+          const py = ay + dy * t;
+          const d = Math.hypot(x - px, y - py);
+          if (d < WIRE_CLEAR && (!worst || d < worst.d)) worst = { d, px, py };
+        }
+      }
+      if (!worst) break;
+      const ux = (x - worst.px) / (worst.d || 0.01);
+      const uy = (y - worst.py) / (worst.d || 0.01);
+      x = worst.px + ux * (WIRE_CLEAR + 1);
+      y = worst.py + uy * (WIRE_CLEAR + 1);
+      moved.add(id);
+    }
+    dots[id] = [x, y];
+  }
+  settleDots(dots, L, labels);
+  return moved;
 }
 
 function route(L, labels, dots) {
@@ -337,8 +383,26 @@ export function readArtifact() {
 export function build(labels) {
   const L = readLandscape();
   const dots = placeDots(L, labels);
-  const paths = clearPaths(route(L, labels, dots), labels, dots, L);
-  return { generatedFrom: 'landscape.js + label boxes measured in the browser', inputHash: inputHash(labels), ring: RING, labels, dots, paths };
+  let paths = clearPaths(route(L, labels, dots), labels, dots, L);
+  // Wires and dots constrain each other: move the dots off other steps' wires,
+  // route again, and repeat until a pass moves nothing.
+  const moved = new Set();
+  for (let pass = 0; pass < 4; pass++) {
+    const step = pushDotsOffWires(dots, L, labels, paths);
+    if (!step.size) break;
+    for (const id of step) moved.add(id);
+    paths = clearPaths(route(L, labels, dots), labels, dots, L);
+  }
+  return {
+    generatedFrom: 'landscape.js + label boxes measured in the browser',
+    inputHash: inputHash(labels),
+    ring: RING,
+    wireClear: 12,
+    dotsMoved: [...moved].sort(),
+    labels,
+    dots,
+    paths,
+  };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
