@@ -357,3 +357,8 @@ footer {
 .map-node-net.map-clash .map-ring { box-shadow: 0 0 0 3px #b3261e; }
 .map-edit-label { display: block; margin: 0.5rem 0 0.2rem; font-weight: 600; }
 .map-joint { touch-action: none; }
+/* A selected object in edit mode has to be obvious at phone size, and it has to
+   survive being moved: a thick outline plus a lift, not a colour shift. */
+.map-node-net.map-selected .map-ring { box-shadow: 0 0 0 4px var(--accent-dark); }
+.map-joint.map-selected { background: var(--accent-dark); opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-dark) 35%, transparent); }
+.map-edit-picking .map-node-net, .map-edit-picking .map-joint { cursor: crosshair; }
