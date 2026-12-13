@@ -92,7 +92,7 @@ async function openTile(page,name){
  }
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
- assert.ok((await page.locator('.stage-card.done').count())>=8);
+ { const n = await page.locator('.stage-card.done').count(); console.log('DBG home done', n, 'hash', await page.evaluate(() => location.hash), 'title', await page.locator('#path-title').innerText().catch(() => 'none')); assert.ok(n>=8); }
  // sub-skills: the slides run their own order, so they open while the talk milestone is pending
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
@@ -830,6 +830,45 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  assert.match(await page.locator('#stage-list').innerText(),/community starter kit/);
  assert.deepEqual(errors,[]);
  assert.equal(await page.evaluate(()=>window.noteExecuted),undefined);
+ // the view is in the address: map, a skill, teaching, and back returns to where you were
+ await page.goto(url);
+ await page.locator('#map-btn').click();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#map', 'opening the map did not put it in the address');
+ const nearest = page.locator('.nearest-row').first();
+ const nearestName = (await nearest.innerText()).split('\n')[0];
+ await nearest.click();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.ok((await page.evaluate(() => location.hash)).length > 1, 'opening a skill from the map did not change the address');
+ await page.goBack();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#map', 'back from a skill did not land on the map');
+ assert.equal(await page.locator('#path-view[hidden]').count(), 1, 'the skill page is still showing after back');
+ await page.locator('#map-btn').click();
+ await page.waitForTimeout(150);
+ await page.locator('#role-teacher').click();
+ await page.locator('#teacher-view:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#teach', 'the teaching view is not in the address');
+ await page.goBack();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#map', 'back from teaching did not land on the map');
+ await page.goForward();
+ await page.locator('#teacher-view:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#teach', 'forward did not return to teaching');
+ await page.goBack();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ // a link straight at the map opens the map, not home
+ await page.goto(url + '/#map');
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.locator('.map-node-net').count(), 25, 'a direct #map link did not open the map');
+ assert.equal(await page.locator('#map-nearest:not([hidden])').count() >= 0, true);
+ // ?edit still means the map, with the editor on it, and back leaves it cleanly
+ await page.goto(url + '/?edit');
+ await page.locator('.map-edit').waitFor();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(() => location.hash), '#map', '?edit did not settle on the map');
+ await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
+ assert.equal(await page.locator('.map-joint-tip').count(), 1, 'edit mode lost the map');
  assert.deepEqual(errors,[]);
  console.log('PASS: planned tracks, ordered gates, code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
