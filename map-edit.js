@@ -1,0 +1,233 @@
+// Edit mode for the skill map, behind ?edit.
+//
+// A normal visitor never sees this: without the query parameter the file does
+// nothing at all. With it, the tiles become draggable, and the panel reports
+// what the arrangement costs so a layout can be judged before it is shipped.
+//
+// The counts are a straight-line approximation. The real wires are routed by
+// Graphviz at build time and cannot be recomputed in the browser, so the
+// numbers here count straight lines from each step's dot to each of its tiles.
+// They are for comparing one arrangement against another, not for quoting.
+(function () {
+  if (!/[?&]edit(&|=|$)/.test(location.search)) return;
+  const KEY = 'sanggup-map-edit-v1';
+  const SNAP = 5;
+  const RING = 21;
+  const TILE = [96, 74];
+  const GAP = 8;
+
+  const L = window.SANGGUP_LANDSCAPE;
+  const E = window.SANGGUP_LANDSCAPE_EDGES;
+  if (!L) return;
+  const BOX = L.box;
+  const halfW = TILE[0] / 2;
+  const halfH = TILE[1] / 2;
+
+  const committed = {};
+  for (const [name, s] of Object.entries(L.skills)) committed[name] = [s.at[0], s.at[1]];
+  let pos = load();
+
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        const out = {};
+        for (const [name, at] of Object.entries(committed)) out[name] = Array.isArray(raw[name]) ? raw[name] : at;
+        return out;
+      }
+    } catch {}
+    return { ...committed };
+  }
+  const save = () => localStorage.setItem(KEY, JSON.stringify(pos));
+
+  const clampX = (x) => Math.min(BOX[0] - halfW, Math.max(halfW, x));
+  const clampY = (y) => Math.min(BOX[1] - halfH, Math.max(halfH, y));
+  const snap = (v) => Math.round(v / SNAP) * SNAP;
+
+  // --- the panel -----------------------------------------------------------
+  const panel = document.createElement('div');
+  panel.className = 'map-edit';
+  panel.innerHTML =
+    '<p class="map-edit-title">Map edit mode</p>' +
+    '<p class="map-edit-note">Drag a tile. It snaps to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
+    '<p class="map-edit-stats" id="me-stats"></p>' +
+    '<div class="map-edit-actions"><button type="button" id="me-reset" class="link-btn">Reset to the committed layout</button><button type="button" id="me-copy" class="role-btn">Copy FIXED table</button></div>' +
+    '<textarea id="me-out" class="map-edit-out" readonly spellcheck="false" aria-label="FIXED table for tools/landscape.mjs"></textarea>';
+
+  function tiles() {
+    return [...document.querySelectorAll('.map-node-net')].map((el) => ({
+      el,
+      name: el.querySelector('.map-name').textContent.trim(),
+    }));
+  }
+
+  function segments() {
+    const out = [];
+    for (const [id, joint] of Object.entries(L.joints)) {
+      const dot = (E && E.dots[id]) || null;
+      if (!dot) continue;
+      for (const m of joint.members) {
+        if (!pos[m]) continue;
+        out.push({ id, tile: m, a: dot, b: pos[m] });
+      }
+    }
+    return out;
+  }
+
+  const cross = (p, q, r, s) => {
+    const d = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    return d(p, q, r) > 0 !== d(p, q, s) > 0 && d(r, s, p) > 0 !== d(r, s, q) > 0;
+  };
+
+  function counts() {
+    const segs = segments();
+    let pairs = 0;
+    for (let i = 0; i < segs.length; i++)
+      for (let k = i + 1; k < segs.length; k++) {
+        const A = segs[i], B = segs[k];
+        if (A.tile === B.tile || A.id === B.id) continue;
+        if (cross(A.a, A.b, B.a, B.b)) pairs++;
+      }
+    let through = 0;
+    for (const s of segs) {
+      for (const [name, at] of Object.entries(pos)) {
+        if (name === s.tile) continue;
+        // distance from the tile centre to the straight segment
+        const vx = s.b[0] - s.a[0], vy = s.b[1] - s.a[1];
+        const wx = at[0] - s.a[0], wy = at[1] - s.a[1];
+        const len2 = vx * vx + vy * vy || 1;
+        const t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / len2));
+        if (Math.hypot(s.a[0] + vx * t - at[0], s.a[1] + vy * t - at[1]) < RING) through++;
+      }
+    }
+    const names = Object.keys(pos);
+    const clashes = [];
+    for (let i = 0; i < names.length; i++)
+      for (let k = i + 1; k < names.length; k++) {
+        const a = pos[names[i]], b = pos[names[k]];
+        if (Math.abs(a[0] - b[0]) < TILE[0] + GAP && Math.abs(a[1] - b[1]) < TILE[1] + GAP) clashes.push([names[i], names[k]]);
+      }
+    return { pairs, through, clashes };
+  }
+
+  function fixedText() {
+    return Object.keys(L.skills)
+      .map((n) => "  '" + n + "': [" + pos[n][0] + ', ' + pos[n][1] + '],')
+      .join('\n');
+  }
+
+  function paint() {
+    const { pairs, through, clashes } = counts();
+    const set = new Set(clashes.flat());
+    for (const t of tiles()) {
+      t.el.style.left = (pos[t.name][0] / BOX[0]) * 100 + '%';
+      t.el.style.top = (pos[t.name][1] / BOX[1]) * 100 + '%';
+      t.el.classList.toggle('map-clash', set.has(t.name));
+    }
+    const stats = document.getElementById('me-stats');
+    if (stats) {
+      stats.textContent =
+        'Overlaps ' + clashes.length + ' · straight-line crossings ' + pairs + ' · wires through a tile ' + through;
+      stats.classList.toggle('bad', clashes.length > 0);
+    }
+    const out = document.getElementById('me-out');
+    if (out) out.value = fixedText();
+  }
+
+  function straightWires() {
+    const net = document.getElementById('map-net');
+    if (!net) return;
+    let svg = net.querySelector('svg.map-edit-wires');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'map-edit-wires');
+      svg.setAttribute('viewBox', '0 0 ' + BOX[0] + ' ' + BOX[1]);
+      svg.setAttribute('aria-hidden', 'true');
+      net.insertBefore(svg, net.firstChild);
+    }
+    svg.innerHTML = '';
+    for (const s of segments()) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', s.a[0]);
+      line.setAttribute('y1', s.a[1]);
+      line.setAttribute('x2', s.b[0]);
+      line.setAttribute('y2', s.b[1]);
+      svg.appendChild(line);
+    }
+  }
+
+  function activate() {
+    const net = document.getElementById('map-net');
+    if (!net) return;
+    // the tiles are drawn when the map view opens: open it, then come back
+    if (!net.querySelector('.map-node-net')) {
+      const btn = document.getElementById('map-btn');
+      if (btn) btn.click();
+      setTimeout(activate, 120);
+      return;
+    }
+    if (net.dataset.edit === 'on') return;
+    net.dataset.edit = 'on';
+    document.getElementById('skill-map').hidden = false;
+    document.getElementById('track-list').hidden = true;
+    net.parentNode.insertBefore(panel, net);
+    document.querySelector('.map-wires')?.setAttribute('style', 'display:none');
+    straightWires();
+    paint();
+
+    let drag = null;
+    net.addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.map-node-net');
+      if (!el) return;
+      const name = el.querySelector('.map-name').textContent.trim();
+      drag = { name, el };
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('map-dragging');
+      e.preventDefault();
+    });
+    net.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const r = net.getBoundingClientRect();
+      const x = snap(clampX(((e.clientX - r.left) / r.width) * BOX[0]));
+      const y = snap(clampY(((e.clientY - r.top) / r.height) * BOX[1]));
+      pos[drag.name] = [x, y];
+      drag.el.style.left = (x / BOX[0]) * 100 + '%';
+      drag.el.style.top = (y / BOX[1]) * 100 + '%';
+    });
+    const stop = () => {
+      if (!drag) return;
+      drag.el.classList.remove('map-dragging');
+      drag = null;
+      save();
+      straightWires();
+      paint();
+    };
+    net.addEventListener('pointerup', stop);
+    net.addEventListener('pointercancel', stop);
+
+    document.getElementById('me-reset').addEventListener('click', () => {
+      pos = { ...committed };
+      save();
+      straightWires();
+      paint();
+    });
+    document.getElementById('me-copy').addEventListener('click', async () => {
+      const out = document.getElementById('me-out');
+      out.value = fixedText();
+      try {
+        await navigator.clipboard.writeText(out.value);
+        document.getElementById('me-copy').textContent = 'Copied';
+        setTimeout(() => (document.getElementById('me-copy').textContent = 'Copy FIXED table'), 1500);
+      } catch {
+        out.select();
+      }
+    });
+  }
+
+  // the map is drawn when the view opens; try now and again when it redraws
+  const boot = () => setTimeout(activate, 0);
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
+  const net = document.getElementById('map-net');
+  if (net) new MutationObserver(() => { if (!net.dataset.edit) activate(); }).observe(net, { childList: true });
+})();
