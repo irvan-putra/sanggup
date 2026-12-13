@@ -306,6 +306,19 @@ async function openTile(page,name){
    lines,
    members,
    hereLeft: here ? here.style.left : null,
+   tileJointOverlaps: (() => {
+    const box = (n) => n.getBoundingClientRect();
+    const tiles = [...document.querySelectorAll('.map-node-net')].map(box);
+    const joints = [...document.querySelectorAll('.map-joint')].map(box);
+    const hit = (a, b) =>
+     Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 1 &&
+     Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 1;
+    let n = 0;
+    for (const t of tiles) for (const j of joints) if (hit(t, j)) n++;
+    for (let i = 0; i < joints.length; i++)
+     for (let k = i + 1; k < joints.length; k++) if (hit(joints[i], joints[k])) n++;
+    return n;
+   })(),
    nearest: [...document.querySelectorAll('.nearest-row .nr-name')].map((n) => n.textContent),
    statsText: (document.getElementById('map-stats') || {}).textContent || '',
   };
@@ -314,6 +327,7 @@ async function openTile(page,name){
  assert.equal(land.joints, 22, 'landscape.js does not cover all 22 shared steps');
  assert.equal(land.nodes, 25, 'the map drew ' + land.nodes + ' tiles, not 25');
  assert.equal(land.overlaps, 0, land.overlaps + ' pairs of tiles overlap on the map');
+ assert.equal(land.tileJointOverlaps, 0, land.tileJointOverlaps + ' joint diamonds sit on a tile or on each other');
  assert.equal(land.lines, land.members, 'the faint wires are not one per skill-in-step');
  assert.ok(land.hereLeft !== null, 'the you-are-here marker is missing');
  assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
