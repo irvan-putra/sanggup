@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');
+(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('https://vanipy.com/sanggup/?live=1',{waitUntil:'load'});
+await p.waitForSelector('.track-card');
+console.log('tiles', await p.locator('.track-card:not(:disabled)').count());
+console.log('last tile', JSON.stringify(await p.locator('.track-card').last().getAttribute('aria-label')));
+await p.screenshot({path:'/tmp/live-grid.png'});
+await p.goto('https://vanipy.com/sanggup/?live=1#modelling',{waitUntil:'load'});
+await p.waitForSelector('#stage-list .stage-card');
+console.log('title', await p.locator('#path-title').innerText());
+console.log('stages', await p.locator('.stage-card').count());
+console.log('first stage', await p.locator('#stage-dm1 h3').innerText());
+await p.screenshot({path:'/tmp/live-path.png'});
+await p.locator('#stage-dm8 header').scrollIntoViewIfNeeded();
+await p.waitForTimeout(200);
+await p.screenshot({path:'/tmp/live-dm8.png'});
+console.log('errors', JSON.stringify(errs));
+await b.close();})();
