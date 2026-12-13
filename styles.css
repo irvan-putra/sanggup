@@ -358,6 +358,11 @@ footer {
 #map-net[data-edit="on"] svg.map-wires { display: none; }
 #map-net[data-edit="on"] .map-node-net, #map-net[data-edit="on"] .map-joint { cursor: pointer; }
 .map-node-net.map-clash .map-ring { box-shadow: 0 0 0 3px #b3261e; }
+/* A wire running through a tile is a different complaint from two tiles
+   overlapping, so it gets a different shape as well as a different colour: a
+   dashed amber outline, which sits outside the red ring and the purple
+   selection ring and survives both being on the same tile. */
+.map-node-net.map-through .map-ring { outline: 2px dashed #b26a00; outline-offset: 5px; }
 .map-edit-label { display: block; margin: 0.5rem 0 0.2rem; font-weight: 600; }
 .map-joint { touch-action: none; }
 /* A selected object in edit mode has to be obvious at phone size, and it has to

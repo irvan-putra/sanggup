@@ -576,6 +576,84 @@ const finalTiles = await page.locator('#me-out').inputValue();
  await page.waitForTimeout(300);
  assert.equal(await page.locator('#me-out').inputValue(), outText, 'reset did not restore the committed layout');
  assert.equal(await page.locator('#me-dots').inputValue(), dotTap.before, 'reset did not restore the committed dots');
+
+// A wire through a tile is marked, and named after the count. The names and the
+// marks come from the same walk, so they have to agree.
+const throughState = async () => page.evaluate(() => {
+ const text = document.getElementById('me-stats').textContent;
+ const m = text.match(/wires through a tile (\d+)(?:: (.*))?$/);
+ const names = [];
+ let more = 0;
+ if (m && m[2]) {
+  for (const part of m[2].split(', ')) {
+   const mm = part.match(/^and (\d+) more$/);
+   if (mm) more = +mm[1];
+   else names.push(part);
+  }
+ }
+ const marked = [...document.querySelectorAll('.map-node-net.map-through')].map((el) => el.querySelector('.map-name').textContent.trim());
+ return { count: m ? +m[1] : -1, names, more, marked, text };
+});
+const committed = await throughState();
+assert.ok(committed.count > 0, 'the committed layout has no wire through a tile to check');
+assert.ok(committed.marked.length > 0, 'no tile is marked as crossed');
+assert.equal(committed.names.length + committed.more, committed.marked.length, 'the named tiles do not match the marked tiles');
+for (const name of committed.names) assert.ok(committed.marked.includes(name), 'a named tile is not marked: ' + name);
+await page.evaluate(() => document.getElementById('map-btn').click());
+await page.waitForTimeout(700);
+const afterRebuild = await throughState();
+assert.deepEqual(afterRebuild.marked.slice().sort(), committed.marked.slice().sort(), 'a redraw lost the crossed-tile marks');
+assert.deepEqual(afterRebuild.names.slice().sort(), committed.names.slice().sort(), 'a redraw lost the crossed-tile names');
+// a tile that is both overlapped and crossed has to show both marks
+const bothStates = await page.evaluate(async () => {
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ const net = document.getElementById('map-net');
+ const tap = (x, y) => {
+  const el = document.elementFromPoint(x, y) || net;
+  const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 12, pointerType: 'touch', isPrimary: true };
+  el.dispatchEvent(new PointerEvent('pointerdown', o));
+  el.dispatchEvent(new PointerEvent('pointerup', o));
+ };
+ const crossed = document.querySelector('.map-node-net.map-through');
+ crossed.scrollIntoView({ block: 'center' });
+ await sleep(300);
+ const cr = crossed.getBoundingClientRect();
+ const others = [...document.querySelectorAll('.map-node-net')].filter((el) => {
+  if (el === crossed) return false;
+  const r = el.getBoundingClientRect();
+  return r.top > 120 && r.bottom < innerHeight - 120;
+ });
+ const mover = others[0];
+ const mr = mover.getBoundingClientRect();
+ tap(mr.x + mr.width / 2, mr.y + mr.height * 0.4);
+ await sleep(120);
+ let spot = null;
+ for (const [dx, dy] of [[62, 0], [-62, 0], [0, 55], [70, 30], [-70, -30]]) {
+  const x = cr.x + cr.width / 2 + dx, y = cr.y + cr.height / 2 + dy;
+  const el = document.elementFromPoint(x, y);
+  if (el && el.closest('#map-net') && !el.closest('.map-node-net') && !el.closest('.map-joint')) { spot = { x, y }; break; }
+ }
+ if (!spot) return { ok: false, why: 'no free spot beside the crossed tile' };
+ tap(spot.x, spot.y);
+ await sleep(250);
+ const ring = crossed.querySelector('.map-ring');
+ const style = getComputedStyle(ring);
+ return {
+  ok: true,
+  name: crossed.querySelector('.map-name').textContent.trim(),
+  clash: crossed.classList.contains('map-clash'),
+  through: crossed.classList.contains('map-through'),
+  outline: style.outlineStyle + ' ' + style.outlineColor,
+  shadow: style.boxShadow,
+  text: document.getElementById('me-stats').textContent,
+ };
+});
+assert.ok(bothStates.ok, bothStates.why || 'could not build the both-marks state');
+assert.ok(bothStates.clash, 'the crossed tile did not take the overlap mark');
+assert.ok(bothStates.through, 'the overlapped tile lost its crossed mark');
+assert.match(bothStates.outline, /dashed/, 'the crossed mark is not drawn as a dashed outline');
+assert.match(bothStates.shadow, /179, 38, 30/, 'the overlap ring is missing beside the crossed mark');
+assert.ok(bothStates.text.includes(bothStates.name), 'the panel does not name the crossed tile');
  await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
 
  // the map is one net: every path is on it, and nothing is left outside
