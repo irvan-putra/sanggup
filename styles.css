@@ -360,3 +360,5 @@ footer {
 .map-node-net.map-dragging { z-index: 5; cursor: grabbing; }
 .map-node-net { cursor: grab; }
 .map-node-net.map-clash .map-ring { box-shadow: 0 0 0 3px #b3261e; }
+.map-edit-label { display: block; margin: 0.5rem 0 0.2rem; font-weight: 600; }
+.map-joint { touch-action: none; }
