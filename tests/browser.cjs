@@ -24,7 +24,7 @@ async function openTile(page,name){
  const url=process.env.TEST_URL||`http://127.0.0.1:${server.address().port}`;
  await page.goto(url);
  assert.equal(await page.locator('.track-card:disabled').count(),0);
- assert.equal(await page.locator('.track-card:not(:disabled)').count(),26);
+ assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  await page.getByRole('button',{name:/^Cooking,/}).click();
  assert.equal(await page.locator('.stage-card.locked').count(),6);
  await page.getByRole('button',{name:'I did it',exact:true}).click();
@@ -70,7 +70,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.stage-card.done').count(),7);
  await page.locator('#back-to-tracks').click();
  // new tracks: every one has notes and sources, practice stages complete in order, state survives reload
- for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security basics,/,8,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking,/,5,/cannot listen to your talk/],[/^Presentation,/,5,/does not make your slides/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^3D modelling,/,8,/not a professional CAD/]]) {
+ for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security basics,/,8,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^3D modelling,/,9,/not a professional CAD/]]) {
   await page.goto(url);
   await openTile(page,name);
   assert.match(await page.locator('#path-note').innerText(),noteRe);
@@ -92,7 +92,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.stage-card.done').count(),8);
  assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
  // every stage card on every path renders real content, never schema gaps like "undefined"
- for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security basics,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking,/,/^Presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^3D modelling,/]) {
+ for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security basics,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking and presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^3D modelling,/]) {
   await page.goto(url);
   await openTile(page,name);
   const cards=await page.locator('.stage-card').allInnerTexts();
@@ -105,13 +105,16 @@ async function openTile(page,name){
  assert.equal(await page.locator('.track-card').count(),0);
  await page.locator('#back-to-tracks').click();
  await page.locator('.track-card:not(:disabled)').nth(24).waitFor();
- assert.equal(await page.locator('.track-card:not(:disabled)').count(),26);
+ assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  await page.getByRole('button',{name:/^Money and FIRE,/}).click();
  await page.locator('#path-title').waitFor();
  assert.equal(new URL(page.url()).hash,'#money');
  await page.goto(url+'/#career');
  await page.locator('#path-title').waitFor();
  assert.match(await page.locator('#path-title').innerText(),/^Career/);
+ await page.goto(url+'/#presenting');
+ await page.locator('#path-title').waitFor();
+ assert.match(await page.locator('#path-title').innerText(),/^Public speaking and presentation/);
  await page.goto(url+'/#languages');
  await page.locator('#path-title').waitFor();
  assert.match(await page.locator('#path-title').innerText(),/^Languages/);
@@ -152,7 +155,7 @@ async function openTile(page,name){
  assert.equal(await page.evaluate(()=>window.scrollY),0);
  await page.goto(url+'/#nope');
  await page.locator('.track-card:not(:disabled)').nth(24).waitFor();
- assert.equal(await page.locator('.track-card:not(:disabled)').count(),26);
+ assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  // older saved progress (0.1.x shape) still loads and keeps cooking progress
  await page.goto(url);
  await page.evaluate(()=>localStorage.setItem('sanggup-demo-v1',JSON.stringify({done:{c1:true},archive:[{stageId:'c1',track:'Cooking',title:'Set up before you cook',how:'self',note:'',when:new Date().toISOString()}],requests:[]})));

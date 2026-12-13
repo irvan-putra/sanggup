@@ -702,7 +702,7 @@ function applyRoute() {
     renderTracks();
     return;
   }
-  const alias = { career: "work", clientwork: "work", firstaid: "disaster", languages: "language" };
+  const alias = { career: "work", clientwork: "work", firstaid: "disaster", languages: "language", presenting: "speaking" };
   const track = (window.SANGGUP_TRACKS || []).find(
     (t) => t.id === (alias[id] || id) && t.status !== "planned"
   );
