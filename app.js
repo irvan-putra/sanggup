@@ -276,7 +276,9 @@ function landscapePosition() {
     if (!at) continue;
     if (track.stages.some((s) => isDone(s.id))) started.push(at);
   }
-  if (!started.length) return [LAND_BOX[0] / 2, LAND_BOX[1] / 2];
+  // nothing logged yet: the marker rests on Self care rather than the middle of
+  // the picture, which he asked for ("choose self care if no start yet")
+  if (!started.length) return landscapeAt('Self care') || [LAND_BOX[0] / 2, LAND_BOX[1] / 2];
   return [
     started.reduce((a, p) => a + p[0], 0) / started.length,
     started.reduce((a, p) => a + p[1], 0) / started.length,
@@ -388,18 +390,9 @@ function renderLandscape(joints) {
   here.style.left = (pos[0] / LAND_BOX[0]) * 100 + '%';
   here.style.top = (pos[1] / LAND_BOX[1]) * 100 + '%';
   here.setAttribute('aria-hidden', 'true');
-  here.innerHTML = '<span>you are here</span>';
+  // the label is for screen readers only: on the map the dot speaks for itself
+  here.innerHTML = '<span class="visually-hidden">you are here</span>';
   net.appendChild(here);
-  // a tile label can sit where the marker's own label would go: flip it below
-  const mine = here.querySelector('span');
-  if (mine) {
-    const a = mine.getBoundingClientRect();
-    const clash = [...net.querySelectorAll('.map-name, .map-count')].some((el) => {
-      const b = el.getBoundingClientRect();
-      return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
-    });
-    if (clash) here.classList.add('below');
-  }
 }
 
 // A joint lists the paths that share the step, and each row opens that path.
