@@ -709,8 +709,9 @@ await page.goto(url);
 await page.locator('#map-btn').click();
 await page.locator('#skill-map:not([hidden])').waitFor();
 await page.waitForTimeout(500);
-assert.equal(await page.locator('.map-joint-tip').count(), 1, 'the map has no joint label');
-assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the joint label is showing with nothing pointed at');
+assert.equal(await page.locator('.map-joint-tip').count(), 1, 'the map has no joint card');
+assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the joint card is showing with nothing opened');
+assert.equal(await page.locator('#map-joint-detail').count(), 0, 'the old panel under the map is still there');
 const noReflow = async () => page.evaluate(() => {
  const net = document.getElementById('map-net').getBoundingClientRect();
  return { h: +net.height.toFixed(2), w: +net.width.toFixed(2) };
@@ -726,8 +727,8 @@ const edgesOf = await page.evaluate(() => {
  return { left: pick((d) => d.x), right: pick((d) => -d.x), top: pick((d) => d.y), bottom: pick((d) => -d.y), mid: pick((d) => Math.abs(d.x - (net.x + net.width / 2)) + Math.abs(d.y - (net.y + net.height / 2))) };
 });
 for (const [where, dot] of Object.entries(edgesOf)) {
- await page.locator('.map-joint[data-joint="' + dot.id + '"]').hover();
- await page.waitForTimeout(120);
+ await page.locator('.map-joint[data-joint="' + dot.id + '"]').click();
+ await page.waitForTimeout(160);
  const shown = await page.evaluate(() => {
   const tip = document.querySelector('.map-joint-tip');
   const net = document.getElementById('map-net').getBoundingClientRect();
@@ -742,17 +743,17 @@ for (const [where, dot] of Object.entries(edgesOf)) {
    net: [Math.round(net.left), Math.round(net.top), Math.round(net.width), Math.round(net.height)],
   };
  });
- assert.ok(shown.visible, 'pointing at the ' + where + ' dot did not show its name');
- assert.equal(shown.text, dot.name, 'the label does not carry the dot\'s name at the ' + where + ' dot');
+ assert.ok(shown.visible, 'tapping the ' + where + ' dot did not open its card');
+ assert.ok(shown.text.includes(dot.name), 'the card does not carry the step name at the ' + where + ' dot: ' + shown.text.slice(0, 90));
  assert.ok(shown.z > 0, 'the label is not layered above the map');
  assert.ok(shown.inside, 'the label runs off the canvas at the ' + where + ' dot: ' + JSON.stringify(shown));
 }
 const afterTip = await noReflow();
 assert.deepEqual(afterTip, beforeTip, 'showing the label moved the map: ' + JSON.stringify({ beforeTip, afterTip }));
 assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.map-joint-tip')).position), 'absolute', 'the label is in the flow, so it can push the map');
-await page.mouse.move(2, 2);
+await page.mouse.click(2, 2);
 await page.waitForTimeout(150);
-assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the label stayed after the pointer left');
+assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card stayed after a tap elsewhere');
 
 // the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
@@ -767,10 +768,10 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the label
  assert.equal(await page.locator('#map-nodes').count(),0);
  // a joint lists the paths that share the step, and each row opens its path
  await page.locator('.map-joint').first().click();
- assert.match(await page.locator('#map-joint-detail').innerText(),/Conflict modes/);
- assert.equal(await page.locator('#map-joint-detail .joint-row').count(),3);
- assert.match(await page.locator('#map-joint-detail').innerText(),/8 of 10/);
- await page.locator('#map-joint-detail .joint-row').first().click();
+ assert.match(await page.locator('.map-joint-tip').innerText(),/Conflict modes/);
+ assert.equal(await page.locator('.map-joint-tip .joint-row').count(),3);
+ assert.match(await page.locator('.map-joint-tip').innerText(),/8 of 10/);
+ await page.locator('.map-joint-tip .joint-row').first().click();
  assert.match(await page.locator('#path-title').innerText(),/Decisions and priorities/);
  await page.locator('#back-to-tracks').click();
  await page.getByRole('button',{name:/^Cooking,/}).click();

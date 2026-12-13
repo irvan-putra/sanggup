@@ -357,39 +357,40 @@ function renderLandscape(joints) {
   }
   net.appendChild(svg);
 
-  // One label for the whole map, moved next to whichever dot is showing.
+  // The joint card floats beside its dot instead of sitting under the map: the
+  // canvas is the thing being read, so the answer belongs on it. It is
+  // positioned absolutely, so it takes no space and nothing reflows, and it is
+  // moved to the other side of the dot near any edge rather than being clipped.
   const tip = document.createElement('div');
   tip.className = 'map-joint-tip';
-  tip.setAttribute('aria-hidden', 'true');
+  tip.setAttribute('role', 'group');
+  tip.setAttribute('aria-label', 'Step detail');
   net.appendChild(tip);
-  function showTip(btn) {
-    const name = btn.dataset.name || '';
-    if (!name) return;
-    tip.textContent = name;
-    tip.dataset.show = 'on';
+  jointTipEl = tip;
+  jointTipPlace = (btn) => {
     const nr = net.getBoundingClientRect();
     const x = (parseFloat(btn.style.left) / 100) * nr.width;
     const y = (parseFloat(btn.style.top) / 100) * nr.height;
+    tip.style.maxHeight = Math.max(80, nr.height - 8) + 'px';
     const w = tip.offsetWidth;
     const h = tip.offsetHeight;
-    const gap = 16;
+    const gap = 14;
     let left = x + gap;
-    // flip to the other side rather than run off the canvas
     if (left + w > nr.width - 4) left = x - gap - w;
     if (left < 4) left = Math.max(4, Math.min(x + gap, nr.width - w - 4));
     let top = y - h / 2;
-    top = Math.min(Math.max(top, 4), nr.height - h - 4);
+    top = Math.min(Math.max(top, 4), Math.max(4, nr.height - h - 4));
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
-  }
-  function hideTip() {
-    delete tip.dataset.show;
-  }
-  if (!window.__jointTipOutside) {
-    window.__jointTipOutside = true;
+  };
+  if (!window.__jointCardOutside) {
+    window.__jointCardOutside = true;
     document.addEventListener('pointerdown', (e) => {
-      if (!e.target.closest('.map-joint')) hideTip();
+      if (!e.target.closest('.map-joint') && !e.target.closest('.map-joint-tip')) closeJoint();
     }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeJoint();
+    });
   }
 
   for (const track of window.SANGGUP_TRACKS) {
@@ -418,16 +419,9 @@ function renderLandscape(joints) {
       j.group.name + ': ' + j.tracks.map((t) => t.title).join(', ') +
         '. Opens the stages that share this step.'
     );
-    btn.addEventListener('click', () => showJoint(j));
-    // The dot's name floats next to the dot. The canvas is the thing being
-    // read, so the answer belongs on it, and the label is positioned absolutely
-    // inside the map: it covers tiles and wires if it has to, and it never
-    // takes space, so nothing reflows to make room for it.
-    btn.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') showTip(btn); });
-    btn.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hideTip(); });
-    btn.addEventListener('pointerdown', () => showTip(btn));
-    btn.addEventListener('focus', () => showTip(btn));
-    btn.addEventListener('blur', hideTip);
+    // A click is the only way in: focus fires before the click that caused it,
+    // and toggling on both would open and close the card in one tap.
+    btn.addEventListener('click', () => showJoint(j, btn));
     net.appendChild(btn);
   }
   // No marker is drawn any more: landscapePosition() still answers "where is
@@ -436,12 +430,21 @@ function renderLandscape(joints) {
 }
 
 // A joint lists the paths that share the step, and each row opens that path.
-function showJoint(j) {
-  const box = $('map-joint-detail');
-  if (!box) return;
-  if (box.dataset.open === j.group.id) {
-    box.hidden = true;
-    box.dataset.open = '';
+// The card lives on the map, next to its dot, and closes on a second tap on the
+// same dot, a tap anywhere else, Escape, or opening another dot.
+let jointTipEl = null;
+let jointTipPlace = null;
+let jointOpenId = '';
+
+function closeJoint() {
+  jointOpenId = '';
+  if (jointTipEl) delete jointTipEl.dataset.show;
+}
+
+function showJoint(j, btn) {
+  if (!jointTipEl || !jointTipPlace) return;
+  if (jointOpenId === j.group.id) {
+    closeJoint();
     return;
   }
   const rows = j.tracks
@@ -458,16 +461,18 @@ function showJoint(j) {
       );
     })
     .join('');
-  box.innerHTML =
+  jointTipEl.innerHTML =
     `<p class="joint-title">${j.number}. ${escapeText(j.group.name)}</p>` +
     `<p class="joint-note">One step, ${j.tracks.length} places. Ticking it in any of them ticks it in all.</p>` +
     rows;
-  box.hidden = false;
-  box.dataset.open = j.group.id;
-  box.querySelectorAll('button.joint-row').forEach((b) => {
+  jointTipEl.dataset.show = 'on';
+  jointOpenId = j.group.id;
+  jointTipPlace(btn);
+  jointTipEl.querySelectorAll('button.joint-row').forEach((b) => {
     b.addEventListener('click', () => {
       const track = window.SANGGUP_TRACKS.find((t) => t.id === b.dataset.path);
       if (!track) return;
+      closeJoint();
       location.hash = track.id;
       renderPath(track);
       window.scrollTo(0, 0);
@@ -499,11 +504,6 @@ function renderMap() {
     return { number: i + 1, group: group, tracks: tracks, at: LANDSCAPE.joints[group.id] || null };
   }).filter((j) => j.tracks.length > 1);
   renderLandscape(joints);
-  const detail = $('map-joint-detail');
-  if (detail) {
-    detail.hidden = true;
-    detail.dataset.open = '';
-  }
   const started = [];
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
