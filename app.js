@@ -390,6 +390,16 @@ function renderLandscape(joints) {
   here.setAttribute('aria-hidden', 'true');
   here.innerHTML = '<span>you are here</span>';
   net.appendChild(here);
+  // a tile label can sit where the marker's own label would go: flip it below
+  const mine = here.querySelector('span');
+  if (mine) {
+    const a = mine.getBoundingClientRect();
+    const clash = [...net.querySelectorAll('.map-name, .map-count')].some((el) => {
+      const b = el.getBoundingClientRect();
+      return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
+    });
+    if (clash) here.classList.add('below');
+  }
 }
 
 // A joint lists the paths that share the step, and each row opens that path.
