@@ -213,7 +213,17 @@ $("role-teacher").addEventListener("click", () => setRole("teacher"));
 // If the generated artifact is missing, the map hides itself rather than taking
 // the whole app down: the skill list below is still usable.
 const LANDSCAPE = window.SANGGUP_LANDSCAPE || null;
+// The wires are routed once, at build time, so each one can go around the tiles
+// and their labels instead of across them: see tools/landscape-edges.mjs. When
+// that artifact is missing the map still draws, with straight lines.
+const EDGES = window.SANGGUP_LANDSCAPE_EDGES || null;
 const LAND_BOX = LANDSCAPE ? LANDSCAPE.box : [390, 1300];
+
+function jointAt(id) {
+  if (EDGES && EDGES.dots && EDGES.dots[id]) return EDGES.dots[id];
+  const j = LANDSCAPE && LANDSCAPE.joints[id];
+  return j ? j.at : null;
+}
 
 function trackOfStageId(id) {
   return window.SANGGUP_TRACKS.find((t) => t.stages.some((s) => s.id === id));
@@ -313,16 +323,23 @@ function renderLandscape(joints) {
   svg.setAttribute('class', 'map-wires');
   svg.setAttribute('aria-hidden', 'true');
   for (const j of joints) {
-    const at = LANDSCAPE.joints[j.group.id];
+    const at = jointAt(j.group.id);
     if (!at) continue;
     for (const track of j.tracks) {
       const from = landscapeAt(track.short);
       if (!from) continue;
+      const d = EDGES && EDGES.paths && EDGES.paths[j.group.id + '|' + track.short];
+      if (d) {
+        const wire = document.createElementNS(svgNS, 'path');
+        wire.setAttribute('d', d);
+        svg.appendChild(wire);
+        continue;
+      }
       const line = document.createElementNS(svgNS, 'line');
       line.setAttribute('x1', from[0]);
       line.setAttribute('y1', from[1]);
-      line.setAttribute('x2', at.at[0]);
-      line.setAttribute('y2', at.at[1]);
+      line.setAttribute('x2', at[0]);
+      line.setAttribute('y2', at[1]);
       svg.appendChild(line);
     }
   }
@@ -338,14 +355,14 @@ function renderLandscape(joints) {
     net.appendChild(node);
   }
   for (const j of joints) {
-    const at = LANDSCAPE.joints[j.group.id];
+    const at = jointAt(j.group.id);
     if (!at) continue;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'map-joint';
     btn.dataset.joint = j.group.id;
-    btn.style.left = (at.at[0] / LAND_BOX[0]) * 100 + '%';
-    btn.style.top = (at.at[1] / LAND_BOX[1]) * 100 + '%';
+    btn.style.left = (at[0] / LAND_BOX[0]) * 100 + '%';
+    btn.style.top = (at[1] / LAND_BOX[1]) * 100 + '%';
     btn.innerHTML = `<span>${j.number}</span>`;
     btn.setAttribute(
       'aria-label',
