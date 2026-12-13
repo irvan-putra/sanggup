@@ -22,6 +22,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 export const ARTIFACT = path.join(root, 'landscape-edges.js');
 export const RING = 21; // tile icon circle, px
+
+// Hand-placed dots, from the map editor (?edit). One line per shared step, in
+// the same shape the editor exports. Empty means the generator places them:
+// centroid of the members, nudged clear of tiles, labels, other dots and other
+// steps' wires. Filled means every dot is exactly where it was put, and a dot
+// that lands on a wire is reported rather than quietly moved.
+export const DOTS = {};
 export const CLEAR = 3; // daylight a wire keeps from a label or a ring
 const TILE_BOX = 50; // what the router treats a tile as
 const JOINT = 0.01; // the dot node is a point: wires start at the dot's centre
@@ -385,25 +392,67 @@ export function readArtifact() {
   return JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1));
 }
 
+// A hand-placed dot is allowed to sit anywhere; this only says where the
+// arrangement costs clarity, so the page can render his position and the build
+// can report the count instead of silently correcting it.
+export function dotViolations(dots, paths, L, labels) {
+  const out = [];
+  const curves = Object.entries(paths).map(([key, d]) => ({ id: key.split('|')[0], pts: samplePath(d, 16) }));
+  for (const [id, p] of Object.entries(dots)) {
+    for (const name of Object.keys(L.skills)) {
+      const at = L.skills[name].at;
+      if (Math.hypot(p[0] - at[0], p[1] - at[1]) < RING + 6) out.push(id + ' on tile ' + name);
+      const b = labels[name];
+      if (inLabel(p[0], p[1], b, 2)) out.push(id + ' on label ' + name);
+    }
+    let worst = Infinity;
+    let owner = null;
+    for (const { id: other, pts } of curves) {
+      if (other === id) continue;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i];
+        const [bx, by] = pts[i + 1];
+        const dx = bx - ax;
+        const dy = by - ay;
+        const len2 = dx * dx + dy * dy || 1;
+        let t = ((p[0] - ax) * dx + (p[1] - ay) * dy) / len2;
+        t = Math.max(0, Math.min(1, t));
+        const d = Math.hypot(p[0] - (ax + dx * t), p[1] - (ay + dy * t));
+        if (d < worst) { worst = d; owner = other; }
+      }
+    }
+    if (worst < 12) out.push(id + ' on wire of ' + owner + ' (' + worst.toFixed(1) + 'px)');
+  }
+  return out;
+}
+
 export function build(labels) {
   const L = readLandscape();
   const dots = placeDots(L, labels);
+  const handPlaced = Object.keys(DOTS).length > 0;
+  if (handPlaced) for (const [id, at] of Object.entries(DOTS)) dots[id] = [at[0], at[1]];
   let paths = clearPaths(route(L, labels, dots), labels, dots, L);
   // Wires and dots constrain each other: move the dots off other steps' wires,
-  // route again, and repeat until a pass moves nothing.
+  // route again, and repeat until a pass moves nothing. A hand-placed dot is
+  // left alone; moving it would undo the arrangement it came from.
   const moved = new Set();
-  for (let pass = 0; pass < 4; pass++) {
-    const step = pushDotsOffWires(dots, L, labels, paths);
-    if (!step.size) break;
-    for (const id of step) moved.add(id);
-    paths = clearPaths(route(L, labels, dots), labels, dots, L);
+  if (!handPlaced) {
+    for (let pass = 0; pass < 4; pass++) {
+      const step = pushDotsOffWires(dots, L, labels, paths);
+      if (!step.size) break;
+      for (const id of step) moved.add(id);
+      paths = clearPaths(route(L, labels, dots), labels, dots, L);
+    }
   }
+  const violations = handPlaced ? dotViolations(dots, paths, L, labels) : [];
   return {
     generatedFrom: 'landscape.js + label boxes measured in the browser',
     inputHash: inputHash(labels),
     ring: RING,
     wireClear: 12,
     dotsMoved: [...moved].sort(),
+    dotsHandPlaced: handPlaced,
+    dotViolations: violations,
     labels,
     dots,
     paths,
@@ -423,4 +472,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const art = build(labels);
   fs.writeFileSync(ARTIFACT, 'window.SANGGUP_LANDSCAPE_EDGES = ' + JSON.stringify(art, null, 1) + ';\n');
   console.log('wrote landscape-edges.js: ' + Object.keys(art.paths).length + ' wires, ' + Object.keys(art.dots).length + ' dots');
+  if (art.dotsHandPlaced && art.dotViolations.length) {
+    console.warn('hand-placed dots with a problem: ' + art.dotViolations.length);
+    for (const v of art.dotViolations) console.warn('  ' + v);
+    console.warn('These are reported, not corrected: the dots stay where they were placed.');
+  }
 }
