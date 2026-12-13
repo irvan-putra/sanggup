@@ -65,7 +65,7 @@
   panel.className = 'map-edit';
   panel.innerHTML =
     '<p class="map-edit-title">Map edit mode</p>' +
-    '<p class="map-edit-note">Drag a tile or a dot. Both snap to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
+    '<p class="map-edit-note">Tap a tile or a dot to pick it up, tap the map to place it, tap it again to let go. Snaps to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
     '<p class="map-edit-stats" id="me-stats"></p>' +
     '<div class="map-edit-actions"><button type="button" id="me-reset" class="link-btn">Reset to the committed layout</button><button type="button" id="me-copy" class="role-btn">Copy FIXED table</button></div>' +
     '<label class="map-edit-label" for="me-out">Tiles: FIXED for tools/landscape.mjs</label>' +
@@ -210,45 +210,57 @@
     straightWires();
     paint();
 
-    let drag = null;
+    // Tap to select, tap the canvas to place, tap the selected object to let go.
+    // A drag is not an interaction here: the canvas is taller than the screen,
+    // so scrolling it is the common gesture and must move nothing.
+    const MOVE_LIMIT = 12; // px a pointer may wander and still count as a tap
+    let press = null;
+    let selected = null;
+
+    const objectAt = (el) => {
+      const dot = el.closest('.map-joint');
+      if (dot) return { kind: 'dot', id: dot.dataset.joint, el: dot };
+      const tile = el.closest('.map-node-net');
+      if (tile) return { kind: 'tile', name: tile.querySelector('.map-name').textContent.trim(), el: tile };
+      return null;
+    };
+
+    function select(obj) {
+      for (const el of net.querySelectorAll('.map-selected')) el.classList.remove('map-selected');
+      selected = obj;
+      if (obj) obj.el.classList.add('map-selected');
+    }
+
     net.addEventListener('pointerdown', (e) => {
-      const dotEl = e.target.closest('.map-joint');
-      if (dotEl) {
-        drag = { dot: dotEl.dataset.joint, el: dotEl };
-        try { dotEl.setPointerCapture(e.pointerId); } catch {}
-        dotEl.classList.add('map-dragging');
-        e.preventDefault();
+      if (e.target.closest('.map-edit')) return;
+      press = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    net.addEventListener('pointercancel', () => { press = null; });
+    net.addEventListener('pointerup', (e) => {
+      if (!press || press.id !== e.pointerId) { press = null; return; }
+      const moved = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+      press = null;
+      if (moved > MOVE_LIMIT) return; // that was a scroll, not a tap
+
+      const hit = objectAt(e.target);
+      if (hit) {
+        const same = selected && ((hit.kind === 'dot' && selected.kind === 'dot' && selected.id === hit.id) ||
+                                  (hit.kind === 'tile' && selected.kind === 'tile' && selected.name === hit.name));
+        select(same ? null : hit);
+        paint();
         return;
       }
-      const el = e.target.closest('.map-node-net');
-      if (!el) return;
-      const name = el.querySelector('.map-name').textContent.trim();
-      drag = { name, el };
-      try { el.setPointerCapture(e.pointerId); } catch {}
-      el.classList.add('map-dragging');
-      e.preventDefault();
-    });
-    net.addEventListener('pointermove', (e) => {
-      if (!drag) return;
+      if (!selected) return;
       const r = net.getBoundingClientRect();
       const x = snap(clampX(((e.clientX - r.left) / r.width) * BOX[0]));
       const y = snap(clampY(((e.clientY - r.top) / r.height) * BOX[1]));
-      if (drag.dot) dotPos[drag.dot] = [x, y];
-      else pos[drag.name] = [x, y];
-      drag.el.style.left = (x / BOX[0]) * 100 + '%';
-      drag.el.style.top = (y / BOX[1]) * 100 + '%';
-    });
-    const stop = () => {
-      if (!drag) return;
-      drag.el.classList.remove('map-dragging');
-      const wasDot = !!drag.dot;
-      drag = null;
-      if (wasDot) saveDots(); else save();
+      if (selected.kind === 'dot') dotPos[selected.id] = [x, y];
+      else pos[selected.name] = [x, y];
+      if (selected.kind === 'dot') saveDots(); else save();
       straightWires();
       paint();
-    };
-    net.addEventListener('pointerup', stop);
-    net.addEventListener('pointercancel', stop);
+      selected.el.classList.add('map-selected');
+    });
 
     document.getElementById('me-reset').addEventListener('click', () => {
       pos = { ...committed };
