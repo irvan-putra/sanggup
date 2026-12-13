@@ -64,13 +64,14 @@ app.
   picture cannot disagree with the numbers. A dashed amber ring marks every
   tile a wire runs through, and the panel names them after the count, most
   crossed first. Issues #18, #19 and #20.
-- **A dot's name floats over the map.** Pointing at a joint dot, or focusing it
-  with a keyboard, shows its name in a small label next to the dot, layered over
-  the tiles and wires and allowed to cover them. It takes no space in the
-  layout, so nothing reflows and the canvas never resizes, and it flips to the
-  other side of the dot near any edge so it cannot be clipped. The name still
-  appears in the joint panel after a tap, which is where the paths are listed.
-  Issue #23.
+- **A dot opens the whole step card on the map.** Tapping a joint dot floats
+  its card beside the dot, over the tiles and wires: the numbered step name, the
+  "one step, N places" sentence, and each place with its description and
+  progress. The panel that used to sit under the map is gone. The card is
+  positioned absolutely so nothing reflows, flips side and clamps so it is never
+  cut off, and closes on a tap elsewhere, on Escape, or on a second tap on the
+  same dot. The largest card is the seven-place AI-claims step at 236x426 px,
+  which is 27.8% of the 390x1100 canvas. Issue #23.
 - **The map is Irvan's own arrangement.** He placed all 25 tiles and all 22
   joint dots himself in the editor and sent both tables back, so `FIXED` in
   `tools/landscape.mjs` and `DOTS` in `tools/landscape-edges.mjs` are his
@@ -112,6 +113,15 @@ app.
   closest leaves 36 crossings and 24 wires over other tiles' labels. None of
   them respects the canvas and the 96x74 tiles on its own either: fitted without
   the grid snap, every one drew tiles on top of each other. Issue #22.
+- **Routing every candidate beats the proxy, and still does not reach zero.**
+  Routability-driven placement, the VLSI habit: anneal over the 3x14 cell
+  assignment, then score candidates with the real router instead of a
+  straight-line proxy. 60 candidates were generated on the cheap proxy and the
+  best 20 were actually routed, at about 6 s each. Best routed result: 19
+  crossing pairs with 0 wire points in a tile ring and 151 over other tiles
+  labels, keeping all three of his relations. That is better than every layout
+  tool (best 36) and far better than the proxy-only pass (94), and still not
+  his 0. Issue #25.
 - **Planarity and solvers do not reach it either.** The graph is planar
   (networkx Boyer-Myrvold) and his drawing is a planar straight-line embedding
   at 0 crossings. A Tutte barycentric embedding also draws 0 crossings but
