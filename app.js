@@ -203,63 +203,17 @@ $("role-teacher").addEventListener("click", () => setRole("teacher"));
 
 // ---------- learner: skill map ----------
 
-// The map is a net, not a forest. A step taught in two paths is a joint, so the
-// paths that share one are drawn joined, with the shared step as a diamond
-// between them. Paths that share nothing stay in the plain grid below.
-// Coordinates live in one fixed 390 x 660 box so the wires and the tiles cannot
-// drift apart; the box scales with the phone.
-const NET_BOX = [390, 1120];
-const NET_TILE_AT = {
-  "Projects": [195, 92],
-  "Money": [260, 138],
-  "Chess": [296, 213],
-  "Security": [318, 293],
-  "Decisions": [333, 374],
-  "Home": [341, 456],
-  "3D": [345, 539],
-  "Math": [344, 622],
-  "Focus": [338, 705],
-  "Self care": [326, 787],
-  "Languages": [308, 868],
-  "Safety": [280, 946],
-  "Driving": [233, 1013],
-  "Swimming": [157, 1013],
-  "Network": [110, 945],
-  "Career": [82, 867],
-  "Branding": [64, 787],
-  "Writing": [52, 705],
-  "Music": [46, 622],
-  "Coding": [45, 539],
-  "Speaking": [49, 456],
-  "Negotiation": [57, 373],
-  "Cooking": [72, 292],
-  "Surveying": [95, 212],
-  "Teaching": [130, 138],
-};
-const NET_JOINT_AT = {
-  "conflict-modes": [177, 712],
-  "sop": [150, 409],
-  "raci": [157, 523],
-  "continuity": [233, 523],
-  "sponsor": [113, 831],
-  "first-contact": [129, 876],
-  "water-rescue": [206, 939],
-  "review-revise": [70, 580],
-  "retrospective": [260, 250],
-  "star": [110, 801],
-  "urgency": [297, 544],
-  "ai-claims": [89, 500],
-  "ai-model": [320, 581],
-  "spacing": [285, 762],
-  "budget-cashflow": [219, 163],
-  "threats": [272, 278],
-  "rehearse-pushback": [77, 417],
-  "fix-or-call": [313, 418],
-  "evacuation-drive": [234, 930],
-  "energy-log": [306, 741],
-  "unit-price": [291, 398],
-  "measure-to-fit": [319, 499],
-};
+// The map is a landscape, not a wiring diagram. Its job is to answer "what
+// might interest me next", so a skill's position means relatedness: two skills
+// sit close when they share a step, or when their descriptions read alike, and
+// far apart otherwise. None of these coordinates are drawn by hand; they come
+// from landscape.js, which tools/landscape.mjs builds out of data.js. When a
+// skill is added or renamed, that file is regenerated and a test fails until
+// the committed copy matches.
+// If the generated artifact is missing, the map hides itself rather than taking
+// the whole app down: the skill list below is still usable.
+const LANDSCAPE = window.SANGGUP_LANDSCAPE || null;
+const LAND_BOX = LANDSCAPE ? LANDSCAPE.box : [390, 1300];
 
 function trackOfStageId(id) {
   return window.SANGGUP_TRACKS.find((t) => t.stages.some((s) => s.id === id));
@@ -284,6 +238,45 @@ function stepCounts() {
   return { places: places, steps: seen.size, done: doneSeen.size };
 }
 
+
+function landscapeAt(short) {
+  if (!LANDSCAPE) return null;
+  const entry = LANDSCAPE.skills[short];
+  return entry ? entry.at : null;
+}
+
+// Where the learner is: the middle of what they have ticked, or the middle of
+// the map when nothing is ticked. Ticking one stage in a path is enough to move
+// the marker, because the map is about direction, not about scores.
+function landscapePosition() {
+  const started = [];
+  for (const track of window.SANGGUP_TRACKS) {
+    if (track.parent) continue;
+    const at = landscapeAt(track.short);
+    if (!at) continue;
+    if (track.stages.some((s) => isDone(s.id))) started.push(at);
+  }
+  if (!started.length) return [LAND_BOX[0] / 2, LAND_BOX[1] / 2];
+  return [
+    started.reduce((a, p) => a + p[0], 0) / started.length,
+    started.reduce((a, p) => a + p[1], 0) / started.length,
+  ];
+}
+
+// The three skills nearest the marker that the learner has not started yet.
+function landscapeNext() {
+  if (!LANDSCAPE) return [];
+  const [mx, my] = landscapePosition();
+  return window.SANGGUP_TRACKS
+    .filter((t) => !t.parent && landscapeAt(t.short) && !t.stages.some((s) => isDone(s.id)))
+    .map((t) => {
+      const at = landscapeAt(t.short);
+      return { track: t, d: Math.hypot(at[0] - mx, at[1] - my) };
+    })
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 3);
+}
+
 function mapTile(track) {
   const total = track.stages.length;
   const done = track.stages.filter((s) => isDone(s.id)).length;
@@ -304,47 +297,55 @@ function mapTile(track) {
   return node;
 }
 
-function renderNet(joints) {
+function renderLandscape(joints) {
   const net = $('map-net');
   if (!net) return;
   net.innerHTML = '';
+  if (!LANDSCAPE) {
+    net.hidden = true;
+    return;
+  }
+  net.hidden = false;
+  net.style.aspectRatio = LAND_BOX[0] + ' / ' + LAND_BOX[1];
   const svgNS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${NET_BOX[0]} ${NET_BOX[1]}`);
+  svg.setAttribute('viewBox', `0 0 ${LAND_BOX[0]} ${LAND_BOX[1]}`);
   svg.setAttribute('class', 'map-wires');
   svg.setAttribute('aria-hidden', 'true');
-  const placed = new Set();
   for (const j of joints) {
+    const at = LANDSCAPE.joints[j.group.id];
+    if (!at) continue;
     for (const track of j.tracks) {
-      const from = NET_TILE_AT[track.short];
-      if (!from || !j.at) continue;
-      placed.add(track.short);
+      const from = landscapeAt(track.short);
+      if (!from) continue;
       const line = document.createElementNS(svgNS, 'line');
       line.setAttribute('x1', from[0]);
       line.setAttribute('y1', from[1]);
-      line.setAttribute('x2', j.at[0]);
-      line.setAttribute('y2', j.at[1]);
+      line.setAttribute('x2', at.at[0]);
+      line.setAttribute('y2', at.at[1]);
       svg.appendChild(line);
     }
   }
   net.appendChild(svg);
-  for (const short of Object.keys(NET_TILE_AT)) {
-    const track = window.SANGGUP_TRACKS.find((t) => (t.short || t.title) === short);
-    if (!track) continue;
+  for (const track of window.SANGGUP_TRACKS) {
+    if (track.parent) continue;
+    const at = landscapeAt(track.short);
+    if (!at) continue;
     const node = mapTile(track);
     node.classList.add('map-node-net');
-    node.style.left = (NET_TILE_AT[short][0] / NET_BOX[0]) * 100 + '%';
-    node.style.top = (NET_TILE_AT[short][1] / NET_BOX[1]) * 100 + '%';
+    node.style.left = (at[0] / LAND_BOX[0]) * 100 + '%';
+    node.style.top = (at[1] / LAND_BOX[1]) * 100 + '%';
     net.appendChild(node);
   }
   for (const j of joints) {
-    if (!j.at) continue;
+    const at = LANDSCAPE.joints[j.group.id];
+    if (!at) continue;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'map-joint';
     btn.dataset.joint = j.group.id;
-    btn.style.left = (j.at[0] / NET_BOX[0]) * 100 + '%';
-    btn.style.top = (j.at[1] / NET_BOX[1]) * 100 + '%';
+    btn.style.left = (at.at[0] / LAND_BOX[0]) * 100 + '%';
+    btn.style.top = (at.at[1] / LAND_BOX[1]) * 100 + '%';
     btn.innerHTML = `<span>${j.number}</span>`;
     btn.setAttribute(
       'aria-label',
@@ -354,6 +355,14 @@ function renderNet(joints) {
     btn.addEventListener('click', () => showJoint(j));
     net.appendChild(btn);
   }
+  const here = document.createElement('div');
+  here.className = 'map-here';
+  const pos = landscapePosition();
+  here.style.left = (pos[0] / LAND_BOX[0]) * 100 + '%';
+  here.style.top = (pos[1] / LAND_BOX[1]) * 100 + '%';
+  here.setAttribute('aria-hidden', 'true');
+  here.innerHTML = '<span>you are here</span>';
+  net.appendChild(here);
 }
 
 // A joint lists the paths that share the step, and each row opens that path.
@@ -417,9 +426,9 @@ function renderMap() {
       const track = trackOfStageId(id);
       if (track && !tracks.includes(track)) tracks.push(track);
     }
-    return { number: i + 1, group: group, tracks: tracks, at: NET_JOINT_AT[group.id] || null };
+    return { number: i + 1, group: group, tracks: tracks, at: LANDSCAPE.joints[group.id] || null };
   }).filter((j) => j.tracks.length > 1);
-  renderNet(joints);
+  renderLandscape(joints);
   const detail = $('map-joint-detail');
   if (detail) {
     detail.hidden = true;
@@ -440,7 +449,41 @@ function renderMap() {
   if (where) {
     where.textContent = started.length
       ? 'You are here. ' + started.join('. ') + '.'
-      : 'Nothing started yet. Any tile below opens a path, and the ring fills as you log stages.';
+      : 'Nothing started yet, so the marker sits in the middle of the map. Any tile opens a path, and the ring fills as you log stages.';
+  }
+  const nextBox = $('map-nearest');
+  if (nextBox) {
+    const next = landscapeNext();
+    nextBox.innerHTML = next.length
+      ? '<p class="nearest-title">Nearest to you, not started yet</p>' +
+        next
+          .map(
+            (n) =>
+              `<button type="button" class="nearest-row" data-path="${escapeText(n.track.id)}">` +
+              `<span class="nr-name">${escapeText(n.track.short || n.track.title)}</span>` +
+              `<span class="nr-why">${escapeText(n.track.tagline)}</span></button>`
+          )
+          .join('')
+      : '<p class="nearest-title">Every path is started. Nothing left to point at.</p>';
+    nextBox.hidden = false;
+    nextBox.querySelectorAll('button.nearest-row').forEach((b) => {
+      b.addEventListener('click', () => {
+        const track = window.SANGGUP_TRACKS.find((t) => t.id === b.dataset.path);
+        if (!track) return;
+        location.hash = track.id;
+        renderPath(track);
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+  const stats = $('map-stats');
+  if (stats && LANDSCAPE) {
+    const s = LANDSCAPE.stats;
+    stats.textContent =
+      'Of ' + s.pairs + ' pairs of skills, ' + s.tiedPairs +
+      ' share a step, so most of the space between tiles means nothing: ' +
+      'a pair that shares a step is drawn about ' + s.meanTiedPx +
+      'px apart, a pair that shares none about ' + s.meanUntiedPx + 'px.';
   }
 }
 
