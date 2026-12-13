@@ -356,6 +356,42 @@ function renderLandscape(joints) {
     }
   }
   net.appendChild(svg);
+
+  // One label for the whole map, moved next to whichever dot is showing.
+  const tip = document.createElement('div');
+  tip.className = 'map-joint-tip';
+  tip.setAttribute('aria-hidden', 'true');
+  net.appendChild(tip);
+  function showTip(btn) {
+    const name = btn.dataset.name || '';
+    if (!name) return;
+    tip.textContent = name;
+    tip.dataset.show = 'on';
+    const nr = net.getBoundingClientRect();
+    const x = (parseFloat(btn.style.left) / 100) * nr.width;
+    const y = (parseFloat(btn.style.top) / 100) * nr.height;
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    const gap = 16;
+    let left = x + gap;
+    // flip to the other side rather than run off the canvas
+    if (left + w > nr.width - 4) left = x - gap - w;
+    if (left < 4) left = Math.max(4, Math.min(x + gap, nr.width - w - 4));
+    let top = y - h / 2;
+    top = Math.min(Math.max(top, 4), nr.height - h - 4);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hideTip() {
+    delete tip.dataset.show;
+  }
+  if (!window.__jointTipOutside) {
+    window.__jointTipOutside = true;
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.target.closest('.map-joint')) hideTip();
+    }, true);
+  }
+
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
     const at = landscapeAt(track.short);
@@ -376,12 +412,22 @@ function renderLandscape(joints) {
     btn.style.left = (at[0] / LAND_BOX[0]) * 100 + '%';
     btn.style.top = (at[1] / LAND_BOX[1]) * 100 + '%';
     btn.innerHTML = `<span>${j.number}</span>`;
+    btn.dataset.name = j.group.name;
     btn.setAttribute(
       'aria-label',
       j.group.name + ': ' + j.tracks.map((t) => t.title).join(', ') +
         '. Opens the stages that share this step.'
     );
     btn.addEventListener('click', () => showJoint(j));
+    // The dot's name floats next to the dot. The canvas is the thing being
+    // read, so the answer belongs on it, and the label is positioned absolutely
+    // inside the map: it covers tiles and wires if it has to, and it never
+    // takes space, so nothing reflows to make room for it.
+    btn.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') showTip(btn); });
+    btn.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hideTip(); });
+    btn.addEventListener('pointerdown', () => showTip(btn));
+    btn.addEventListener('focus', () => showTip(btn));
+    btn.addEventListener('blur', hideTip);
     net.appendChild(btn);
   }
   // No marker is drawn any more: landscapePosition() still answers "where is
