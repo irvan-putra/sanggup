@@ -484,9 +484,92 @@ assert.ok(dotTap.spot, 'no empty spot on the canvas to tap for the dot');
 assert.ok(dotTap.pickedDot, 'tapping a dot did not select it');
 assert.notEqual(dotTap.after, dotTap.before, 'tapping the canvas did not move the selected dot');
 
+// The picture has to follow the moves: every wire ends on a tile or a dot where
+// it is now, and the routed wires for the committed layout stay hidden.
+const wireCheck = async (tag) => page.evaluate((tag) => {
+ const net = document.getElementById('map-net');
+ const nr = net.getBoundingClientRect();
+ const model = (el) => {
+  const r = el.getBoundingClientRect();
+  return [((r.x + r.width / 2) - nr.x) / nr.width * 390, ((r.y + r.height / 2) - nr.y) / nr.height * 1100];
+ };
+ const tiles = [...document.querySelectorAll('.map-node-net')].map(model);
+ const dots = [...document.querySelectorAll('.map-joint')].map(model);
+ const near = (p, list) => list.some((q) => Math.abs(p[0] - q[0]) < 2 && Math.abs(p[1] - q[1]) < 2);
+ const lines = [...document.querySelectorAll('svg.map-edit-wires line')].map((l) => [
+  [+l.getAttribute('x1'), +l.getAttribute('y1')],
+  [+l.getAttribute('x2'), +l.getAttribute('y2')],
+ ]);
+ const bad = lines.filter(([a, b]) => !near(a, dots) || !near(b, tiles));
+ const routed = [...document.querySelectorAll('svg.map-wires')].filter((s) => getComputedStyle(s).display !== 'none');
+ return { tag, lines: lines.length, bad: bad.length, routedVisible: routed.length, selected: document.querySelectorAll('.map-selected').length };
+}, tag);
+const afterMoves = await wireCheck('after the moves');
+assert.ok(afterMoves.lines > 40, 'the edit canvas is not drawing its straight wires');
+assert.equal(afterMoves.bad, 0, afterMoves.bad + ' wires still end where a tile or a dot used to be');
+assert.equal(afterMoves.routedVisible, 0, 'the committed routed wires are showing on the edit canvas');
+assert.equal(afterMoves.selected, 1, 'the moved object lost its selection');
+// the app redraws the map from its own data when the view is rebuilt; the
+// edited picture has to survive that instead of falling back to the committed one
+await page.evaluate(() => document.getElementById('map-btn').click());
+await page.waitForTimeout(700);
+const afterRedraw = await wireCheck('after a redraw');
+assert.equal(afterRedraw.lines, afterMoves.lines, 'the straight wires went missing after a redraw');
+assert.equal(afterRedraw.bad, 0, afterRedraw.bad + ' wires were left behind by a redraw');
+assert.equal(afterRedraw.routedVisible, 0, 'a redraw brought the committed routed wires back');
+assert.equal(await page.locator('#me-out').inputValue(), movedText, 'a redraw put the tiles back where they started');
+assert.equal(await page.locator('#me-dots').inputValue(), dotTap.after, 'a redraw put the dots back where they started');
+
+// A deliberate overlap has to show its red ring, and keep it after a redraw.
+await page.evaluate(() => { const r = document.getElementById('map-net').getBoundingClientRect(); window.scrollTo(0, scrollY + r.top - 60); });
+await page.waitForTimeout(400);
+const overlap = await page.evaluate(async () => {
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ const net = document.getElementById('map-net');
+ const tap = (x, y) => {
+  const el = document.elementFromPoint(x, y) || net;
+  const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 11, pointerType: 'touch', isPrimary: true };
+  el.dispatchEvent(new PointerEvent('pointerdown', o));
+  el.dispatchEvent(new PointerEvent('pointerup', o));
+ };
+ const visible = [...document.querySelectorAll('.map-node-net')].filter((el) => {
+  const r = el.getBoundingClientRect();
+  return r.y > 110 && r.top < innerHeight - 120;
+ });
+ const a = visible[0];
+ const b = visible[visible.length - 1];
+ const ab = a.getBoundingClientRect();
+ tap(ab.x + ab.width / 2, ab.y + ab.height * 0.4);
+ await sleep(80);
+ const bb = b.getBoundingClientRect();
+ let spot = null;
+ for (const [dx, dy] of [[62, 0], [-62, 0], [0, 55], [70, 30], [-70, -30]]) {
+  const x = bb.x + bb.width / 2 + dx, y = bb.y + bb.height / 2 + dy;
+  const el = document.elementFromPoint(x, y);
+  if (el && el.closest('#map-net') && !el.closest('.map-node-net') && !el.closest('.map-joint')) { spot = { x, y }; break; }
+ }
+ if (!spot) return { overlaps: -1, rings: 0, spot: null };
+ tap(spot.x, spot.y);
+ await sleep(150);
+ const stats = document.getElementById('me-stats').textContent;
+ return { overlaps: +(stats.match(/Overlaps (\d+)/) || [])[1], rings: document.querySelectorAll('.map-node-net.map-clash').length, spot };
+});
+assert.ok(overlap.spot, 'could not place a tile beside another one');
+assert.ok(overlap.overlaps > 0, 'placing a tile beside another did not register an overlap');
+assert.ok(overlap.rings >= overlap.overlaps && overlap.rings > 0, 'the red rings do not follow the overlap count');
+await page.evaluate(() => document.getElementById('map-btn').click());
+await page.waitForTimeout(700);
+const ringsAfter = await page.evaluate(() => ({
+ rings: document.querySelectorAll('.map-node-net.map-clash').length,
+ overlaps: +(document.getElementById('me-stats').textContent.match(/Overlaps (\d+)/) || [])[1],
+}));
+assert.equal(ringsAfter.rings, overlap.rings, 'a redraw lost the red rings');
+assert.equal(ringsAfter.overlaps, overlap.overlaps, 'a redraw lost the overlap it was showing');
+const finalTiles = await page.locator('#me-out').inputValue();
+
  await page.reload();
  await page.waitForTimeout(1400);
- assert.equal(await page.locator('#me-out').inputValue(), movedText, 'the tile arrangement did not survive a reload');
+ assert.equal(await page.locator('#me-out').inputValue(), finalTiles, 'the tile arrangement did not survive a reload');
  assert.equal(await page.locator('#me-dots').inputValue(), dotTap.after, 'the dots did not survive a reload');
 
  await page.locator('#me-reset').click();
