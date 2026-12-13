@@ -19,8 +19,9 @@ app.
 - **Shared steps**: a stage that is the same act in two paths is one step, so
   one tick counts in all of them and opens the next stage in each. Issue #8.
 - **The map is a net**: the paths are drawn joined, with each shared step as a
-  numbered diamond at the joint, and tapping one lists its paths and opens
-  them. Issue #9.
+  dot where its wires meet, and tapping a dot lists its paths and opens them.
+  The dot replaced a numbered diamond, which out-shouted the wires. Issues #9
+  and #17.
 - **22 joints**: the 11 that started it, the six that add no stage (including
   "check the AI draft's claims", which is taught in seven paths and joins
   three of them), the three that were put to Irvan and taken, and two that
@@ -53,8 +54,8 @@ app.
   when the committed copy no longer matches, so adding, renaming or re-scoping a
   skill cannot leave the map describing an older set. Weights are 0.6 shared
   steps and 0.4 descriptions, and they are printed on the map with their
-  sensitivity rather than hidden in the code. Joint diamonds are placed by the
-  same generator: near their members, never on a tile or on each other.
+  sensitivity rather than hidden in the code. Joint dots are placed by the
+  same generator: near their members, never on a tile, a label or each other.
 - **Wires are routed, not drawn as straight lines.** A step's wire used to be
   a straight line from its dot to each path, which ran over tile icons and over
   tile labels. `tools/landscape-edges.mjs` now hands every icon and every label

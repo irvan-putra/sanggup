@@ -230,6 +230,8 @@ async function openTile(page,name){
  assert.equal(await page.locator('#stage-p4 button[data-act=finish]').count(),1);
  await page.locator('#back-to-tracks').click();
  // one shared step is one step: the distinct count cannot count the same act three times
+ await page.locator('#map-btn').click();
+ await page.locator('#skill-map:not([hidden])').waitFor();
  assert.match(await page.locator('#map-summary').innerText(),/^\d+ of 278 steps logged, in 311 places/);
 
  // the generated-draft joint spans five paths, so one tick in Cooking counts in
@@ -258,7 +260,13 @@ async function openTile(page,name){
  // skill map: 25 nodes on the home, hidden inside a path, reachable from the top menu, and it moves with progress
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
+ // home is the list of paths; the map lives in its own view behind the Map tab
+ assert.equal(await page.locator('#skill-map[hidden]').count(),1,'the map renders on home');
+ assert.equal(await page.locator('#track-list:not([hidden])').count(),1,'home does not show the path list');
+ assert.equal(await page.locator('.map-node-net').count(),0,'map tiles are drawn on home');
+ await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.locator('#track-list[hidden]').count(),1,'the path list still shows under the map view');
  // the net must be one connected component, not one big island plus a pair
  const components = await page.evaluate(() => {
   const T = window.SANGGUP_TRACKS.filter((t) => !t.parent);
@@ -403,8 +411,7 @@ async function openTile(page,name){
  assert.match(await page.locator('#map-joint-detail').innerText(),/8 of 10/);
  await page.locator('#map-joint-detail .joint-row').first().click();
  assert.match(await page.locator('#path-title').innerText(),/Decisions and priorities/);
- await page.locator('#map-btn').click();
- await page.locator('#skill-map:not([hidden])').waitFor();
+ await page.locator('#back-to-tracks').click();
  await page.getByRole('button',{name:/^Cooking,/}).click();
  assert.equal(await page.locator('#skill-map[hidden]').count(),1);
  await page.getByRole('button',{name:'I did it',exact:true}).click();

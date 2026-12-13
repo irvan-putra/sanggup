@@ -19,6 +19,21 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 
 export const WEIGHTS = { joints: 0.6, text: 0.4, textThreshold: 0.3 };
+
+// Hand-placed positions, for when the springs put a skill somewhere the drawing
+// cannot use. Each entry is a decision, so it carries the reason and the number
+// that justified it, and build(pins) takes an override for trying one out.
+// Empty means every tile sits where the layout put it.
+//
+// Measured while trying the first pins, and why none is here yet:
+//   Swimming left to [170, 880]   wire crossings 23 -> 23, its own wires
+//                                 146px -> 172px. It moves the tangle, not the count.
+//   Cooking near Home             nearest legal spot is [83, 80], 175px from Home:
+//                                 everything closer is taken by another tile.
+//   Surveying near Branding       no legal spot within 150px of Branding at all.
+// The map is a full packing, so a pin has to displace a neighbour; that is a
+// weights question, not a pin question.
+export const PINS = {};
 export const BOX = [390, 1300];
 export const NODE = [96, 74];
 
@@ -256,13 +271,18 @@ function place(P, names) {
   return Q;
 }
 
-export function build() {
+export function build(pins = PINS) {
   const { tracks, groups } = readData();
   const names = tracks.map((t) => t.short);
   const { A, members } = jointSignal(names, groups, tracks);
   const B = textSignal(tracks);
   const { P, tied, above } = layout(names, A, B);
   const Q = place(P, names);
+  for (const [name, at] of Object.entries(pins)) {
+    const i = names.indexOf(name);
+    if (i === -1) throw new Error('landscape: pinned skill ' + name + ' does not exist');
+    Q[i] = [at[0], at[1]];
+  }
   const n = names.length;
   for (let i = 0; i < n; i++)
     for (let k = i + 1; k < n; k++) {
