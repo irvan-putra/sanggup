@@ -332,6 +332,11 @@ footer {
 .map-joint span { display: none; }
 .map-joint::before { content: ''; position: absolute; inset: -18px; border-radius: 50%; }
 .map-joint:hover, .map-joint:focus-visible { background: var(--accent-dark); opacity: 1; outline: 2px solid var(--accent-dark); outline-offset: 4px; }
+/* The name of the dot being pointed at, floating over the map. It sits above
+   the tiles and the wires and is allowed to cover them: nothing moves to make
+   room for it, because it takes no space in the layout. */
+.map-joint-tip { position: absolute; z-index: 6; display: none; pointer-events: none; max-width: 70%; padding: 0.18rem 0.5rem; border: 1px solid var(--line); border-radius: 0.45rem; background: #fff; box-shadow: 0 2px 8px rgba(20, 30, 25, 0.16); font-size: 0.78em; font-weight: 600; line-height: 1.25; color: var(--ink, #1c2420); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-joint-tip[data-show="on"] { display: block; }
 .map-joint-detail { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.8rem; margin: 0.4rem 0 0.6rem; }
 .map-joint-detail .joint-title { font-weight: 700; margin: 0 0 0.2rem; font-size: 0.92rem; }
 .map-joint-detail .joint-note { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--muted); }

@@ -64,6 +64,13 @@ app.
   picture cannot disagree with the numbers. A dashed amber ring marks every
   tile a wire runs through, and the panel names them after the count, most
   crossed first. Issues #18, #19 and #20.
+- **A dot's name floats over the map.** Pointing at a joint dot, or focusing it
+  with a keyboard, shows its name in a small label next to the dot, layered over
+  the tiles and wires and allowed to cover them. It takes no space in the
+  layout, so nothing reflows and the canvas never resizes, and it flips to the
+  other side of the dot near any edge so it cannot be clipped. The name still
+  appears in the joint panel after a tap, which is where the paths are listed.
+  Issue #23.
 - **The map is Irvan's own arrangement.** He placed all 25 tiles and all 22
   joint dots himself in the editor and sent both tables back, so `FIXED` in
   `tools/landscape.mjs` and `DOTS` in `tools/landscape-edges.mjs` are his
