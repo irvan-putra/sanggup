@@ -171,6 +171,15 @@ window.SANGGUP_TRACKS = [
           "Pick one spot in a home, real or imagined, and note its light: bright window, indirect, or dim corner. Choose one plant type suited to that light, write its watering rule of thumb and its drainage setup, and add one sign that would tell you it is being overwatered.",
       },
       {
+        id: "hm4",
+        kind: "practice",
+        title: "Measure before you fix or buy",
+        lesson:
+          "Most household mistakes are measurement mistakes: the shelf that does not fit, the curtain that is ten centimetres short, the replacement part that is close but not the part. Measure the thing it has to fit, not the thing you are replacing, and write the number with its unit and the slack it can take. If it has to fit something else, measure both and note the gap. A number you did not write down is a number you will misremember in the shop.",
+        practice:
+          "Pick one thing you would buy or fix that has to fit something: a shelf, a curtain, a hinge, a filter, a replacement knob. Measure the space it has to fit, write the number with its unit and how much slack it can take, then write the exact size you would order.",
+      },
+      {
         id: "t6",
         kind: "milestone",
         title: "Milestone: reset one room",
@@ -1291,6 +1300,15 @@ window.SANGGUP_TRACKS = [
         practice:
           "Write three risks to an early-retirement plan and one way you could adapt to each. Add one rule for yourself, like never sending money to anyone who guarantees returns.",
       },
+      {
+        id: "b9",
+        kind: "practice",
+        title: "The price per month, not the sticker",
+        lesson:
+          "A price is not a cost until you divide it by what you get and by how long you keep it. A big upfront discount, a bundle that includes data you never use, a yearly bill that looks small: the comparable number is the cost per month, or per use, over the period you would actually keep it. Do the division, add the one-off fees, then decide, and write down the assumption about how long you will keep it, because that assumption is doing most of the work.",
+        practice:
+          "Take two real offers you are choosing between, such as two phone plans or two subscriptions. Write the cost per month over the period you would actually keep each one, including any one-off fee, then pick one and write the assumption that would flip your choice.",
+      },
     ],
   },
   {
@@ -1775,6 +1793,15 @@ window.SANGGUP_TRACKS = [
           "Solver apps and chatbots can show worked steps for a math problem, and the steps can be wrong even when the final answer looks right. Use them to check your own solution or to see a method you missed, not to skip the solving. If you cannot explain each step, you have the answer but not the skill.",
         practice:
           "A fictional solver says: '2x + 6 = 20, so 2x = 26, so x = 13.' Find the wrong step, correct it, and solve the equation yourself. Then write one line about how you would check the corrected answer without any tool.",
+      },
+      {
+        id: "a_8",
+        kind: "practice",
+        title: "Compare two offers by unit price",
+        lesson:
+          "Two offers are rarely comparable as written. A 5 kg bag and a 1 kg bag, a plan with 20 GB and one with 50, a monthly rent and a nightly rate: the number that decides is the price per unit, and the unit has to be the one you actually use. Divide the price by the quantity in the same unit, compare, then check the winner against how much you will really consume, because the cheaper unit price is the wrong answer if it buys more than you can finish.",
+        practice:
+          "Take two real offers you could actually choose between, such as two sizes of the same product or two plans. Work out the price per unit for each in the same unit, write which is cheaper and by how much, then write the one case where the more expensive one would still be the better buy.",
       },
       {
         id: "a_6",
@@ -3400,4 +3427,6 @@ window.SANGGUP_SHARED_STEPS = [
   { id: "fix-or-call", name: "Fix it, call someone, or leave it", stages: ["d6", "hm2"] },
   { id: "evacuation-drive", name: "Rehearse the evacuation route", stages: ["v_6", "s3"] },
   { id: "energy-log", name: "Keep a three-day log", stages: ["h13", "sc2"] },
+  { id: "unit-price", name: "Compare two offers by unit price", stages: ["a_8", "b9"] },
+  { id: "measure-to-fit", name: "Measure the thing it has to fit", stages: ["hm4", "dm2"] },
 ];

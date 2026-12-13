@@ -21,15 +21,26 @@ app.
 - **The map is a net**: the paths are drawn joined, with each shared step as a
   numbered diamond at the joint, and tapping one lists its paths and opens
   them. Issue #9.
-- **20 joints**: the 11 that started it, the six that add no stage (including
+- **22 joints**: the 11 that started it, the six that add no stage (including
   "check the AI draft's claims", which is taught in seven paths and joins
-  three of them), and the three that were put to Irvan and taken. Issues #10
-  and #12.
+  three of them), the three that were put to Irvan and taken, and two that
+  connect Math and 3D: unit price (Math with Money) and measure the thing it
+  has to fit (Home with 3D). Issues #10, #12 and #13.
 - **New stages so no path is an island**: Decisions "Fix, call, or leave it",
   Driving "Rehearse the evacuation drive", Focus "Log where the attention
   went". Issue #11.
-- **No islands**: every one of the 25 paths is in the net. 308 places to do a
-  step, 277 distinct steps.
+- **New stages so Math and 3D are not an island**: Math "Compare two offers by
+  unit price", Money "The price per month, not the sticker", Home "Measure
+  before you fix or buy". Issue #13.
+- **One connected net**: a test unions the joints and fails unless every path
+  is in the same component, so a two-path island cannot pass again. Issue #13.
+- **311 places to do a step, 278 distinct steps.** The two numbers are stated
+  separately because a wide joint changes the first without changing what the
+  second means.
+- **Known gap: wire crossings.** 22 wires cross without meeting at a diamond.
+  That is a drawing artifact, not a missing relationship, and it is counted by
+  a test so it cannot get worse. Reaching zero needs a different drawing form
+  (braces on the rim, or two screens by group), which is Irvan's call.
 
 ## What is open
 
