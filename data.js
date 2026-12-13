@@ -3345,3 +3345,23 @@ window.SANGGUP_TRACKS = [
   },
 
 ];
+
+// Shared steps: one act taught in more than one path. Each entry lists every
+// stage id that is the same act, so one tick counts in all of them and the step
+// unlocks the next stage in every path that shares it. Only a step where one
+// tick would serve both paths belongs here; a related skill that needs its own
+// practice stays out (OKR versus KPI, a sync sheet versus a manager brief,
+// BATNA versus a sponsorship offer). Issue #8.
+window.SANGGUP_SHARED_STEPS = [
+  { id: "conflict-modes", name: "Conflict modes (Thomas-Kilmann)", stages: ["d5", "ca17", "nt20"] },
+  { id: "sop", name: "Write the SOP once", stages: ["bu3", "cb5"] },
+  { id: "raci", name: "RACI roles", stages: ["bu4", "cb3"] },
+  { id: "continuity", name: "Continuity plan", stages: ["bu5", "s14"] },
+  { id: "sponsor", name: "Sponsor offer", stages: ["cb6", "mk9"] },
+  { id: "first-contact", name: "First contact message", stages: ["fr5", "nt14"] },
+  { id: "water-rescue", name: "Reach or throw, don't go", stages: ["s8", "w_4"] },
+  { id: "review-revise", name: "Get it reviewed, then revise", stages: ["w7", "sp6"] },
+  { id: "retrospective", name: "Retrospective", stages: ["p4", "j4"] },
+  { id: "star", name: "STAR stories", stages: ["br4", "ca2", "fr2"] },
+  { id: "urgency", name: "Urgent versus important", stages: ["p2", "f2"] },
+];
