@@ -303,11 +303,11 @@ export function build() {
     const clash = (x, y) =>
       taken.some((q) => Math.abs(x - q[0]) < (NODE[0] + JOINT) / 2 && Math.abs(y - q[1]) < (NODE[1] + JOINT) / 2);
     let spot = null;
-    for (let ring = 0; ring < 60 && !spot; ring++) {
-      for (let a = 0; a < 16; a++) {
-        const ang = (2 * Math.PI * a) / 16;
-        const x = cx + (ring === 0 ? 0 : Math.cos(ang) * ring * 6);
-        const y = cy + (ring === 0 ? 0 : Math.sin(ang) * ring * 6);
+    for (let ring = 0; ring < 220 && !spot; ring++) {
+      for (let a = 0; a < 24; a++) {
+        const ang = (2 * Math.PI * a) / 24;
+        const x = cx + (ring === 0 ? 0 : Math.cos(ang) * ring * 4);
+        const y = cy + (ring === 0 ? 0 : Math.sin(ang) * ring * 4);
         if (x < JOINT || x > BOX[0] - JOINT || y < JOINT || y > BOX[1] - JOINT) continue;
         if (clash(x, y)) continue;
         spot = [Math.round(x), Math.round(y)];
