@@ -64,7 +64,11 @@ app.
   `landscape-edges.js`; `npm test` hashes its inputs and fails when it is stale,
   and checks that no wire crosses an icon or a label. Curves around circles
   replace the earlier no-crossings rule: crossings went from 23 to 26 pairs,
-  while wires over an icon and over a label went from 21 to 0.
+  while wires over an icon and over a label went from 21 to 0. Dots keep 12px
+  from every wire that is not their own, because a dot sitting on a line reads
+  as a bend in that line; 12 of the 22 moved for it, the worst gap is now 7.2px
+  against 0px before, and no dot ended up further from its members' centroid
+  than the 42px it was already at.
 - **What the map cannot say.** Only 49 of the 300 pairs of skills share a step,
   so the space between neighbourhoods is decoration: a pair that shares a step
   is drawn about 228px apart and a pair that shares none about 370px. The map is
