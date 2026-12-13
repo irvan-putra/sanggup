@@ -29,6 +29,12 @@ Public speaking and presentation, Surveying people, Teaching and
 mentoring, Negotiation, Career moves and 3D modelling (including 3D
 printing). Each path lists its public sources and states its
 limits.
+The home ends with a **skill map**: one node per path, its ring filling as
+stages are logged, and a line saying where you are. It is reachable from the
+Map button in the top menu. Paths can also carry **sub-skills**: stages tagged
+`talk` and `slides` form two runs inside one path, each unlocking in its own
+order, which is how the merged speaking and presentation path works.
+
 The roles:
 
 - **Learner**: works through stages in order. Practice stages are self-logged.

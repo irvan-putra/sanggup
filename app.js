@@ -177,8 +177,73 @@ function setRole(role) {
   else if (currentTrack) renderPath(currentTrack);
 }
 
+$("map-btn").addEventListener("click", () => {
+  setRole("learner");
+  if (location.hash) location.hash = "";
+  else renderTracks();
+  renderMap();
+  const el = $("skill-map");
+  if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+});
+
 $("role-learner").addEventListener("click", () => setRole("learner"));
 $("role-teacher").addEventListener("click", () => setRole("teacher"));
+
+// ---------- learner: skill map ----------
+
+// One node per path, in grid order, showing stages done out of that path's
+// stages. A started path also names the stage the learner would do next. This
+// is a map of where you are, not a scoreboard: nothing is compared across
+// people, and an untouched path is drawn quiet rather than empty.
+function renderMap() {
+  const wrap = $("map-nodes");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const where = $("map-where");
+  const started = [];
+  for (const track of window.SANGGUP_TRACKS) {
+    if (track.parent) continue;
+    const total = track.stages.length;
+    const done = track.stages.filter((s) => state.done[s.id]).length;
+    const next = track.stages.find((s) => !state.done[s.id]);
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const node = document.createElement("div");
+    node.className =
+      "map-node" +
+      (done ? " started" : "") +
+      (total && done === total ? " complete" : "");
+    node.setAttribute(
+      "aria-label",
+      track.title +
+        ": " +
+        done +
+        " of " +
+        total +
+        " stages done" +
+        (next ? ", next is " + next.title : ", all stages done")
+    );
+    node.innerHTML =
+      `<span class="map-ring" style="--p:${pct}%"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${track.icon}</svg></span>` +
+      `<span class="map-name">${escapeText(track.short || track.title)}</span>` +
+      `<span class="map-count">${done}/${total}</span>`;
+    wrap.appendChild(node);
+    if (done) {
+      started.push(
+        escapeText(track.title) +
+          ": " +
+          done +
+          " of " +
+          total +
+          (next ? ", next " + escapeText(next.title) : ", all stages done")
+      );
+    }
+  }
+  if (where) {
+    where.textContent = started.length
+      ? "You are here. " + started.join(". ") + "."
+      : "Nothing started yet. Any tile above opens a path, and the ring fills as you log stages.";
+  }
+}
 
 // ---------- learner: track list ----------
 
@@ -187,6 +252,11 @@ function renderTracks() {
   const wrap = $("track-list");
   wrap.innerHTML = "";
   $("path-view").hidden = true;
+  const mapSection = $("skill-map");
+  if (mapSection) {
+    mapSection.hidden = false;
+    renderMap();
+  }
   for (const track of window.SANGGUP_TRACKS) {
     if (track.parent) continue;
     const planned = track.status === "planned";
@@ -247,6 +317,18 @@ function renderGroup(track) {
 
 // ---------- learner: one path ----------
 
+// The sub-skills a path has, in the order they first appear, with stage counts.
+function subSkills(track) {
+  const list = [];
+  for (const s of track.stages) {
+    if (!s.sub) continue;
+    const found = list.find((x) => x.name === s.sub);
+    if (found) found.count += 1;
+    else list.push({ name: s.sub, count: 1 });
+  }
+  return list;
+}
+
 function stageState(track, stage) {
   if (state.done[stage.id]) return "done";
   if (stage.kind === "milestone") {
@@ -255,9 +337,15 @@ function stageState(track, stage) {
     );
     if (req) return "awaiting";
   }
-  // a stage unlocks when every earlier stage is done
+  // A stage unlocks when every earlier stage in its own run is done. Stages
+  // tagged with the same sub-skill form a run of their own, so a path can hold
+  // two independent sequences. A path with no tags is one run, as before.
   const idx = track.stages.indexOf(stage);
-  const unlocked = track.stages.slice(0, idx).every((s) => state.done[s.id]);
+  const sub = stage.sub || null;
+  const unlocked = track.stages
+    .slice(0, idx)
+    .filter((s) => (s.sub || null) === sub)
+    .every((s) => state.done[s.id]);
   return unlocked ? "open" : "locked";
 }
 
@@ -265,8 +353,21 @@ function renderPath(track) {
   currentTrack = track;
   $("track-list").innerHTML = "";
   $("path-view").hidden = false;
+  const mapSection = $("skill-map");
+  if (mapSection) mapSection.hidden = true;
   $("path-title").textContent = track.title;
   $("path-tagline").textContent = track.tagline;
+  const subs = subSkills(track);
+  const subsLine = $("path-subs");
+  if (subsLine) {
+    subsLine.hidden = !subs.length;
+    subsLine.textContent = subs.length
+      ? subs.length +
+        (subs.length === 1 ? " sub-skill: " : " sub-skills: ") +
+        subs.map((x) => x.name + " (" + x.count + " stages)").join(", ") +
+        ". Each runs its own order, so you can do either one first."
+      : "";
+  }
   $("path-note").textContent = track.note || "";
   $("path-note").hidden = !track.note;
   const src = $("path-sources");
@@ -292,9 +393,12 @@ function renderPath(track) {
     card.id = "stage-" + stage.id;
 
     const kindLabel = stage.kind === "milestone" ? "practical milestone" : "practice";
+    const subLabel = stage.sub
+      ? `<span class="sub-tag">${escapeText(stage.sub)}</span>`
+      : "";
     let html =
       `<header><span class="stage-num">${i + 1}</span>` +
-      `<h3>${stage.title}</h3><span class="kind">${kindLabel}</span></header>` +
+      `<h3>${stage.title}</h3><span class="kind">${kindLabel}</span>${subLabel}</header>` +
       `<p>${stage.lesson}</p>`;
 
     if (stage.kind === "practice") {
@@ -349,7 +453,8 @@ function renderPath(track) {
     } else if (st === "done") {
       html += `<p class="done-label">done</p>`;
     } else {
-      html += `<p class="muted">Finish the earlier steps to unlock this.</p>`;
+      const run = stage.sub ? " earlier " + escapeText(stage.sub) + " " : " ";
+      html += `<p class="muted">Finish the${run}steps to unlock this.</p>`;
     }
 
     card.innerHTML = html;

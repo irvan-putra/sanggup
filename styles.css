@@ -240,3 +240,64 @@ footer {
 .plan-card label { display: block; margin-top: 0.5rem; font-size: 0.9rem; }
 .plan-card input { width: 100%; max-width: 22rem; padding: 0.35rem 0.5rem; margin-top: 0.15rem; }
 .plan-week { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+
+/* sub-skill tag on a stage, and the sub-skill line on a path */
+.path-subs {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.88rem;
+  color: var(--accent-dark);
+}
+.sub-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+/* skill map at the bottom of the home */
+.skill-map { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.skill-map h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+#map-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 0.55rem 0.4rem;
+  margin: 0.8rem 0 0.6rem;
+}
+.map-node { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-align: center; }
+.map-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--p, 0%), var(--line) 0);
+}
+.map-ring::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.map-ring svg {
+  position: relative;
+  z-index: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-node:not(.started) .map-ring svg { stroke: var(--muted); }
+.map-node.complete .map-ring { background: conic-gradient(var(--accent) 100%, var(--line) 0); }
+.map-name { font-size: 0.66rem; font-weight: 600; line-height: 1.15; }
+.map-count { font-size: 0.64rem; color: var(--muted); line-height: 1.1; }
+.map-where { font-size: 0.82rem; margin: 0.5rem 0 0; }
+.map-legend { font-size: 0.78rem; margin-top: 0.2rem; }
