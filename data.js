@@ -3269,11 +3269,12 @@ window.SANGGUP_TRACKS = [
         kind: "practice",
         title: "Block out before detail",
         lesson:
-          "Every model starts as a few big shapes. The Blender manual calls its primitives, the cube, cylinder, sphere, cone and plane, the starting points for modeling, and that is the right first move: get the overall size and proportions right with boxes and cylinders before any detail. A blockout is cheap to change, because moving one big shape is quick and moving two thousand small faces is not.",
+          "Every model starts as a few big shapes. The Blender manual calls its primitives, the cube, cylinder, sphere, cone and plane, the starting points for modeling, and that is the right first move: get the overall size and proportions right with boxes and cylinders before any detail. A blockout is cheap to change, because moving one big shape is quick and moving two thousand small faces is not. Optional extra, about an hour: Dust3D is a free low-poly tool where you draw a skeleton and get a mesh back, which is the same blockout idea with nothing else around it. It is worth an hour because it makes the point plainly that a model is assembled shapes before it is detail. It is not the tool the later stages use; the reading behind it is <a href='https://vanipy.com/kaji/dust3d-and-blender/'>Dust3D and Blender</a>.",
         practice:
           "Pick an object within reach: a mug, a phone stand, a chair. Build it from three to six primitives only, moved, scaled and rotated into place, then stop there. Look at it from the front and the side, and write down the one proportion that is still wrong.",
         tools: [
           { label: "Blender", url: "https://www.blender.org/download/", note: "free, runs on an ordinary laptop" },
+          { label: "Dust3D", url: "https://dust3d.org/", note: "optional, about an hour; free and MIT, the macOS build is Apple Silicon only, and the current download is here rather than the older itch.io build" },
         ],
       },
       {
