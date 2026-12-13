@@ -531,8 +531,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    248,
-    206
+    328,
+    287
    ]
   },
   "sop": {
@@ -542,8 +542,8 @@ window.SANGGUP_LANDSCAPE = {
     "Teaching"
    ],
    "at": [
-    202,
-    182
+    168,
+    99
    ]
   },
   "raci": {
@@ -552,8 +552,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    153,
-    202
+    190,
+    291
    ]
   },
   "continuity": {
@@ -562,7 +562,7 @@ window.SANGGUP_LANDSCAPE = {
     "Safety"
    ],
    "at": [
-    87,
+    129,
     428
    ]
   },
@@ -572,8 +572,8 @@ window.SANGGUP_LANDSCAPE = {
     "Branding"
    ],
    "at": [
-    240,
-    280
+    176,
+    344
    ]
   },
   "first-contact": {
@@ -582,8 +582,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    276,
-    234
+    322,
+    344
    ]
   },
   "water-rescue": {
@@ -592,7 +592,7 @@ window.SANGGUP_LANDSCAPE = {
     "Swimming"
    ],
    "at": [
-    156,
+    180,
     754
    ]
   },
@@ -615,7 +615,7 @@ window.SANGGUP_LANDSCAPE = {
     "Chess"
    ],
    "at": [
-    123,
+    45,
     220
    ]
   },
@@ -625,8 +625,8 @@ window.SANGGUP_LANDSCAPE = {
     "Career"
    ],
    "at": [
-    294,
-    278
+    215,
+    466
    ]
   },
   "urgency": {
@@ -635,7 +635,7 @@ window.SANGGUP_LANDSCAPE = {
     "Focus"
    ],
    "at": [
-    202,
+    46,
     282
    ]
   },
@@ -650,8 +650,8 @@ window.SANGGUP_LANDSCAPE = {
     "Surveying"
    ],
    "at": [
-    272,
-    244
+    336,
+    89
    ]
   },
   "ai-model": {
@@ -660,8 +660,8 @@ window.SANGGUP_LANDSCAPE = {
     "Math"
    ],
    "at": [
-    180,
-    687
+    243,
+    751
    ]
   },
   "spacing": {
@@ -670,8 +670,8 @@ window.SANGGUP_LANDSCAPE = {
     "Languages"
    ],
    "at": [
-    175,
-    464
+    202,
+    530
    ]
   },
   "budget-cashflow": {
@@ -681,7 +681,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "at": [
     75,
-    299
+    113
    ]
   },
   "threats": {
@@ -690,8 +690,8 @@ window.SANGGUP_LANDSCAPE = {
     "Security"
    ],
    "at": [
-    111,
-    471
+    72,
+    487
    ]
   },
   "rehearse-pushback": {
@@ -700,8 +700,8 @@ window.SANGGUP_LANDSCAPE = {
     "Negotiation"
    ],
    "at": [
-    317,
-    682
+    237,
+    876
    ]
   },
   "fix-or-call": {
@@ -710,8 +710,8 @@ window.SANGGUP_LANDSCAPE = {
     "Home"
    ],
    "at": [
-    152,
-    202
+    317,
+    37
    ]
   },
   "evacuation-drive": {
@@ -720,7 +720,7 @@ window.SANGGUP_LANDSCAPE = {
     "Safety"
    ],
    "at": [
-    76,
+    52,
     775
    ]
   },
@@ -730,7 +730,7 @@ window.SANGGUP_LANDSCAPE = {
     "Self care"
    ],
    "at": [
-    209,
+    65,
     549
    ]
   },
@@ -740,8 +740,8 @@ window.SANGGUP_LANDSCAPE = {
     "Money"
    ],
    "at": [
-    91,
-    602
+    63,
+    613
    ]
   },
   "measure-to-fit": {

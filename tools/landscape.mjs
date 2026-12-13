@@ -291,16 +291,32 @@ export function build() {
     };
   });
 
+  // A joint's diamond wants to sit between its members, but it must not land on
+  // a tile: search outward from the centroid for the nearest free spot.
+  const JOINT = 30;
+  const taken = names.map((n) => skills[n].at);
   const joints = {};
   for (const [id, list] of Object.entries(members)) {
     const pts = list.map((m) => skills[m].at);
-    joints[id] = {
-      members: list,
-      at: [
-        Math.round(pts.reduce((a, p) => a + p[0], 0) / pts.length),
-        Math.round(pts.reduce((a, p) => a + p[1], 0) / pts.length),
-      ],
-    };
+    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    const clash = (x, y) =>
+      taken.some((q) => Math.abs(x - q[0]) < (NODE[0] + JOINT) / 2 && Math.abs(y - q[1]) < (NODE[1] + JOINT) / 2);
+    let spot = null;
+    for (let ring = 0; ring < 60 && !spot; ring++) {
+      for (let a = 0; a < 16; a++) {
+        const ang = (2 * Math.PI * a) / 16;
+        const x = cx + (ring === 0 ? 0 : Math.cos(ang) * ring * 6);
+        const y = cy + (ring === 0 ? 0 : Math.sin(ang) * ring * 6);
+        if (x < JOINT || x > BOX[0] - JOINT || y < JOINT || y > BOX[1] - JOINT) continue;
+        if (clash(x, y)) continue;
+        spot = [Math.round(x), Math.round(y)];
+        break;
+      }
+    }
+    const at = spot || [Math.round(cx), Math.round(cy)];
+    taken.push(at);
+    joints[id] = { members: list, at };
   }
 
   return {
