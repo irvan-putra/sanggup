@@ -29,11 +29,9 @@
       <p class="muted">Every path and how far you are along it. A ring fills as you log stages; nothing here is ranked against anyone else.</p>
       <p id="map-summary" class="map-summary"></p>
       <p id="map-where" class="map-where"></p>
-      <div id="map-net" class="map-net" aria-label="Skill landscape"></div>
-      <div id="map-nearest" class="map-nearest" hidden></div>
+      <div id="map-net" class="map-net" aria-label="Paths that share a step"></div>
       <div id="map-joint-detail" class="map-joint-detail" hidden></div>
-      <p class="muted map-legend">Close means related: two paths sit near each other when they share a step, and nearer still the smaller that step is, or when their descriptions read alike. A diamond is a step two paths share: tick it once and it counts in all of them. Tapping one lists its paths.</p>
-      <p class="muted map-legend" id="map-stats"></p>
+      <p class="muted map-legend">A diamond is a step two paths share: tick it once and it counts in all of them. The number is which joint, and tapping one lists its paths.</p>
       <p class="muted map-legend">The number is stages done out of that path's stages. A started path is also named above with the stage you would do next.</p>
     </section>
     <div id="path-view" hidden>
@@ -94,7 +92,6 @@
 </footer>
 
 <script src="data.js?v=0.2.5"></script>
-    <script src="landscape.js?v=0.2.5"></script>
 <script src="vendor/qrcode.js?v=0.2.5"></script>
 <script src="app.js?v=0.2.5"></script>
 <p class="ai-note" style="text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.7;margin:24px 12px">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
