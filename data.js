@@ -1,5 +1,5 @@
 // Skill content for the sanggup prototype.
-// All 25 tracks have starter paths (merges applied). Each path states its own limits.
+// All 26 tracks have starter paths (merges applied). Each path states its own limits.
 window.SANGGUP_TRACKS = [
   {
     id: "cooking", short: "Cooking", icon: '<path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M2 11h20 M9 7c0-2 2-1 2-3 M14 7c0-2 2-1 2-3"/>',
@@ -3244,6 +3244,100 @@ window.SANGGUP_TRACKS = [
           "Preparation counts when it meets a real process: an application, a pitch or an interview for an actual opportunity, finished with a follow-up and your own notes on what to improve.",
         milestone:
           "Complete one real application, proposal or interview loop end to end. A mentor or trusted reviewer looks at your materials and debriefs the outcome with you, then signs off.",
+      },
+    ],
+  },
+  {
+    id: "modelling", short: "3D", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',
+    title: "3D modelling",
+    tagline: "From an empty scene to a part that fits",
+    status: "prototype",
+    note:
+      "Tool-neutral modelling practice written for sanggup. Blender is named because it is free and runs on an ordinary laptop, but every exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety belong to the 3D printing stage in Projects and business.",
+    sources: [
+      { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
+      { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
+      { label: "Blender manual: Mesh structure", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html" },
+      { label: "Blender manual: Mesh analysis", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/mesh_analysis.html" },
+      { label: "Blender manual: Object modifiers", url: "https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html" },
+      { label: "Blender manual: Scene units", url: "https://docs.blender.org/manual/en/latest/scene_layout/scene/properties.html" },
+      { label: "Wikipedia: 3D modeling", url: "https://en.wikipedia.org/wiki/3D_modeling" },
+    ],
+    stages: [
+      {
+        id: "dm1",
+        kind: "practice",
+        title: "Block out before detail",
+        lesson:
+          "Every model starts as a few big shapes. The Blender manual calls its primitives, the cube, cylinder, sphere, cone and plane, the starting points for modeling, and that is the right first move: get the overall size and proportions right with boxes and cylinders before any detail. A blockout is cheap to change, because moving one big shape is quick and moving two thousand small faces is not.",
+        practice:
+          "Pick an object within reach: a mug, a phone stand, a chair. Build it from three to six primitives only, moved, scaled and rotated into place, then stop there. Look at it from the front and the side, and write down the one proportion that is still wrong.",
+        tools: [
+          { label: "Blender", url: "https://www.blender.org/download/", note: "free, runs on an ordinary laptop" },
+        ],
+      },
+      {
+        id: "dm2",
+        kind: "practice",
+        title: "Model to real measurements",
+        lesson:
+          "A model of anything that has to fit is a set of numbers, not a picture. Blender's scene units default to metric with one unit equal to a metre, and the scene's unit scale changes what those numbers mean, so check the scene units before you type any. Then measure the real object, with calipers or a ruler, and type those numbers instead of eyeballing the shape and scaling it later.",
+        practice:
+          "Measure one real object that has to fit something else: the screw spacing of a drawer handle, the diameter of a cable, the inner width of a lid. Model a simple copy at those numbers, and write each measurement next to the feature it controls.",
+      },
+      {
+        id: "dm3",
+        kind: "practice",
+        title: "Keep the mesh clean",
+        lesson:
+          "A mesh is vertices, edges and faces, and the face type matters. The Blender manual notes that triangles are always flat, while quads deform well and are preferred for subdivision and animation, and a face with more than four sides triangulates unpredictably when it is not flat. That shows up as bad shading, and as bad slices when the part is printed. Use quads where the surface curves or bends, and keep the normals pointing outward.",
+        practice:
+          "Take your blockout and rebuild one rounded part with quads, with a loop of edges running where the shape bends. Then check the normals and flip any face that points inward.",
+      },
+      {
+        id: "dm4",
+        kind: "practice",
+        title: "Build with modifiers",
+        lesson:
+          "A modifier is an operation kept on top of a mesh instead of baked into it. Bevel, mirror, array, subdivision and boolean are all in Blender's modifier list, and keeping the shape as a stack is what makes a model editable after the first version: a bevel width or a mirror axis can change later without a rebuild.",
+        practice:
+          "Model half of a symmetric object, a bracket or a clip or a small shelf, and mirror it with a modifier instead of copying faces by hand. Add a bevel to the edges that will be handled. Then change the bevel width once, to prove the stack still works.",
+      },
+      {
+        id: "dm5",
+        kind: "practice",
+        title: "Check that it can be made",
+        lesson:
+          "A model that looks right can still be impossible to make. Blender's mesh analysis overlays exist mainly for 3D printing and name the usual failures: overhangs steeper than the printer can lay down, walls thinner than it can print, surfaces that intersect so inside and outside stop being clear, and distorted faces that triangulate unpredictably. The same checks catch a part someone will machine or mould: closed, thick enough, no stray intersections.",
+        practice:
+          "Run the checks on your part. Look for intersecting surfaces and thin walls, confirm it is a closed surface with no loose or doubled vertices, and if you have a slicer, open the exported file there and read what it reports. Write down the two problems you found and what you changed.",
+      },
+      {
+        id: "dm6",
+        kind: "milestone",
+        title: "Milestone: model and fit a real replacement part",
+        lesson:
+          "The first useful thing most people model is a replacement: a knob, a clip, a bracket, a lid. It is a fair first test because the part either fits or it does not, and no render hides a wrong measurement.",
+        milestone:
+          "Measure a real broken or missing part, model it, and get it made: printed at a makerspace, library or print service, or cut by hand from a paper template printed from the same model. Fit it to the real thing, note the one change you would make, and have someone who watched it fit sign off.",
+      },
+      {
+        id: "dm7",
+        kind: "practice",
+        title: "Treat a generated model as a draft",
+        lesson:
+          "Text-to-3D and image-to-3D tools hand over a mesh in seconds. Treat it as a draft, not a part: check its scale against a real measurement, look at the topology, which usually arrives as dense triangles that are hard to edit, and check whether the surface is closed and facing outward before you build on it. A convincing turntable can still hide a hollow, inside-out or ten-times-too-large model.",
+        practice:
+          "Take one generated or downloaded model, real or fictional, and audit it: measure one dimension you can check against reality, list every problem you find (wrong scale, open surface, flipped faces, uneditable topology), and write the three fixes it needs before anyone could print or animate it.",
+      },
+      {
+        id: "dm8",
+        kind: "milestone",
+        title: "Milestone: finish one model and hand it off",
+        lesson:
+          "Finishing is not the same as modelling: it means someone else can open what you made. A named file in a common format, the right scale, and one still image or a short turnaround that shows the shape. A model nobody else can open is a sketch.",
+        milestone:
+          "Take one thing from reference to a finished file, a real object or a part you designed. Export it in a format another person can open, an .stl, .obj or .glb, add one still image or turnaround, and give both to someone who opens the file and says whether it matches the reference. Sign-off required.",
       },
     ],
   },
