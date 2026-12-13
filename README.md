@@ -15,8 +15,8 @@ The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each poin
 
 ## What this is
 
-A prototype (0.2.1) with working paths and two roles, on a grid of 26
-paths. The paths are Cooking (five stages, with practical milestones),
+A prototype (0.2.1) with working paths and two roles, on a 5x5 grid of
+25 paths. The paths are Cooking (five stages, with practical milestones),
 Cleaning & tidying (including KonMari and other approaches), Decisions and
 priorities, Focus and habits, Projects and business (Kanban and sprints,
 plus OKR, KPI, SOP, RACI and continuity basics), Self care and calm,
@@ -25,9 +25,10 @@ First aid awareness, Network and community (including sponsorship,
 delegation and common organizing tools), Money and FIRE (Indonesia focus),
 Writing and journalism, Swimming, Driving, Languages, Music, Math, Chess,
 Branding and creator, Client work (consulting and freelancing),
-Public speaking, Presentation, Surveying people, Teaching and mentoring,
-Negotiation, Career moves and 3D modelling. Each path lists its public
-sources and states its limits.
+Public speaking and presentation, Surveying people, Teaching and
+mentoring, Negotiation, Career moves and 3D modelling (including 3D
+printing). Each path lists its public sources and states its
+limits.
 The roles:
 
 - **Learner**: works through stages in order. Practice stages are self-logged.
@@ -44,7 +45,7 @@ path is awareness plus how to ask for hands-on training; it does not qualify
 anyone. No path gives personal advice or makes decisions for you.
 
 Swimming, driving, languages, music, math and chess now have starter paths
-too, so all 26 skills are open. Swimming and driving cover water safety, the
+too, so all 25 skills are open. Swimming and driving cover water safety, the
 Indonesian licence path and how to find proper instruction only. For skills
 like swimming and driving the model is: preparation and reflection in the app, practical milestones with real
 instruction. No quiz will ever claim someone is safe to swim or drive.

@@ -1,5 +1,5 @@
 // Skill content for the sanggup prototype.
-// All 26 tracks have starter paths (merges applied). Each path states its own limits.
+// All 25 tracks have starter paths (merges applied). Each path states its own limits.
 window.SANGGUP_TRACKS = [
   {
     id: "cooking", short: "Cooking", icon: '<path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z M2 11h20 M9 7c0-2 2-1 2-3 M14 7c0-2 2-1 2-3"/>',
@@ -461,9 +461,8 @@ window.SANGGUP_TRACKS = [
       { label: "Responsibility assignment matrix (RACI), overview", url: "https://en.wikipedia.org/wiki/Responsibility_assignment_matrix" },
       { label: "Ready.gov: Business Continuity Planning", url: "https://www.ready.gov/business-continuity-plan" },
       { label: "Wikipedia: Bootstrapping (business)", url: "https://en.wikipedia.org/wiki/Bootstrapping" },
-      { label: "Wikipedia: Project management", url: "https://en.wikipedia.org/wiki/Project_management" },      { label: "Wikipedia: 3D printing", url: "https://en.wikipedia.org/wiki/3D_printing" },
+      { label: "Wikipedia: Project management", url: "https://en.wikipedia.org/wiki/Project_management" },
       { label: "Precious Plastic: open-source plastic recycling machines and community", url: "https://preciousplastic.com/" },
-      { label: "NIOSH: Safe 3D printing is for everyone, everywhere", url: "https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html" },
 
     ],
     stages: [
@@ -565,15 +564,6 @@ window.SANGGUP_TRACKS = [
           "Projects drift when people hold different pictures of the same work. Project management treats planning and control as its own discipline: one shared task list with owners and dates, a short regular update where everyone hears the same status, and one place where decisions are written down. Syncing is not more meetings; it is making sure nobody has to guess what changed, what is blocked, or what happens next. Shared skill: updating your manager is the manage up stage in <a href='#work/ca5'>the Career path</a>.",
         practice:
           "Take any project, real or imaginary, with at least two people in it. Write its one-page sync sheet: the task list with owners and dates, when the regular update happens, and where decisions get recorded. Run one mock update aloud in two minutes.",
-      },
-      {
-        id: "j5",
-        kind: "practice",
-        title: "Understand 3D printing",
-        lesson:
-          "3D printing builds an object layer by layer from a digital model, most commonly by melting plastic filament (FDM). It shines at prototypes, replacement parts and shapes that are hard to make by hand. The practical route for a beginner is usually a makerspace, library or print service rather than buying a machine. NIOSH safety guidance: heated filaments release ultrafine particles and volatile compounds, so print in a ventilated space; the nozzle and bed cause burns, so let them cool; and check the material's own safety notes before printing anything that will touch food.",
-        practice:
-          "Pick one object around your home, real or imagined, that could break or go missing, such as a drawer handle or cable clip. Write whether a 3D-printed replacement makes sense, what material you would choose, and where you could get it printed without owning a printer.",
       },
       {
         id: "j6",
@@ -1137,7 +1127,7 @@ window.SANGGUP_TRACKS = [
           "Pick one role in a group you know. Write what a shadow would need to see in one full cycle of that role, and name one person who could shadow it next.",
       },
       {
-        id: "nt20",
+        id: "nt22",
         kind: "practice",
         title: "Keep the community's paperwork alive",
         lesson:
@@ -2193,15 +2183,17 @@ window.SANGGUP_TRACKS = [
   },
   {
     id: "speaking", short: "Speaking", icon: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0 M12 17v4 M8 21h8"/>',
-    title: "Public speaking",
-    tagline: "From nervous reading to a talk people follow",
+    title: "Public speaking and presentation",
+    tagline: "From nervous reading to a talk that lands, with slides that help",
     status: "prototype",
     note:
-      "sanggup cannot listen to your talk or coach your delivery. Speaking improves by doing it in front of real people; these stages structure that practice. Toastmasters clubs and similar groups give live feedback this app cannot.",
+      "sanggup cannot listen to your talk, coach your delivery or make your slides. Speaking improves in front of real people, and what to show on a slide and what to cut is judgment that does not change with the tool. These stages are general education, not a design qualification. Toastmasters clubs and similar groups give live feedback this app cannot.",
     sources: [
       { label: "Toastmasters International: Public Speaking Tips", url: "https://www.toastmasters.org/en-us/resources/public-speaking-tips" },
-      { label: "Toastmasters International: How to Write and Deliver a Speech", url: "https://www.toastmasters.org/resources/public-speaking-tips/how-to-write-and-deliver-a-speech" },      { label: "Toastmasters International: practice and evaluation clubs", url: "https://www.toastmasters.org/" },
-
+      { label: "Toastmasters International: How to Write and Deliver a Speech", url: "https://www.toastmasters.org/resources/public-speaking-tips/how-to-write-and-deliver-a-speech" },
+      { label: "Toastmasters International: practice and evaluation clubs", url: "https://www.toastmasters.org/" },
+      { label: "Sheffield Hallam University: Presentation Skills, Structure and formatting", url: "https://libguides.shu.ac.uk/presentations/Structure" },
+      { label: "University of Sussex Skills Hub: Presentations, seminars and group work", url: "https://www.sussex.ac.uk/skills-hub/presentations-and-group-work" },
     ],
     stages: [
       {
@@ -2258,20 +2250,6 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Deliver your talk to a real audience, even three people, in person or on a call. A listener confirms what your one message was and signs off.",
       },
-    ],
-  },
-  {
-    id: "presenting", short: "Presenting", icon: '<path d="M2 3h20 M4 3v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V3 M12 15v3 M9 21l3-3 3 3"/>',
-    title: "Presentation",
-    tagline: "Build a deck that carries your point, not your script",
-    status: "prototype",
-    note:
-      "sanggup does not make your slides or present for you. Tools and templates change; the judgment of what to show and what to cut does not. These stages are general education, not a design qualification.",
-    sources: [
-      { label: "Sheffield Hallam University: Presentation Skills, Structure and formatting", url: "https://libguides.shu.ac.uk/presentations/Structure" },
-      { label: "University of Sussex Skills Hub: Presentations, seminars and group work", url: "https://www.sussex.ac.uk/skills-hub/presentations-and-group-work" },
-    ],
-    stages: [
       {
         id: "pr1",
         kind: "practice",
@@ -3253,7 +3231,7 @@ window.SANGGUP_TRACKS = [
     tagline: "From an empty scene to a part that fits",
     status: "prototype",
     note:
-      "Tool-neutral modelling practice written for sanggup. Blender is named because it is free and runs on an ordinary laptop, but every exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety belong to the 3D printing stage in Projects and business.",
+      "Tool-neutral modelling practice written for sanggup. Blender is named because it is free and runs on an ordinary laptop, but every exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -3262,6 +3240,8 @@ window.SANGGUP_TRACKS = [
       { label: "Blender manual: Object modifiers", url: "https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html" },
       { label: "Blender manual: Scene units", url: "https://docs.blender.org/manual/en/latest/scene_layout/scene/properties.html" },
       { label: "Wikipedia: 3D modeling", url: "https://en.wikipedia.org/wiki/3D_modeling" },
+      { label: "Wikipedia: 3D printing", url: "https://en.wikipedia.org/wiki/3D_printing" },
+      { label: "NIOSH: Safe 3D printing is for everyone, everywhere", url: "https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html" },
     ],
     stages: [
       {
@@ -3312,6 +3292,15 @@ window.SANGGUP_TRACKS = [
           "A model that looks right can still be impossible to make. Blender's mesh analysis overlays exist mainly for 3D printing and name the usual failures: overhangs steeper than the printer can lay down, walls thinner than it can print, surfaces that intersect so inside and outside stop being clear, and distorted faces that triangulate unpredictably. The same checks catch a part someone will machine or mould: closed, thick enough, no stray intersections.",
         practice:
           "Run the checks on your part. Look for intersecting surfaces and thin walls, confirm it is a closed surface with no loose or doubled vertices, and if you have a slicer, open the exported file there and read what it reports. Write down the two problems you found and what you changed.",
+      },
+      {
+        id: "j5",
+        kind: "practice",
+        title: "Understand 3D printing",
+        lesson:
+          "3D printing builds an object layer by layer from a digital model, most commonly by melting plastic filament (FDM). It shines at prototypes, replacement parts and shapes that are hard to make by hand. The practical route for a beginner is usually a makerspace, library or print service rather than buying a machine. NIOSH safety guidance: heated filaments release ultrafine particles and volatile compounds, so print in a ventilated space; the nozzle and bed cause burns, so let them cool; and check the material's own safety notes before printing anything that will touch food.",
+        practice:
+          "Pick one object around your home, real or imagined, that could break or go missing, such as a drawer handle or cable clip. Write whether a 3D-printed replacement makes sense, what material you would choose, and where you could get it printed without owning a printer.",
       },
       {
         id: "dm6",
