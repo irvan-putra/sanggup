@@ -113,6 +113,22 @@ app.
   closest leaves 36 crossings and 24 wires over other tiles' labels. None of
   them respects the canvas and the 96x74 tiles on its own either: fitted without
   the grid snap, every one drew tiles on top of each other. Issue #22.
+- **Topology then compaction does not survive the canvas either.** Untangle on a
+  big canvas first, then compact, the way he described it: a Tutte barycentric
+  drawing of the planar embedding gives 0 crossings on a 500px ring, and
+  compacting it onto the 3x14 tile grid with the dots at their members
+  centroids keeps 0 straight-line crossings, but leaves 342 wire points inside
+  other tiles rings and 207 over other tiles labels, and the rotation system
+  survives at 39 of 47 nodes. Letting the dots move freely for 78 seconds of
+  search got to 10 crossings, 18 ring points and 19 label points: better, still
+  not his 0 with 0. Issue #27.
+- **His arrangement is isolated, not just good.** Seeded local search from his
+  committed layout, scored by the real router: 8 perturbations of one to three
+  small moves, and none of them stayed clean. The best perturbation still had 37
+  crossing pairs and 113 wire points over other tiles labels; the worst had 43.
+  Local search has nothing to improve on at his answer and any step off it loses
+  the zero, so his result is not reachable by local search from his answer.
+  Issue #27.
 - **Routing every candidate beats the proxy, and still does not reach zero.**
   Routability-driven placement, the VLSI habit: anneal over the 3x14 cell
   assignment, then score candidates with the real router instead of a
