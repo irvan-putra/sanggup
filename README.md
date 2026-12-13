@@ -104,6 +104,25 @@ Regression checks cover the complete five-stage path, same-device review,
 more-practice retries, safe rendering of notes, persistence and mobile widths.
 GitHub Actions runs the same checks before deploying. Runtime has no dependencies.
 
+### The map's artifacts
+
+Two files in the repo are generated, not written by hand.
+
+- `landscape.js`: where each skill sits. `node tools/landscape.mjs` rebuilds it
+  from `data.js`. `npm test` regenerates it and fails when the committed copy
+  no longer matches.
+- `landscape-edges.js`: the wires and the dots. Regenerating it needs two things
+  CI does not have, Graphviz and a browser, so it is done by hand:
+
+      node tools/measure-labels.mjs      # reads the label boxes in Chromium
+      node tools/landscape-edges.mjs     # routes the wires with neato
+
+  `npm test` cannot rerun that, so it hashes the inputs instead: the positions,
+  the shared steps, the label texts and the label boxes. Change any of them
+  without regenerating and the test says so. It also samples every wire and
+  fails if one crosses a tile icon or a label. Install graphviz (`neato`) to
+  regenerate; the script says what is missing if it is not there.
+
 ## Android (prototype)
 
 `android/` holds a native Android app, package `com.vanipy.sanggup`. It

@@ -55,6 +55,15 @@ app.
   steps and 0.4 descriptions, and they are printed on the map with their
   sensitivity rather than hidden in the code. Joint diamonds are placed by the
   same generator: near their members, never on a tile or on each other.
+- **Wires are routed, not drawn as straight lines.** A step's wire used to be
+  a straight line from its dot to each path, which ran over tile icons and over
+  tile labels. `tools/landscape-edges.mjs` now hands every icon and every label
+  box to Graphviz as an obstacle and routes the wires around them, keeping the
+  positions the springs produced. The result is committed as
+  `landscape-edges.js`; `npm test` hashes its inputs and fails when it is stale,
+  and checks that no wire crosses an icon or a label. Curves around circles
+  replace the earlier no-crossings rule: crossings went from 23 to 26 pairs,
+  while wires over an icon and over a label went from 21 to 0.
 - **What the map cannot say.** Only 49 of the 300 pairs of skills share a step,
   so the space between neighbourhoods is decoration: a pair that shares a step
   is drawn about 228px apart and a pair that shares none about 370px. The map is

@@ -294,8 +294,44 @@ async function openTile(page,name){
     if (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 &&
         Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1) overlaps++;
    }
+  const wires = [...document.querySelectorAll('.map-wires path')].length;
   const lines = [...document.querySelectorAll('.map-wires line')].length;
   const members = Object.values(L.joints).reduce((n, j) => n + j.members.length, 0);
+  // the routed wires were measured off these labels; if the font or the label
+  // text moved, the artifact no longer matches the page
+  const E = window.SANGGUP_LANDSCAPE_EDGES;
+  const net = document.getElementById('map-net');
+  const nr = net.getBoundingClientRect();
+  const kx = nr.width / L.box[0];
+  const ky = nr.height / L.box[1];
+  let labelDrift = 0;
+  const dotDrift = [];
+  for (const node of document.querySelectorAll('.map-node-net')) {
+    const name = node.querySelector('.map-name').textContent.trim();
+    const parts = ['.map-name', '.map-count']
+      .map((s) => node.querySelector(s))
+      .filter(Boolean)
+      .map((e) => e.getBoundingClientRect());
+    const x0 = Math.min(...parts.map((r) => r.x));
+    const y0 = Math.min(...parts.map((r) => r.y));
+    const x1 = Math.max(...parts.map((r) => r.right));
+    const y1 = Math.max(...parts.map((r) => r.bottom));
+    const box = E.labels[name];
+    if (!box) continue;
+    const dx = Math.abs((x0 - nr.x) / kx - box.x);
+    const dy = Math.abs((y0 - nr.y) / ky - box.y);
+    const dw = Math.abs((x1 - x0) / kx - box.w);
+    const dh = Math.abs((y1 - y0) / ky - box.h);
+    labelDrift = Math.max(labelDrift, dx, dy, dw, dh);
+  }
+  for (const btn of document.querySelectorAll('.map-joint')) {
+    const id = btn.dataset.joint;
+    const want = E.dots[id];
+    const r = btn.getBoundingClientRect();
+    const cx = (r.x + r.width / 2 - nr.x) / kx;
+    const cy = (r.y + r.height / 2 - nr.y) / ky;
+    if (want) dotDrift.push(Math.hypot(cx - want[0], cy - want[1]));
+  }
   const here = document.querySelector('.map-here');
   return {
    skills: Object.keys(L.skills).length,
@@ -304,19 +340,31 @@ async function openTile(page,name){
    nodes: nodes.length,
    overlaps,
    lines,
+   wires,
    members,
+   labelDrift: Math.round(labelDrift * 10) / 10,
+   dotDrift: Math.round(Math.max(...dotDrift) * 10) / 10,
    hereLeft: here ? here.style.left : null,
+   // a dot may sit in a tile's padding, but not on its icon, not on its words
+   // and not on another dot: that is what the router was asked to keep clear
    tileJointOverlaps: (() => {
-    const box = (n) => n.getBoundingClientRect();
-    const tiles = [...document.querySelectorAll('.map-node-net')].map(box);
-    const joints = [...document.querySelectorAll('.map-joint')].map(box);
-    const hit = (a, b) =>
-     Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 1 &&
-     Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 1;
+    const RING = E.ring;
+    const ids = Object.keys(E.dots);
     let n = 0;
-    for (const t of tiles) for (const j of joints) if (hit(t, j)) n++;
-    for (let i = 0; i < joints.length; i++)
-     for (let k = i + 1; k < joints.length; k++) if (hit(joints[i], joints[k])) n++;
+    for (const id of ids) {
+     const [cx, cy] = E.dots[id];
+     for (const name of Object.keys(L.skills)) {
+      const at = L.skills[name].at;
+      const box = E.labels[name];
+      if (Math.hypot(cx - at[0], cy - at[1]) < RING + 6) n++;
+      else if (box && cx >= box.x - 2 && cx <= box.x + box.w + 2 && cy >= box.y - 2 && cy <= box.y + box.h + 2) n++;
+     }
+    }
+    for (let i = 0; i < ids.length; i++)
+     for (let k = i + 1; k < ids.length; k++) {
+      const a = E.dots[ids[i]], b2 = E.dots[ids[k]];
+      if (Math.hypot(a[0] - b2[0], a[1] - b2[1]) < 12) n++;
+     }
     return n;
    })(),
    nearest: [...document.querySelectorAll('.nearest-row .nr-name')].map((n) => n.textContent),
@@ -327,8 +375,11 @@ async function openTile(page,name){
  assert.equal(land.joints, 22, 'landscape.js does not cover all 22 shared steps');
  assert.equal(land.nodes, 25, 'the map drew ' + land.nodes + ' tiles, not 25');
  assert.equal(land.overlaps, 0, land.overlaps + ' pairs of tiles overlap on the map');
- assert.equal(land.tileJointOverlaps, 0, land.tileJointOverlaps + ' joint diamonds sit on a tile or on each other');
- assert.equal(land.lines, land.members, 'the faint wires are not one per skill-in-step');
+ assert.equal(land.tileJointOverlaps, 0, land.tileJointOverlaps + ' joint dots sit on a tile icon, on a label, or on each other');
+ assert.equal(land.lines, 0, 'the map still draws straight wires');
+ assert.equal(land.wires, land.members, 'the routed wires are not one per skill-in-step');
+ assert.ok(land.labelDrift < 2, 'the label boxes drifted ' + land.labelDrift + 'px from the artifact; re-run tools/measure-labels.mjs');
+ assert.ok(land.dotDrift < 2, 'a joint dot sits ' + land.dotDrift + 'px from its routed spot');
  assert.ok(land.hereLeft !== null, 'the you-are-here marker is missing');
  assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
  assert.match(land.statsText, new RegExp('[Oo]f ' + land.stats.pairs + ' pairs of skills, ' + land.stats.tiedPairs + ' share a step'));
@@ -338,7 +389,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.map-node-net').count(),25);
  assert.equal(await page.locator('.map-joint').count(),22);
  assert.equal(await page.locator('.map-node-net.started').count(),0);
- assert.ok(await page.locator('.map-wires line').count()>=40);
+ assert.ok(await page.locator('.map-wires path').count()>=40);
  assert.match(await page.locator('#map-summary').innerText(),/0 of 278 steps logged, in 311 places to do them/);
  const cookingTile = page.locator('.map-node-net[aria-label^="Cooking:"]');
  assert.equal(await cookingTile.count(),1);
