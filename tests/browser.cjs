@@ -279,27 +279,46 @@ async function openTile(page,name){
  assert.equal(components[0].length,25);
  assert.ok(components[0].includes('Math')&&components[0].includes('3D'));
 
- // wires that cross anywhere but at a diamond are a lie about the structure.
- // The target is zero; this asserts the current count so a layout change cannot
- // make it worse while the drawing form is being decided.
- const crossings = await page.evaluate(() => {
-  const segs = [...document.querySelectorAll('.map-wires line')].map((l) => ({
-   a: [Number(l.getAttribute('x1')), Number(l.getAttribute('y1'))],
-   b: [Number(l.getAttribute('x2')), Number(l.getAttribute('y2'))],
-  }));
-  const d = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  const same = (p, q) => p[0] === q[0] && p[1] === q[1];
-  let n = 0;
-  for (let i = 0; i < segs.length; i++)
-   for (let j = i + 1; j < segs.length; j++) {
-    const s = segs[i], u = segs[j];
-    if (same(s.a, u.a) || same(s.a, u.b) || same(s.b, u.a) || same(s.b, u.b)) continue;
-    const d1 = d(s.a, s.b, u.a), d2 = d(s.a, s.b, u.b), d3 = d(u.a, u.b, s.a), d4 = d(u.a, u.b, s.b);
-    if ((d1 > 0) !== (d2 > 0) && (d3 > 0) !== (d4 > 0)) n++;
+ // the landscape: every skill is placed from landscape.js, no two tiles overlap,
+ // and the marker plus the nearest-three list agree with the artifact.
+ const land = await page.evaluate(() => {
+  const L = window.SANGGUP_LANDSCAPE;
+  const nodes = [...document.querySelectorAll('.map-node-net')].map((n) => {
+   const r = n.getBoundingClientRect();
+   return { x: r.x, y: r.y, w: r.width, h: r.height };
+  });
+  let overlaps = 0;
+  for (let i = 0; i < nodes.length; i++)
+   for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    if (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 &&
+        Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1) overlaps++;
    }
-  return n;
+  const lines = [...document.querySelectorAll('.map-wires line')].length;
+  const members = Object.values(L.joints).reduce((n, j) => n + j.members.length, 0);
+  const here = document.querySelector('.map-here');
+  return {
+   skills: Object.keys(L.skills).length,
+   joints: Object.keys(L.joints).length,
+   stats: L.stats,
+   nodes: nodes.length,
+   overlaps,
+   lines,
+   members,
+   hereLeft: here ? here.style.left : null,
+   nearest: [...document.querySelectorAll('.nearest-row .nr-name')].map((n) => n.textContent),
+   statsText: (document.getElementById('map-stats') || {}).textContent || '',
+  };
  });
- assert.ok(crossings<=22,'wire crossings rose above the recorded 22: '+crossings);
+ assert.equal(land.skills, 25, 'landscape.js does not cover all 25 skills');
+ assert.equal(land.joints, 22, 'landscape.js does not cover all 22 shared steps');
+ assert.equal(land.nodes, 25, 'the map drew ' + land.nodes + ' tiles, not 25');
+ assert.equal(land.overlaps, 0, land.overlaps + ' pairs of tiles overlap on the map');
+ assert.equal(land.lines, land.members, 'the faint wires are not one per skill-in-step');
+ assert.ok(land.hereLeft !== null, 'the you-are-here marker is missing');
+ assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
+ assert.match(land.statsText, new RegExp('[Oo]f ' + land.stats.pairs + ' pairs of skills, ' + land.stats.tiedPairs + ' share a step'));
+ assert.match(land.statsText, new RegExp('about ' + land.stats.meanTiedPx + 'px apart'));
 
  // the map is one net: every path is on it, and nothing is left outside
  assert.equal(await page.locator('.map-node-net').count(),25);
@@ -345,7 +364,12 @@ async function openTile(page,name){
  assert.equal(await page.locator('.plan-card').count(),1);
  assert.match(await page.locator('.plan-card').first().innerText(),/Tuesday cooking group/);
  assert.match(await page.locator('.plan-card').first().innerText(),/Week 1 of /);
- const planHref=await page.locator('.plan-card input[aria-label="Plan share link"]').inputValue();
+ // the app builds share links against its published base on purpose, so a link
+ // made on a phone works for a friend. The test must still exercise the server it
+ // just started, not production: rewrite the origin and keep the payload.
+ const shareRaw=await page.locator('.plan-card input[aria-label="Plan share link"]').inputValue();
+ assert.match(shareRaw,/^https:\/\/vanipy\.com\/sanggup\/plan\/#/,'share links should carry the published base');
+ const planHref=shareRaw.replace('https://vanipy.com/sanggup/',url+'/');
  assert.match(planHref,/plan\/#/);
  await page.goto(planHref);
  await page.locator('#plan-view:not([hidden])').waitFor();
