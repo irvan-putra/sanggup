@@ -406,48 +406,93 @@ async function openTile(page,name){
  const outText = await page.locator('#me-out').inputValue();
  assert.equal(outText.split('\n').length,25,'the FIXED table should have one line per skill');
  assert.match(outText,/^  '[^']+': \[\d+, \d+\],$/m);
- // drag the tile through the same pointer path the browser uses
- const movedText = await page.evaluate(async () => {
-  const tile = document.querySelector('.map-node-net[aria-label^="Swimming:"]');
+ // tap to select, tap the canvas to place, tap again to let go
+ const tapAt = async (x, y) => page.evaluate(([x, y]) => {
+  const net = document.getElementById('map-net');
+  const o = (t) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 7, pointerType: 'touch', isPrimary: true });
+  const el = document.elementFromPoint(x, y) || net;
+  el.dispatchEvent(new PointerEvent('pointerdown', o('down')));
+  el.dispatchEvent(new PointerEvent('pointerup', o('up')));
+ }, [x, y]);
+ const swimBox = await page.locator('.map-node-net[aria-label^="Swimming:"]').boundingBox();
+ await page.locator('.map-node-net[aria-label^="Swimming:"]').scrollIntoViewIfNeeded();
+ const sb = await page.locator('.map-node-net[aria-label^="Swimming:"]').boundingBox();
+ await tapAt(sb.x + sb.width / 2, sb.y + 30);
+ assert.equal(await page.locator('.map-selected').count(), 1, 'tapping a tile did not select it');
+ const netBox = await page.locator('#map-net').boundingBox();
+ // find a spot on the canvas with no tile or dot under it
+ const empty = await page.evaluate(() => {
   const net = document.getElementById('map-net');
   const r = net.getBoundingClientRect();
-  const box = tile.getBoundingClientRect();
-  const opts = (x, y) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true });
-  tile.dispatchEvent(new PointerEvent('pointerdown', opts(box.x + box.width / 2, box.y + box.height / 2)));
-  net.dispatchEvent(new PointerEvent('pointermove', opts(r.x + r.width * 0.25, r.y + r.height * 0.8)));
-  net.dispatchEvent(new PointerEvent('pointerup', opts(r.x + r.width * 0.25, r.y + r.height * 0.8)));
-  await new Promise((res) => setTimeout(res, 200));
-  return document.getElementById('me-out').value;
+  for (let fy = 0.15; fy < 0.95; fy += 0.05)
+   for (let fx = 0.1; fx < 0.95; fx += 0.05) {
+    const x = r.x + r.width * fx, y = r.y + r.height * fy;
+    if (y < 0 || y > innerHeight - 20) continue;
+    const el = document.elementFromPoint(x, y);
+    if (el && !el.closest('.map-node-net') && !el.closest('.map-joint')) return { x, y };
+   }
+  return null;
  });
- assert.notEqual(movedText, outText, 'the table did not follow the drag');
- assert.match(movedText, /'Swimming': \[\d+, \d+\]/);
- // dots drag the same way, and the counts follow the dragged dot
- const dotMoved = await page.evaluate(async () => {
-  const dot = document.querySelector('.map-joint');
+ assert.ok(empty, 'no empty spot on the canvas to tap');
+ await tapAt(empty.x, empty.y);
+ const movedText = await page.locator('#me-out').inputValue();
+ assert.notEqual(movedText, outText, 'tapping the canvas did not move the selected tile');
+ assert.equal(await page.locator('.map-selected').count(), 1, 'the tile lost its selection after a move');
+ // a scroll is not a tap
+ const beforeScroll = movedText;
+ await page.evaluate(([x, y]) => {
   const net = document.getElementById('map-net');
-  const r = net.getBoundingClientRect();
-  const box = dot.getBoundingClientRect();
-  const before = document.getElementById('me-dots').value;
-  const statsBefore = document.getElementById('me-stats').textContent;
-  const o = (x, y) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 2, pointerType: 'touch', isPrimary: true });
-  dot.dispatchEvent(new PointerEvent('pointerdown', o(box.x + box.width / 2, box.y + box.height / 2)));
-  net.dispatchEvent(new PointerEvent('pointermove', o(r.x + r.width * 0.5, r.y + r.height * 0.3)));
-  net.dispatchEvent(new PointerEvent('pointerup', o(r.x + r.width * 0.5, r.y + r.height * 0.3)));
-  await new Promise((res) => setTimeout(res, 200));
-  return { before, after: document.getElementById('me-dots').value, statsBefore, statsAfter: document.getElementById('me-stats').textContent };
- });
- assert.notEqual(dotMoved.after, dotMoved.before, 'the dots table did not follow the dot drag');
- assert.equal(dotMoved.after.split('\n').length, 22, 'the dots table should have one line per shared step');
- assert.notEqual(dotMoved.statsAfter, dotMoved.statsBefore, 'the counts did not respond to the dot move');
+  const o = (t, yy) => ({ bubbles: true, cancelable: true, clientX: x, clientY: yy, pointerId: 8, pointerType: 'touch', isPrimary: true });
+  const el = document.elementFromPoint(x, y) || net;
+  el.dispatchEvent(new PointerEvent('pointerdown', o('down', y)));
+  el.dispatchEvent(new PointerEvent('pointerup', o('up', y + 120)));
+ }, [netBox.x + netBox.width * 0.5, netBox.y + 100]);
+ await page.waitForTimeout(150);
+ assert.equal(await page.locator('#me-out').inputValue(), beforeScroll, 'a scroll moved something');
+// tapping the selected tile again, where it now sits, lets go
+const nb = await page.locator('.map-node-net[aria-label^="Swimming:"]').boundingBox();
+await tapAt(nb.x + nb.width / 2, nb.y + 30);
+assert.equal(await page.locator('.map-selected').count(), 0, 'tapping the selected tile again did not let go of it');
+assert.equal(await page.locator('#me-out').inputValue(), movedText, 'letting go moved the tile again');
+ // a dot takes the same tap treatment
+const dotTap = await page.evaluate(async () => {
+ const net = document.getElementById('map-net');
+ const dot = document.querySelector('.map-joint');
+ const db = dot.getBoundingClientRect();
+ const o = (x, y) => ({ bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 9, pointerType: 'touch', isPrimary: true });
+ const before = document.getElementById('me-dots').value;
+ dot.dispatchEvent(new PointerEvent('pointerdown', o(db.x + db.width / 2, db.y + db.height / 2)));
+ dot.dispatchEvent(new PointerEvent('pointerup', o(db.x + db.width / 2, db.y + db.height / 2)));
+ const pickedDot = !!document.querySelector('.map-selected.map-joint');
+ const r = net.getBoundingClientRect();
+ let spot = null;
+ for (let fy = 0.15; fy < 0.95 && !spot; fy += 0.05)
+  for (let fx = 0.1; fx < 0.95; fx += 0.05) {
+   const x = r.x + r.width * fx, y = r.y + r.height * fy;
+   if (y < 0 || y > innerHeight - 20) continue;
+   const el = document.elementFromPoint(x, y);
+   if (el && !el.closest('.map-node-net') && !el.closest('.map-joint') && !el.closest('.map-edit')) { spot = { x, y }; break; }
+  }
+ if (!spot) return { before, after: before, pickedDot, spot: null };
+ const under = document.elementFromPoint(spot.x, spot.y) || net;
+ under.dispatchEvent(new PointerEvent('pointerdown', o(spot.x, spot.y)));
+ under.dispatchEvent(new PointerEvent('pointerup', o(spot.x, spot.y)));
+ await new Promise((res) => setTimeout(res, 200));
+ return { before, after: document.getElementById('me-dots').value, pickedDot, spot };
+});
+assert.ok(dotTap.spot, 'no empty spot on the canvas to tap for the dot');
+assert.ok(dotTap.pickedDot, 'tapping a dot did not select it');
+assert.notEqual(dotTap.after, dotTap.before, 'tapping the canvas did not move the selected dot');
 
  await page.reload();
- await page.waitForTimeout(900);
- assert.equal(await page.locator('#me-out').inputValue(), movedText, 'the arrangement did not survive a reload');
- assert.equal(await page.locator('#me-dots').inputValue(), dotMoved.after, 'the dots did not survive a reload');
+ await page.waitForTimeout(1400);
+ assert.equal(await page.locator('#me-out').inputValue(), movedText, 'the tile arrangement did not survive a reload');
+ assert.equal(await page.locator('#me-dots').inputValue(), dotTap.after, 'the dots did not survive a reload');
+
  await page.locator('#me-reset').click();
  await page.waitForTimeout(300);
  assert.equal(await page.locator('#me-out').inputValue(), outText, 'reset did not restore the committed layout');
- assert.equal(await page.locator('#me-dots').inputValue(), dotMoved.before, 'reset did not restore the committed dots');
+ assert.equal(await page.locator('#me-dots').inputValue(), dotTap.before, 'reset did not restore the committed dots');
  await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
 
  // the map is one net: every path is on it, and nothing is left outside

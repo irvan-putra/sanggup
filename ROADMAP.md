@@ -45,10 +45,20 @@ app.
   becoming the subject. Wires crossing stopped being a question the drawing has
   to answer. From Irvan's ruling at 20:25, variant 2 of the
   [landscape review](https://vanipy.com/kaji/sanggup-skill-landscape/).
-- **You are here, and what is nearest.** The marker sits on the middle of the
-  paths the learner has ticked, and the map lists the three nearest skills they
-  have not started, each opening its path. One tick moves the marker: the map
-  answers direction, not score.
+- **What is nearest, with no mark on the map.** The map lists the three nearest
+  skills the learner has not started, each opening its path, measured from the
+  middle of the paths they have ticked, or from Self care while nothing is
+  ticked. The purple dot that used to sit there is gone: on a picture that is
+  about the skills it read as another thing to look at. The position is still
+  computed, it is just not drawn.
+- **The map can be arranged by hand.** `?edit` opens an editor: tap a tile or a
+  dot to pick it up, tap the map to place it snapped to 5px and kept inside the
+  canvas, tap it again to let go. It reports overlaps, straight-line crossings
+  and wires through a tile, keeps the arrangement in `localStorage`, resets to
+  the committed one, and prints the `FIXED` and `DOTS` tables for the two
+  generators with a copy button each. Tapping replaced dragging because the
+  canvas is taller than the screen: on a phone a drag is how you scroll it, so
+  a pointer that travels more than 12px moves nothing. Issue #18.
 - **The landscape is generated, never hand-placed.** `tools/landscape.mjs`
   reads `data.js` and writes `landscape.js`; `npm test` regenerates it and fails
   when the committed copy no longer matches, so adding, renaming or re-scoping a
