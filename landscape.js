@@ -531,8 +531,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    328,
-    287
+    194,
+    300
    ]
   },
   "sop": {
@@ -542,8 +542,8 @@ window.SANGGUP_LANDSCAPE = {
     "Teaching"
    ],
    "at": [
-    168,
-    99
+    180,
+    97
    ]
   },
   "raci": {
@@ -552,8 +552,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    190,
-    291
+    103,
+    115
    ]
   },
   "continuity": {
@@ -562,7 +562,7 @@ window.SANGGUP_LANDSCAPE = {
     "Safety"
    ],
    "at": [
-    129,
+    131,
     428
    ]
   },
@@ -572,8 +572,8 @@ window.SANGGUP_LANDSCAPE = {
     "Branding"
    ],
    "at": [
-    176,
-    344
+    321,
+    302
    ]
   },
   "first-contact": {
@@ -582,8 +582,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    322,
-    344
+    346,
+    355
    ]
   },
   "water-rescue": {
@@ -615,8 +615,8 @@ window.SANGGUP_LANDSCAPE = {
     "Chess"
    ],
    "at": [
-    45,
-    220
+    49,
+    240
    ]
   },
   "star": {
@@ -625,8 +625,8 @@ window.SANGGUP_LANDSCAPE = {
     "Career"
    ],
    "at": [
-    215,
-    466
+    162,
+    354
    ]
   },
   "urgency": {
@@ -635,8 +635,8 @@ window.SANGGUP_LANDSCAPE = {
     "Focus"
    ],
    "at": [
-    46,
-    282
+    202,
+    466
    ]
   },
   "ai-claims": {
@@ -650,8 +650,8 @@ window.SANGGUP_LANDSCAPE = {
     "Surveying"
    ],
    "at": [
-    336,
-    89
+    313,
+    90
    ]
   },
   "ai-model": {
@@ -660,8 +660,8 @@ window.SANGGUP_LANDSCAPE = {
     "Math"
    ],
    "at": [
-    243,
-    751
+    245,
+    752
    ]
   },
   "spacing": {
@@ -670,8 +670,8 @@ window.SANGGUP_LANDSCAPE = {
     "Languages"
    ],
    "at": [
-    202,
-    530
+    207,
+    519
    ]
   },
   "budget-cashflow": {
@@ -680,8 +680,8 @@ window.SANGGUP_LANDSCAPE = {
     "Projects"
    ],
    "at": [
-    75,
-    113
+    338,
+    35
    ]
   },
   "threats": {
@@ -691,7 +691,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "at": [
     72,
-    487
+    493
    ]
   },
   "rehearse-pushback": {
@@ -700,8 +700,8 @@ window.SANGGUP_LANDSCAPE = {
     "Negotiation"
    ],
    "at": [
-    237,
-    876
+    359,
+    523
    ]
   },
   "fix-or-call": {
@@ -710,8 +710,8 @@ window.SANGGUP_LANDSCAPE = {
     "Home"
    ],
    "at": [
-    317,
-    37
+    39,
+    89
    ]
   },
   "evacuation-drive": {
@@ -741,7 +741,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "at": [
     63,
-    613
+    609
    ]
   },
   "measure-to-fit": {
@@ -750,8 +750,8 @@ window.SANGGUP_LANDSCAPE = {
     "3D"
    ],
    "at": [
-    179,
-    426
+    73,
+    31
    ]
   }
  }
