@@ -50,7 +50,7 @@ app.
   middle of the paths they have ticked, or from Self care while nothing is
   ticked. The purple dot that used to sit there is gone: on a picture that is
   about the skills it read as another thing to look at. The position is still
-  computed, it is just not drawn.
+  computed, it is just not drawn. Issue #28.
 - **The map can be arranged by hand.** `?edit` opens an editor: tap a tile or a
   dot to pick it up, tap the map to place it snapped to 5px and kept inside the
   canvas, tap it again to let go. It reports overlaps, straight-line crossings
