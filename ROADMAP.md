@@ -53,7 +53,8 @@ app.
   when the committed copy no longer matches, so adding, renaming or re-scoping a
   skill cannot leave the map describing an older set. Weights are 0.6 shared
   steps and 0.4 descriptions, and they are printed on the map with their
-  sensitivity rather than hidden in the code.
+  sensitivity rather than hidden in the code. Joint diamonds are placed by the
+  same generator: near their members, never on a tile or on each other.
 - **What the map cannot say.** Only 49 of the 300 pairs of skills share a step,
   so the space between neighbourhoods is decoration: a pair that shares a step
   is drawn about 228px apart and a pair that shares none about 370px. The map is
