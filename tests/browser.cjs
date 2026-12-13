@@ -267,6 +267,7 @@ async function openTile(page,name){
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
  assert.equal(await page.locator('#track-list[hidden]').count(),1,'the path list still shows under the map view');
+ assert.equal(await page.locator('.track-card').first().isVisible(),false,'the path cards are still painted in the map view');
  // the net must be one connected component, not one big island plus a pair
  const components = await page.evaluate(() => {
   const T = window.SANGGUP_TRACKS.filter((t) => !t.parent);

@@ -48,6 +48,9 @@ main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
   grid-template-columns: repeat(5, 1fr);
   gap: 0.5rem;
 }
+/* A display rule beats the browser's own [hidden] rule, so hiding the grid for
+   the map view needs saying here or the cards stay on screen. */
+#track-list[hidden] { display: none; }
 .track-card {
   display: flex;
   flex-direction: column;
