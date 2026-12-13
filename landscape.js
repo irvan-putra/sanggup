@@ -18,123 +18,123 @@ window.SANGGUP_LANDSCAPE = {
   "pairs": 300,
   "tiedPairs": 49,
   "aboveThreshold": 10,
-  "meanTiedPx": 275,
-  "meanUntiedPx": 437
+  "meanTiedPx": 206,
+  "meanUntiedPx": 490
  },
  "skills": {
   "Cooking": {
    "at": [
-    195,
-    305
+    165,
+    855
    ],
    "nearest": [
     {
-     "name": "Chess",
-     "shares": false
-    },
-    {
-     "name": "Branding",
+     "name": "Writing",
      "shares": true
     },
     {
-     "name": "Home",
+     "name": "Focus",
      "shares": false
+    },
+    {
+     "name": "Speaking",
+     "shares": true
     }
    ]
   },
   "Home": {
    "at": [
-    62,
-    305
+    95,
+    580
    ],
    "nearest": [
     {
-     "name": "Decisions",
+     "name": "3D",
      "shares": true
     },
     {
-     "name": "Surveying",
+     "name": "Branding",
      "shares": false
     },
     {
-     "name": "Cooking",
-     "shares": false
+     "name": "Decisions",
+     "shares": true
     }
    ]
   },
   "Decisions": {
    "at": [
-    62,
-    180
+    50,
+    720
    ],
    "nearest": [
     {
+     "name": "Focus",
+     "shares": true
+    },
+    {
+     "name": "Career",
+     "shares": true
+    },
+    {
      "name": "Home",
-     "shares": true
-    },
-    {
-     "name": "Projects",
-     "shares": true
-    },
-    {
-     "name": "Chess",
      "shares": true
     }
    ]
   },
   "Focus": {
    "at": [
-    195,
-    555
+    50,
+    850
    ],
    "nearest": [
     {
-     "name": "Safety",
+     "name": "Cooking",
      "shares": false
     },
-    {
-     "name": "Branding",
-     "shares": false
-    },
-    {
-     "name": "Money",
-     "shares": false
-    }
-   ]
-  },
-  "Projects": {
-   "at": [
-    62,
-    55
-   ],
-   "nearest": [
     {
      "name": "Decisions",
      "shares": true
     },
     {
-     "name": "Network",
+     "name": "Self care",
+     "shares": true
+    }
+   ]
+  },
+  "Projects": {
+   "at": [
+    250,
+    265
+   ],
+   "nearest": [
+    {
+     "name": "Swimming",
+     "shares": false
+    },
+    {
+     "name": "Money",
      "shares": true
     },
     {
-     "name": "Chess",
+     "name": "Safety",
      "shares": true
     }
    ]
   },
   "Safety": {
    "at": [
-    195,
-    680
+    210,
+    100
    ],
    "nearest": [
     {
-     "name": "Focus",
-     "shares": false
+     "name": "Driving",
+     "shares": true
     },
     {
-     "name": "Self care",
-     "shares": false
+     "name": "Swimming",
+     "shares": true
     },
     {
      "name": "Security",
@@ -144,332 +144,72 @@ window.SANGGUP_LANDSCAPE = {
   },
   "Security": {
    "at": [
-    62,
-    680
+    340,
+    35
    ],
    "nearest": [
-    {
-     "name": "Money",
-     "shares": false
-    },
     {
      "name": "Swimming",
      "shares": false
     },
     {
      "name": "Safety",
+     "shares": false
+    },
+    {
+     "name": "Projects",
      "shares": false
     }
    ]
   },
   "Network": {
    "at": [
-    195,
-    55
+    230,
+    470
    ],
    "nearest": [
     {
-     "name": "Chess",
-     "shares": false
-    },
-    {
-     "name": "Projects",
+     "name": "Branding",
      "shares": true
     },
     {
-     "name": "Decisions",
+     "name": "3D",
+     "shares": false
+    },
+    {
+     "name": "Teaching",
      "shares": true
     }
    ]
   },
   "Money": {
    "at": [
-    62,
-    555
+    95,
+    295
    ],
    "nearest": [
     {
-     "name": "Security",
-     "shares": false
+     "name": "Math",
+     "shares": true
     },
     {
-     "name": "Surveying",
-     "shares": false
+     "name": "Projects",
+     "shares": true
     },
     {
-     "name": "Focus",
+     "name": "Driving",
      "shares": false
     }
    ]
   },
   "Writing": {
    "at": [
-    328,
-    555
-   ],
-   "nearest": [
-    {
-     "name": "Speaking",
-     "shares": true
-    },
-    {
-     "name": "3D",
-     "shares": false
-    },
-    {
-     "name": "Focus",
-     "shares": false
-    }
-   ]
-  },
-  "Swimming": {
-   "at": [
-    62,
-    805
-   ],
-   "nearest": [
-    {
-     "name": "Security",
-     "shares": false
-    },
-    {
-     "name": "Math",
-     "shares": false
-    },
-    {
-     "name": "Self care",
-     "shares": false
-    }
-   ]
-  },
-  "Driving": {
-   "at": [
-    62,
-    1055
-   ],
-   "nearest": [
-    {
-     "name": "Math",
-     "shares": false
-    },
-    {
-     "name": "Languages",
-     "shares": false
-    },
-    {
-     "name": "Swimming",
-     "shares": false
-    }
-   ]
-  },
-  "Languages": {
-   "at": [
-    195,
-    930
-   ],
-   "nearest": [
-    {
-     "name": "Self care",
-     "shares": false
-    },
-    {
-     "name": "Math",
-     "shares": false
-    },
-    {
-     "name": "Coding",
-     "shares": false
-    }
-   ]
-  },
-  "Music": {
-   "at": [
-    328,
-    805
-   ],
-   "nearest": [
-    {
-     "name": "Coding",
-     "shares": true
-    },
-    {
-     "name": "3D",
-     "shares": false
-    },
-    {
-     "name": "Self care",
-     "shares": false
-    }
-   ]
-  },
-  "Math": {
-   "at": [
-    62,
-    930
-   ],
-   "nearest": [
-    {
-     "name": "Swimming",
-     "shares": false
-    },
-    {
-     "name": "Driving",
-     "shares": false
-    },
-    {
-     "name": "Languages",
-     "shares": false
-    }
-   ]
-  },
-  "Chess": {
-   "at": [
-    195,
-    180
+    225,
+    945
    ],
    "nearest": [
     {
      "name": "Cooking",
-     "shares": false
-    },
-    {
-     "name": "Network",
-     "shares": false
-    },
-    {
-     "name": "Decisions",
-     "shares": true
-    }
-   ]
-  },
-  "Branding": {
-   "at": [
-    195,
-    430
-   ],
-   "nearest": [
-    {
-     "name": "Cooking",
-     "shares": true
-    },
-    {
-     "name": "Focus",
-     "shares": false
-    },
-    {
-     "name": "Speaking",
-     "shares": true
-    }
-   ]
-  },
-  "Self care": {
-   "at": [
-    195,
-    805
-   ],
-   "nearest": [
-    {
-     "name": "Safety",
-     "shares": false
-    },
-    {
-     "name": "Languages",
-     "shares": false
-    },
-    {
-     "name": "Swimming",
-     "shares": false
-    }
-   ]
-  },
-  "Speaking": {
-   "at": [
-    328,
-    430
-   ],
-   "nearest": [
-    {
-     "name": "Writing",
-     "shares": true
-    },
-    {
-     "name": "Career",
-     "shares": true
-    },
-    {
-     "name": "Branding",
-     "shares": true
-    }
-   ]
-  },
-  "Surveying": {
-   "at": [
-    62,
-    430
-   ],
-   "nearest": [
-    {
-     "name": "Home",
-     "shares": false
-    },
-    {
-     "name": "Money",
-     "shares": false
-    },
-    {
-     "name": "Branding",
-     "shares": true
-    }
-   ]
-  },
-  "Teaching": {
-   "at": [
-    328,
-    180
-   ],
-   "nearest": [
-    {
-     "name": "Career",
-     "shares": true
-    },
-    {
-     "name": "Chess",
-     "shares": false
-    },
-    {
-     "name": "Cooking",
-     "shares": true
-    }
-   ]
-  },
-  "Negotiation": {
-   "at": [
-    328,
-    1055
-   ],
-   "nearest": [
-    {
-     "name": "Coding",
-     "shares": false
-    },
-    {
-     "name": "Languages",
-     "shares": false
-    },
-    {
-     "name": "Music",
-     "shares": false
-    }
-   ]
-  },
-  "Coding": {
-   "at": [
-    328,
-    930
-   ],
-   "nearest": [
-    {
-     "name": "Music",
      "shares": true
     },
     {
@@ -477,15 +217,195 @@ window.SANGGUP_LANDSCAPE = {
      "shares": false
     },
     {
+     "name": "Self care",
+     "shares": false
+    }
+   ]
+  },
+  "Swimming": {
+   "at": [
+    340,
+    160
+   ],
+   "nearest": [
+    {
+     "name": "Security",
+     "shares": false
+    },
+    {
+     "name": "Projects",
+     "shares": false
+    },
+    {
+     "name": "Safety",
+     "shares": true
+    }
+   ]
+  },
+  "Driving": {
+   "at": [
+    105,
+    120
+   ],
+   "nearest": [
+    {
+     "name": "Chess",
+     "shares": false
+    },
+    {
+     "name": "Safety",
+     "shares": true
+    },
+    {
+     "name": "Money",
+     "shares": false
+    }
+   ]
+  },
+  "Languages": {
+   "at": [
+    50,
+    1065
+   ],
+   "nearest": [
+    {
+     "name": "Self care",
+     "shares": false
+    },
+    {
+     "name": "Music",
+     "shares": false
+    },
+    {
+     "name": "Writing",
+     "shares": false
+    }
+   ]
+  },
+  "Music": {
+   "at": [
+    185,
+    1065
+   ],
+   "nearest": [
+    {
+     "name": "Self care",
+     "shares": false
+    },
+    {
+     "name": "Writing",
+     "shares": true
+    },
+    {
      "name": "Languages",
      "shares": false
     }
    ]
   },
-  "Career": {
+  "Math": {
    "at": [
-    328,
-    305
+    90,
+    395
+   ],
+   "nearest": [
+    {
+     "name": "3D",
+     "shares": true
+    },
+    {
+     "name": "Money",
+     "shares": true
+    },
+    {
+     "name": "Network",
+     "shares": false
+    }
+   ]
+  },
+  "Chess": {
+   "at": [
+    50,
+    35
+   ],
+   "nearest": [
+    {
+     "name": "Driving",
+     "shares": false
+    },
+    {
+     "name": "Safety",
+     "shares": false
+    },
+    {
+     "name": "Money",
+     "shares": false
+    }
+   ]
+  },
+  "Branding": {
+   "at": [
+    235,
+    595
+   ],
+   "nearest": [
+    {
+     "name": "Teaching",
+     "shares": true
+    },
+    {
+     "name": "Network",
+     "shares": true
+    },
+    {
+     "name": "Career",
+     "shares": true
+    }
+   ]
+  },
+  "Self care": {
+   "at": [
+    105,
+    975
+   ],
+   "nearest": [
+    {
+     "name": "Languages",
+     "shares": false
+    },
+    {
+     "name": "Music",
+     "shares": false
+    },
+    {
+     "name": "Writing",
+     "shares": false
+    }
+   ]
+  },
+  "Speaking": {
+   "at": [
+    290,
+    820
+   ],
+   "nearest": [
+    {
+     "name": "Surveying",
+     "shares": true
+    },
+    {
+     "name": "Cooking",
+     "shares": true
+    },
+    {
+     "name": "Negotiation",
+     "shares": true
+    }
+   ]
+  },
+  "Surveying": {
+   "at": [
+    340,
+    720
    ],
    "nearest": [
     {
@@ -497,15 +417,35 @@ window.SANGGUP_LANDSCAPE = {
      "shares": true
     },
     {
-     "name": "Cooking",
+     "name": "Career",
      "shares": true
     }
    ]
   },
-  "3D": {
+  "Teaching": {
    "at": [
-    328,
-    680
+    340,
+    565
+   ],
+   "nearest": [
+    {
+     "name": "Branding",
+     "shares": true
+    },
+    {
+     "name": "Network",
+     "shares": true
+    },
+    {
+     "name": "Surveying",
+     "shares": true
+    }
+   ]
+  },
+  "Negotiation": {
+   "at": [
+    340,
+    945
    ],
    "nearest": [
     {
@@ -513,11 +453,71 @@ window.SANGGUP_LANDSCAPE = {
      "shares": false
     },
     {
-     "name": "Music",
+     "name": "Coding",
      "shares": false
     },
     {
-     "name": "Safety",
+     "name": "Speaking",
+     "shares": true
+    }
+   ]
+  },
+  "Coding": {
+   "at": [
+    340,
+    1065
+   ],
+   "nearest": [
+    {
+     "name": "Negotiation",
+     "shares": false
+    },
+    {
+     "name": "Music",
+     "shares": true
+    },
+    {
+     "name": "Writing",
+     "shares": true
+    }
+   ]
+  },
+  "Career": {
+   "at": [
+    185,
+    725
+   ],
+   "nearest": [
+    {
+     "name": "Cooking",
+     "shares": true
+    },
+    {
+     "name": "Decisions",
+     "shares": true
+    },
+    {
+     "name": "Branding",
+     "shares": true
+    }
+   ]
+  },
+  "3D": {
+   "at": [
+    90,
+    480
+   ],
+   "nearest": [
+    {
+     "name": "Math",
+     "shares": true
+    },
+    {
+     "name": "Home",
+     "shares": true
+    },
+    {
+     "name": "Network",
      "shares": false
     }
    ]
@@ -531,8 +531,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    195,
-    232
+    155,
+    638
    ]
   },
   "sop": {
@@ -542,8 +542,8 @@ window.SANGGUP_LANDSCAPE = {
     "Teaching"
    ],
    "at": [
-    201,
-    107
+    269,
+    418
    ]
   },
   "raci": {
@@ -552,8 +552,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    129,
-    55
+    237,
+    366
    ]
   },
   "continuity": {
@@ -562,8 +562,8 @@ window.SANGGUP_LANDSCAPE = {
     "Safety"
    ],
    "at": [
-    129,
-    368
+    230,
+    183
    ]
   },
   "sponsor": {
@@ -572,8 +572,8 @@ window.SANGGUP_LANDSCAPE = {
     "Branding"
    ],
    "at": [
-    259,
-    243
+    233,
+    533
    ]
   },
   "first-contact": {
@@ -582,8 +582,8 @@ window.SANGGUP_LANDSCAPE = {
     "Network"
    ],
    "at": [
-    262,
-    180
+    169,
+    576
    ]
   },
   "water-rescue": {
@@ -592,8 +592,8 @@ window.SANGGUP_LANDSCAPE = {
     "Swimming"
    ],
    "at": [
-    129,
-    743
+    275,
+    130
    ]
   },
   "review-revise": {
@@ -604,8 +604,8 @@ window.SANGGUP_LANDSCAPE = {
     "Music"
    ],
    "at": [
-    328,
-    732
+    260,
+    998
    ]
   },
   "retrospective": {
@@ -615,8 +615,8 @@ window.SANGGUP_LANDSCAPE = {
     "Chess"
    ],
    "at": [
-    100,
-    128
+    155,
+    350
    ]
   },
   "star": {
@@ -625,8 +625,8 @@ window.SANGGUP_LANDSCAPE = {
     "Career"
    ],
    "at": [
-    262,
-    368
+    218,
+    660
    ]
   },
   "urgency": {
@@ -635,8 +635,8 @@ window.SANGGUP_LANDSCAPE = {
     "Focus"
    ],
    "at": [
-    129,
-    316
+    50,
+    785
    ]
   },
   "ai-claims": {
@@ -650,8 +650,8 @@ window.SANGGUP_LANDSCAPE = {
     "Surveying"
    ],
    "at": [
-    264,
-    423
+    254,
+    746
    ]
   },
   "ai-model": {
@@ -660,8 +660,8 @@ window.SANGGUP_LANDSCAPE = {
     "Math"
    ],
    "at": [
-    195,
-    857
+    154,
+    438
    ]
   },
   "spacing": {
@@ -670,8 +670,8 @@ window.SANGGUP_LANDSCAPE = {
     "Languages"
    ],
    "at": [
-    195,
-    743
+    42,
+    958
    ]
   },
   "budget-cashflow": {
@@ -680,8 +680,8 @@ window.SANGGUP_LANDSCAPE = {
     "Projects"
    ],
    "at": [
-    62,
-    357
+    173,
+    280
    ]
   },
   "threats": {
@@ -690,8 +690,8 @@ window.SANGGUP_LANDSCAPE = {
     "Security"
    ],
    "at": [
-    129,
-    430
+    195,
+    35
    ]
   },
   "rehearse-pushback": {
@@ -700,8 +700,8 @@ window.SANGGUP_LANDSCAPE = {
     "Negotiation"
    ],
    "at": [
-    264,
-    743
+    315,
+    883
    ]
   },
   "fix-or-call": {
@@ -710,8 +710,8 @@ window.SANGGUP_LANDSCAPE = {
     "Home"
    ],
    "at": [
-    62,
-    243
+    73,
+    650
    ]
   },
   "evacuation-drive": {
@@ -720,8 +720,8 @@ window.SANGGUP_LANDSCAPE = {
     "Safety"
    ],
    "at": [
-    129,
-    868
+    131,
+    65
    ]
   },
   "energy-log": {
@@ -730,8 +730,8 @@ window.SANGGUP_LANDSCAPE = {
     "Self care"
    ],
    "at": [
-    195,
-    628
+    74,
+    906
    ]
   },
   "unit-price": {
@@ -740,8 +740,8 @@ window.SANGGUP_LANDSCAPE = {
     "Money"
    ],
    "at": [
-    62,
-    743
+    31,
+    328
    ]
   },
   "measure-to-fit": {
@@ -750,8 +750,8 @@ window.SANGGUP_LANDSCAPE = {
     "3D"
    ],
    "at": [
-    195,
-    493
+    31,
+    547
    ]
   }
  }

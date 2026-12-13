@@ -64,6 +64,12 @@ app.
   picture cannot disagree with the numbers. A dashed amber ring marks every
   tile a wire runs through, and the panel names them after the count, most
   crossed first. Issues #18, #19 and #20.
+- **The map is Irvan's own arrangement.** He placed all 25 tiles and all 22
+  joint dots himself in the editor and sent both tables back, so `FIXED` in
+  `tools/landscape.mjs` and `DOTS` in `tools/landscape-edges.mjs` are his
+  numbers, pasted in unchanged. Filled `DOTS` also means the generator no
+  longer pushes dots off other steps' wires: a dot that lands on one is
+  reported by name rather than quietly moved. Issue #21.
 - **The landscape is generated, never hand-placed.** `tools/landscape.mjs`
   reads `data.js` and writes `landscape.js`; `npm test` regenerates it and fails
   when the committed copy no longer matches, so adding, renaming or re-scoping a
