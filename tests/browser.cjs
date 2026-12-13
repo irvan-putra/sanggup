@@ -636,15 +636,15 @@ const bothStates = await page.evaluate(async () => {
  if (!spot) return { ok: false, why: 'no free spot beside the crossed tile' };
  tap(spot.x, spot.y);
  await sleep(250);
- const ring = crossed.querySelector('.map-ring');
- const style = getComputedStyle(ring);
+ const style = getComputedStyle(crossed);
+ const ringStyle = getComputedStyle(crossed.querySelector('.map-ring'));
  return {
   ok: true,
   name: crossed.querySelector('.map-name').textContent.trim(),
   clash: crossed.classList.contains('map-clash'),
   through: crossed.classList.contains('map-through'),
   outline: style.outlineStyle + ' ' + style.outlineColor,
-  shadow: style.boxShadow,
+  shadow: ringStyle.boxShadow,
   text: document.getElementById('me-stats').textContent,
  };
 });
