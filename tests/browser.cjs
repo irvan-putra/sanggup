@@ -341,7 +341,6 @@ async function openTile(page,name){
     const cy = (r.y + r.height / 2 - nr.y) / ky;
     if (want) dotDrift.push(Math.hypot(cx - want[0], cy - want[1]));
   }
-  const here = document.querySelector('.map-here');
   return {
    skills: Object.keys(L.skills).length,
    joints: Object.keys(L.joints).length,
@@ -353,7 +352,7 @@ async function openTile(page,name){
    members,
    labelDrift: Math.round(labelDrift * 10) / 10,
    dotDrift: Math.round(Math.max(...dotDrift) * 10) / 10,
-   hereLeft: here ? here.style.left : null,
+   hereCount: document.querySelectorAll('.map-here').length,
    // a dot may sit in a tile's padding, but not on its icon, not on its words
    // and not on another dot: that is what the router was asked to keep clear
    tileJointOverlaps: (() => {
@@ -389,21 +388,11 @@ async function openTile(page,name){
  assert.equal(land.wires, land.members, 'the routed wires are not one per skill-in-step');
  assert.ok(land.labelDrift < 2, 'the label boxes drifted ' + land.labelDrift + 'px from the artifact; re-run tools/measure-labels.mjs');
  assert.ok(land.dotDrift < 2, 'a joint dot sits ' + land.dotDrift + 'px from its routed spot');
- assert.ok(land.hereLeft !== null, 'the you-are-here marker is missing');
- const hereBox = await page.locator('.map-here span').first().boundingBox();
- assert.ok(hereBox && hereBox.width <= 1, 'the you-are-here text should not be painted, it is ' + (hereBox && hereBox.width) + 'px wide');
- const hereAt = await page.evaluate(() => {
-   const here = document.querySelector('.map-here');
-   const net = document.getElementById('map-net');
-   const L = window.SANGGUP_LANDSCAPE;
-   const nr = net.getBoundingClientRect();
-   const r = here.getBoundingClientRect();
-   const x = ((r.x + r.width / 2 - nr.x) / nr.width) * L.box[0];
-   const y = ((r.y + r.height / 2 - nr.y) / nr.height) * L.box[1];
-   const self = L.skills['Self care'].at;
-   return { d: Math.round(Math.hypot(x - self[0], y - self[1])) };
- });
- assert.ok(hereAt.d < 6, 'with nothing started the marker should rest on Self care, it is ' + hereAt.d + 'px away');
+ assert.equal(land.hereCount, 0, 'the map still draws a you-are-here marker');
+ assert.equal(await page.locator('.map-here').count(), 0, 'a marker element is still on the map');
+ // the anchor the marker used to show is still computed: with nothing started it
+ // rests on Self care, so Self care is the first suggestion
+ assert.equal((await page.locator('.nearest-row .nr-name').first().innerText()).trim(), 'Self care', 'the nearest list no longer measures from Self care');
  assert.equal(land.nearest.length, 3, 'the nearest-three list should name three skills');
  assert.equal(land.statsText, '', 'the map still explains its own numbers under the picture');
 
