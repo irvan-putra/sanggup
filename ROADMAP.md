@@ -61,7 +61,9 @@ app.
   a pointer that travels more than 12px moves nothing. Every move redraws the
   whole canvas from the current positions, wires and rings included, and the
   edited arrangement is put back whenever the app rebuilds the map, so the
-  picture cannot disagree with the numbers. Issues #18 and #19.
+  picture cannot disagree with the numbers. A dashed amber ring marks every
+  tile a wire runs through, and the panel names them after the count, most
+  crossed first. Issues #18, #19 and #20.
 - **The landscape is generated, never hand-placed.** `tools/landscape.mjs`
   reads `data.js` and writes `landscape.js`; `npm test` regenerates it and fails
   when the committed copy no longer matches, so adding, renaming or re-scoping a

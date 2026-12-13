@@ -65,7 +65,7 @@
   panel.className = 'map-edit';
   panel.innerHTML =
     '<p class="map-edit-title">Map edit mode</p>' +
-    '<p class="map-edit-note">Tap a tile or a dot to pick it up, tap the map to place it, tap it again to let go. Snaps to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires.</p>' +
+    '<p class="map-edit-note">Tap a tile or a dot to pick it up, tap the map to place it, tap it again to let go. Snaps to ' + SNAP + 'px. Counts are straight lines from each dot to its tiles, not the routed wires. A dashed amber ring marks a tile a wire runs through, a red ring marks two tiles on top of each other.</p>' +
     '<p class="map-edit-stats" id="me-stats"></p>' +
     '<div class="map-edit-actions"><button type="button" id="me-reset" class="link-btn">Reset to the committed layout</button><button type="button" id="me-copy" class="role-btn">Copy FIXED table</button></div>' +
     '<label class="map-edit-label" for="me-out">Tiles: FIXED for tools/landscape.mjs</label>' +
@@ -108,7 +108,11 @@
         if (A.tile === B.tile || A.id === B.id) continue;
         if (cross(A.a, A.b, B.a, B.b)) pairs++;
       }
+    // One pass, two answers: how many wire-throughs there are, and which tiles
+    // they land on. The count and the marks cannot disagree because they come
+    // from this same walk.
     let through = 0;
+    const throughTiles = new Map();
     for (const s of segs) {
       for (const [name, at] of Object.entries(pos)) {
         if (name === s.tile) continue;
@@ -117,7 +121,10 @@
         const wx = at[0] - s.a[0], wy = at[1] - s.a[1];
         const len2 = vx * vx + vy * vy || 1;
         const t = Math.max(0, Math.min(1, (wx * vx + wy * vy) / len2));
-        if (Math.hypot(s.a[0] + vx * t - at[0], s.a[1] + vy * t - at[1]) < RING) through++;
+        if (Math.hypot(s.a[0] + vx * t - at[0], s.a[1] + vy * t - at[1]) < RING) {
+          through++;
+          throughTiles.set(name, (throughTiles.get(name) || 0) + 1);
+        }
       }
     }
     const names = Object.keys(pos);
@@ -127,7 +134,7 @@
         const a = pos[names[i]], b = pos[names[k]];
         if (Math.abs(a[0] - b[0]) < TILE[0] + GAP && Math.abs(a[1] - b[1]) < TILE[1] + GAP) clashes.push([names[i], names[k]]);
       }
-    return { pairs, through, clashes };
+    return { pairs, through, throughTiles, clashes };
   }
 
   function dotsText() {
@@ -142,18 +149,32 @@
       .join('\n');
   }
 
+  // Most-crossed first, then by name, so the list reads the same every time.
+  const NAME_CAP = 6;
+  function crossedNames(throughTiles) {
+    const names = [...throughTiles.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name]) => name);
+    if (!names.length) return '';
+    const shown = names.slice(0, NAME_CAP);
+    const rest = names.length - shown.length;
+    return ': ' + shown.join(', ') + (rest ? ', and ' + rest + ' more' : '');
+  }
+
   function paint() {
-    const { pairs, through, clashes } = counts();
+    const { pairs, through, throughTiles, clashes } = counts();
     const set = new Set(clashes.flat());
     for (const t of tiles()) {
       t.el.style.left = (pos[t.name][0] / BOX[0]) * 100 + '%';
       t.el.style.top = (pos[t.name][1] / BOX[1]) * 100 + '%';
       t.el.classList.toggle('map-clash', set.has(t.name));
+      t.el.classList.toggle('map-through', throughTiles.has(t.name));
     }
     const stats = document.getElementById('me-stats');
     if (stats) {
       stats.textContent =
-        'Overlaps ' + clashes.length + ' · straight-line crossings ' + pairs + ' · wires through a tile ' + through;
+        'Overlaps ' + clashes.length + ' · straight-line crossings ' + pairs +
+        ' · wires through a tile ' + through + crossedNames(throughTiles);
       stats.classList.toggle('bad', clashes.length > 0);
     }
     const out = document.getElementById('me-out');
