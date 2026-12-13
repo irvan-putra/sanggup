@@ -36,36 +36,38 @@ export const WEIGHTS = { joints: 0.6, text: 0.4, textThreshold: 0.3 };
 //   265px apart. He asked for them together.
 // Every tile's position is placed by hand. The springs still compute a layout,
 // and its output is what these started from, but the picture is now a drawing
-// someone arranged: three relations he asked for (Cooking by Home, Surveying by
-// Branding, Swimming left and below Safety) and the rest kept where they were.
+// someone arranged. This table is Irvan's own arrangement, taken from the
+// editor's FIXED export and pasted in unchanged, coordinates and all: three
+// relations he asked for early (Cooking by Home, Surveying by Branding,
+// Swimming left and below Safety) and then the whole picture by hand.
 // A new skill has no spring position to fall back on: add it here, in a cell
 // that keeps the 96x74 tiles clear of each other, and the layout is whole again.
 export const FIXED = {
-  'Cooking': [195, 305],
-  'Home': [62, 305],
-  'Decisions': [62, 180],
-  'Focus': [195, 555],
-  'Projects': [62, 55],
-  'Safety': [195, 680],
-  'Security': [62, 680],
-  'Network': [195, 55],
-  'Money': [62, 555],
-  'Writing': [328, 555],
-  'Swimming': [62, 805],
-  'Driving': [62, 1055],
-  'Languages': [195, 930],
-  'Music': [328, 805],
-  'Math': [62, 930],
-  'Chess': [195, 180],
-  'Branding': [195, 430],
-  'Self care': [195, 805],
-  'Speaking': [328, 430],
-  'Surveying': [62, 430],
-  'Teaching': [328, 180],
-  'Negotiation': [328, 1055],
-  'Coding': [328, 930],
-  'Career': [328, 305],
-  '3D': [328, 680],
+  'Cooking': [165, 855],
+  'Home': [95, 580],
+  'Decisions': [50, 720],
+  'Focus': [50, 850],
+  'Projects': [250, 265],
+  'Safety': [210, 100],
+  'Security': [340, 35],
+  'Network': [230, 470],
+  'Money': [95, 295],
+  'Writing': [225, 945],
+  'Swimming': [340, 160],
+  'Driving': [105, 120],
+  'Languages': [50, 1065],
+  'Music': [185, 1065],
+  'Math': [90, 395],
+  'Chess': [50, 35],
+  'Branding': [235, 595],
+  'Self care': [105, 975],
+  'Speaking': [290, 820],
+  'Surveying': [340, 720],
+  'Teaching': [340, 565],
+  'Negotiation': [340, 945],
+  'Coding': [340, 1065],
+  'Career': [185, 725],
+  '3D': [90, 480],
 };
 export const BOX = [390, 1100];
 export const NODE = [96, 74];
