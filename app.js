@@ -210,8 +210,10 @@ $("role-teacher").addEventListener("click", () => setRole("teacher"));
 // from landscape.js, which tools/landscape.mjs builds out of data.js. When a
 // skill is added or renamed, that file is regenerated and a test fails until
 // the committed copy matches.
-const LANDSCAPE = window.SANGGUP_LANDSCAPE;
-const LAND_BOX = LANDSCAPE.box;
+// If the generated artifact is missing, the map hides itself rather than taking
+// the whole app down: the skill list below is still usable.
+const LANDSCAPE = window.SANGGUP_LANDSCAPE || null;
+const LAND_BOX = LANDSCAPE ? LANDSCAPE.box : [390, 1300];
 
 function trackOfStageId(id) {
   return window.SANGGUP_TRACKS.find((t) => t.stages.some((s) => s.id === id));
@@ -238,6 +240,7 @@ function stepCounts() {
 
 
 function landscapeAt(short) {
+  if (!LANDSCAPE) return null;
   const entry = LANDSCAPE.skills[short];
   return entry ? entry.at : null;
 }
@@ -262,6 +265,7 @@ function landscapePosition() {
 
 // The three skills nearest the marker that the learner has not started yet.
 function landscapeNext() {
+  if (!LANDSCAPE) return [];
   const [mx, my] = landscapePosition();
   return window.SANGGUP_TRACKS
     .filter((t) => !t.parent && landscapeAt(t.short) && !t.stages.some((s) => isDone(s.id)))
@@ -297,6 +301,11 @@ function renderLandscape(joints) {
   const net = $('map-net');
   if (!net) return;
   net.innerHTML = '';
+  if (!LANDSCAPE) {
+    net.hidden = true;
+    return;
+  }
+  net.hidden = false;
   net.style.aspectRatio = LAND_BOX[0] + ' / ' + LAND_BOX[1];
   const svgNS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNS, 'svg');
@@ -468,7 +477,7 @@ function renderMap() {
     });
   }
   const stats = $('map-stats');
-  if (stats) {
+  if (stats && LANDSCAPE) {
     const s = LANDSCAPE.stats;
     stats.textContent =
       'Of ' + s.pairs + ' pairs of skills, ' + s.tiedPairs +
