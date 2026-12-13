@@ -27,8 +27,32 @@ export const RING = 21; // tile icon circle, px
 // the same shape the editor exports. Empty means the generator places them:
 // centroid of the members, nudged clear of tiles, labels, other dots and other
 // steps' wires. Filled means every dot is exactly where it was put, and a dot
-// that lands on a wire is reported rather than quietly moved.
-export const DOTS = {};
+// that lands on a wire is reported rather than quietly moved. This table is
+// Irvan's, pasted in unchanged.
+export const DOTS = {
+  'conflict-modes': [125, 645],
+  'sop': [315, 380],
+  'raci': [235, 370],
+  'continuity': [250, 185],
+  'sponsor': [275, 525],
+  'first-contact': [175, 635],
+  'water-rescue': [295, 105],
+  'review-revise': [260, 1060],
+  'retrospective': [50, 170],
+  'star': [210, 645],
+  'urgency': [50, 790],
+  'ai-claims': [230, 770],
+  'ai-model': [160, 450],
+  'spacing': [50, 910],
+  'budget-cashflow': [165, 295],
+  'threats': [160, 35],
+  'rehearse-pushback': [325, 885],
+  'fix-or-call': [75, 635],
+  'evacuation-drive': [165, 105],
+  'energy-log': [105, 885],
+  'unit-price': [175, 360],
+  'measure-to-fit': [150, 530],
+};
 export const CLEAR = 3; // daylight a wire keeps from a label or a ring
 const TILE_BOX = 50; // what the router treats a tile as
 const JOINT = 0.01; // the dot node is a point: wires start at the dot's centre

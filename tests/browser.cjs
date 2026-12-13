@@ -595,15 +595,63 @@ const throughState = async () => page.evaluate(() => {
  return { count: m ? +m[1] : -1, names, more, marked, text };
 });
 const committed = await throughState();
-assert.ok(committed.count > 0, 'the committed layout has no wire through a tile to check');
-assert.ok(committed.marked.length > 0, 'no tile is marked as crossed');
 assert.equal(committed.names.length + committed.more, committed.marked.length, 'the named tiles do not match the marked tiles');
-for (const name of committed.names) assert.ok(committed.marked.includes(name), 'a named tile is not marked: ' + name);
+if (committed.count === 0) {
+ assert.equal(committed.marked.length, 0, 'tiles are marked as crossed with no wire through a tile');
+ assert.equal(committed.names.length, 0, 'tiles are named as crossed with no wire through a tile');
+}
+// Put a tile on a wire that is not its own, so the crossing exists whatever the
+// committed arrangement looks like.
+const onWire = await page.evaluate(async () => {
+ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+ const net = document.getElementById('map-net');
+ const tap = (x, y) => {
+  const el = document.elementFromPoint(x, y) || net;
+  const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, pointerId: 13, pointerType: 'touch', isPrimary: true };
+  el.dispatchEvent(new PointerEvent('pointerdown', o));
+  el.dispatchEvent(new PointerEvent('pointerup', o));
+ };
+ const model = (el) => {
+  const r = document.getElementById('map-net').getBoundingClientRect();
+  const b = el.getBoundingClientRect();
+  return [((b.x + b.width / 2) - r.x) / r.width * 390, ((b.y + b.height / 2) - r.y) / r.height * 1100];
+ };
+ const tiles = [...document.querySelectorAll('.map-node-net')];
+ const lines = [...document.querySelectorAll('svg.map-edit-wires line')].map((l) => [+l.getAttribute('x1'), +l.getAttribute('y1'), +l.getAttribute('x2'), +l.getAttribute('y2')]);
+ for (const tile of tiles) {
+  const name = tile.querySelector('.map-name').textContent.trim();
+  const am = model(tile);
+  const pick = lines.find(([x1, y1, x2, y2]) => !(Math.abs(x2 - am[0]) < 2 && Math.abs(y2 - am[1]) < 2));
+  if (!pick) continue;
+  const mid = [(pick[0] + pick[2]) / 2, (pick[1] + pick[3]) / 2];
+  tile.scrollIntoView({ block: 'center' });
+  await sleep(300);
+  const nr = document.getElementById('map-net').getBoundingClientRect();
+  const cx = nr.x + nr.width * mid[0] / 390;
+  const cy = nr.y + nr.height * mid[1] / 1100;
+  if (cy < 140 || cy > innerHeight - 140) continue;
+  const under = document.elementFromPoint(cx, cy);
+  if (!under || !under.closest('#map-net') || under.closest('.map-node-net') || under.closest('.map-joint')) continue;
+  const tb = tile.getBoundingClientRect();
+  tap(tb.x + tb.width / 2, tb.y + tb.height * 0.4);
+  await sleep(120);
+  tap(cx, cy);
+  await sleep(250);
+  return { name };
+ }
+ return null;
+});
+assert.ok(onWire, 'could not place a tile on a wire');
+const crossedState = await throughState();
+assert.ok(crossedState.count > 0, 'placing a tile on a wire did not register a wire through a tile');
+assert.equal(crossedState.names.length + crossedState.more, crossedState.marked.length, 'the named tiles do not match the marked tiles');
+assert.ok(crossedState.marked.includes(onWire.name), 'the tile sitting on a wire is not marked');
+for (const name of crossedState.names) assert.ok(crossedState.marked.includes(name), 'a named tile is not marked: ' + name);
 await page.evaluate(() => document.getElementById('map-btn').click());
 await page.waitForTimeout(700);
 const afterRebuild = await throughState();
-assert.deepEqual(afterRebuild.marked.slice().sort(), committed.marked.slice().sort(), 'a redraw lost the crossed-tile marks');
-assert.deepEqual(afterRebuild.names.slice().sort(), committed.names.slice().sort(), 'a redraw lost the crossed-tile names');
+assert.deepEqual(afterRebuild.marked.slice().sort(), crossedState.marked.slice().sort(), 'a redraw lost the crossed-tile marks');
+assert.deepEqual(afterRebuild.names.slice().sort(), crossedState.names.slice().sort(), 'a redraw lost the crossed-tile names');
 // a tile that is both overlapped and crossed has to show both marks
 const bothStates = await page.evaluate(async () => {
  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
