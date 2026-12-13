@@ -2,7 +2,7 @@ window.SANGGUP_LANDSCAPE = {
  "generatedFrom": "data.js",
  "box": [
   390,
-  1300
+  900
  ],
  "node": [
   96,
@@ -244,8 +244,8 @@ window.SANGGUP_LANDSCAPE = {
   },
   "Driving": {
    "at": [
-    62,
-    862
+    52,
+    859
    ],
    "nearest": [
     {
@@ -445,7 +445,7 @@ window.SANGGUP_LANDSCAPE = {
   "Negotiation": {
    "at": [
     338,
-    862
+    859
    ],
    "nearest": [
     {
@@ -469,12 +469,12 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "nearest": [
     {
-     "name": "Music",
-     "shares": true
-    },
-    {
      "name": "Negotiation",
      "shares": false
+    },
+    {
+     "name": "Music",
+     "shares": true
     },
     {
      "name": "Swimming",
@@ -701,7 +701,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "at": [
     359,
-    523
+    522
    ]
   },
   "fix-or-call": {
@@ -721,7 +721,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "at": [
     52,
-    775
+    778
    ]
   },
   "energy-log": {

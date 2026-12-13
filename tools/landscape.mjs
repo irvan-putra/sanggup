@@ -25,16 +25,17 @@ export const WEIGHTS = { joints: 0.6, text: 0.4, textThreshold: 0.3 };
 // that justified it, and build(pins) takes an override for trying one out.
 // Empty means every tile sits where the layout put it.
 //
-// Measured while trying the first pins, and why none is here yet:
-//   Swimming left to [170, 880]   wire crossings 23 -> 23, its own wires
-//                                 146px -> 172px. It moves the tangle, not the count.
-//   Cooking near Home             nearest legal spot is [83, 80], 175px from Home:
-//                                 everything closer is taken by another tile.
-//   Surveying near Branding       no legal spot within 150px of Branding at all.
-// The map is a full packing, so a pin has to displace a neighbour; that is a
-// weights question, not a pin question.
+// Two of them are his: he reads the map by what belongs together in life, and
+// the springs have no term for that. Both were pinned with the neighbours free
+// to pack around them, so the rest of the picture still comes from the springs.
+//   Cooking next to Home: the data says nothing about this pair at all, no
+//   shared step and a description cosine of 0.000, and they were drawn 211px
+//   apart. He asked for them together.
+//   Surveying next to Branding: they share the AI-claims step, which spans 7
+//   paths and is the weakest kind of joint, cosine 0.000, and they were drawn
+//   265px apart. He asked for them together.
 export const PINS = {};
-export const BOX = [390, 1300];
+export const BOX = [390, 900];
 export const NODE = [96, 74];
 
 const STOP = new Set(
@@ -219,7 +220,7 @@ function layout(names, A, B) {
 
 // Scale to the phone width, then walk outward from each ideal spot until the
 // node fits without touching another one. Deterministic, no overlap.
-function place(P, names) {
+function place(P, names, pins = {}) {
   const [W, H] = BOX;
   const [nw, nh] = NODE;
   const pad = 4;
@@ -240,7 +241,18 @@ function place(P, names) {
     Math.min(W - nw / 2 - pad, Math.max(nw / 2 + pad, x)),
     Math.min(H - nh / 2 - pad, Math.max(nh / 2 + pad, y)),
   ];
+  // Pins are hard: they go down first, at the exact spot asked for, and every
+  // other tile packs around them. The springs still decide the rest.
+  const pinned = new Set();
+  for (const [name, at] of Object.entries(pins)) {
+    const i = names.indexOf(name);
+    if (i === -1) continue;
+    Q[i] = clamp(at[0], at[1]);
+    placed.push(i);
+    pinned.add(i);
+  }
   for (const i of order) {
+    if (pinned.has(i)) continue;
     const [tx, ty] = clamp(Q[i][0], Q[i][1]);
     let spot = null;
     let best = null;
@@ -277,11 +289,9 @@ export function build(pins = PINS) {
   const { A, members } = jointSignal(names, groups, tracks);
   const B = textSignal(tracks);
   const { P, tied, above } = layout(names, A, B);
-  const Q = place(P, names);
-  for (const [name, at] of Object.entries(pins)) {
-    const i = names.indexOf(name);
-    if (i === -1) throw new Error('landscape: pinned skill ' + name + ' does not exist');
-    Q[i] = [at[0], at[1]];
+  const Q = place(P, names, pins);
+  for (const name of Object.keys(pins)) {
+    if (names.indexOf(name) === -1) throw new Error('landscape: pinned skill ' + name + ' does not exist');
   }
   const n = names.length;
   for (let i = 0; i < n; i++)
