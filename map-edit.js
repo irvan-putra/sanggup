@@ -206,7 +206,9 @@
     document.getElementById('skill-map').hidden = false;
     document.getElementById('track-list').hidden = true;
     net.parentNode.insertBefore(panel, net);
-    document.querySelector('.map-wires')?.setAttribute('style', 'display:none');
+    // The routed wires belong to the committed layout, so they are hidden while
+    // editing (styles.css keys on data-edit). The straight wires drawn here are
+    // the ones that follow a move.
     straightWires();
     paint();
 
@@ -215,20 +217,41 @@
     // so scrolling it is the common gesture and must move nothing.
     const MOVE_LIMIT = 12; // px a pointer may wander and still count as a tap
     let press = null;
-    let selected = null;
+    let selected = null; // { kind: 'dot', id } or { kind: 'tile', name }
 
     const objectAt = (el) => {
       const dot = el.closest('.map-joint');
-      if (dot) return { kind: 'dot', id: dot.dataset.joint, el: dot };
+      if (dot) return { kind: 'dot', id: dot.dataset.joint };
       const tile = el.closest('.map-node-net');
-      if (tile) return { kind: 'tile', name: tile.querySelector('.map-name').textContent.trim(), el: tile };
+      if (tile) return { kind: 'tile', name: tile.querySelector('.map-name').textContent.trim() };
       return null;
     };
 
-    function select(obj) {
+    // The selection is kept as a name, not as an element: the app rebuilds the
+    // tiles and dots whenever it redraws the map, and the ring has to land on
+    // the new element rather than on a detached one.
+    function elementOf(obj) {
+      if (!obj) return null;
+      if (obj.kind === 'dot') return net.querySelector('.map-joint[data-joint="' + obj.id + '"]');
+      const hit = tiles().find((t) => t.name === obj.name);
+      return hit ? hit.el : null;
+    }
+    const sameObject = (a, b) =>
+      !!a && !!b && a.kind === b.kind && (a.kind === 'dot' ? a.id === b.id : a.name === b.name);
+
+    // Everything on the canvas is redrawn from the current positions, so the
+    // picture cannot drift from the counts: the wires, the tiles, the dots, the
+    // overlap rings and the selection ring all come from the same numbers.
+    let refreshing = false;
+    function refresh() {
+      if (refreshing) return;
+      refreshing = true;
+      straightWires();
+      paint();
       for (const el of net.querySelectorAll('.map-selected')) el.classList.remove('map-selected');
-      selected = obj;
-      if (obj) obj.el.classList.add('map-selected');
+      const el = elementOf(selected);
+      if (el) el.classList.add('map-selected');
+      refreshing = false;
     }
 
     net.addEventListener('pointerdown', (e) => {
@@ -244,31 +267,46 @@
 
       const hit = objectAt(e.target);
       if (hit) {
-        const same = selected && ((hit.kind === 'dot' && selected.kind === 'dot' && selected.id === hit.id) ||
-                                  (hit.kind === 'tile' && selected.kind === 'tile' && selected.name === hit.name));
-        select(same ? null : hit);
-        paint();
+        selected = sameObject(selected, hit) ? null : hit;
+        refresh();
         return;
       }
       if (!selected) return;
       const r = net.getBoundingClientRect();
       const x = snap(clampX(((e.clientX - r.left) / r.width) * BOX[0]));
       const y = snap(clampY(((e.clientY - r.top) / r.height) * BOX[1]));
-      if (selected.kind === 'dot') dotPos[selected.id] = [x, y];
-      else pos[selected.name] = [x, y];
-      if (selected.kind === 'dot') saveDots(); else save();
-      straightWires();
-      paint();
-      selected.el.classList.add('map-selected');
+      if (selected.kind === 'dot') {
+        dotPos[selected.id] = [x, y];
+        saveDots();
+      } else {
+        pos[selected.name] = [x, y];
+        save();
+      }
+      refresh();
     });
+
+    // The app rebuilds the map from its own data whenever it redraws the view
+    // (opening a path and coming back, switching role). That puts the committed
+    // tiles, dots and routed wires back on the canvas. Re-apply the edited
+    // arrangement on top instead of leaving a picture that disagrees with the
+    // counts.
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      setTimeout(() => {
+        queued = false;
+        refresh();
+      }, 0);
+    }).observe(net, { childList: true });
 
     document.getElementById('me-reset').addEventListener('click', () => {
       pos = { ...committed };
       dotPos = { ...committedDots };
+      selected = null;
       save();
       saveDots();
-      straightWires();
-      paint();
+      refresh();
     });
     document.getElementById('me-copy-dots').addEventListener('click', async () => {
       const out = document.getElementById('me-dots');

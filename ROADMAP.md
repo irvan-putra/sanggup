@@ -58,7 +58,10 @@ app.
   the committed one, and prints the `FIXED` and `DOTS` tables for the two
   generators with a copy button each. Tapping replaced dragging because the
   canvas is taller than the screen: on a phone a drag is how you scroll it, so
-  a pointer that travels more than 12px moves nothing. Issue #18.
+  a pointer that travels more than 12px moves nothing. Every move redraws the
+  whole canvas from the current positions, wires and rings included, and the
+  edited arrangement is put back whenever the app rebuilds the map, so the
+  picture cannot disagree with the numbers. Issues #18 and #19.
 - **The landscape is generated, never hand-placed.** `tools/landscape.mjs`
   reads `data.js` and writes `landscape.js`; `npm test` regenerates it and fails
   when the committed copy no longer matches, so adding, renaming or re-scoping a
