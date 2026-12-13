@@ -37,27 +37,10 @@ app.
 - **311 places to do a step, 278 distinct steps.** The two numbers are stated
   separately because a wide joint changes the first without changing what the
   second means.
-- **The map is a landscape, not a net.** Position now means relatedness: two
-  skills sit close when they share a step, nearer still the smaller that step
-  is, and closer when their descriptions read alike. A faint line per shared
-  step shows why two tiles are neighbours, so the joints stay visible without
-  becoming the subject. Wires crossing stopped being a question the drawing has
-  to answer. From Irvan's ruling at 20:25, variant 2 of the
-  [landscape review](https://vanipy.com/kaji/sanggup-skill-landscape/).
-- **You are here, and what is nearest.** The marker sits on the middle of the
-  paths the learner has ticked, and the map lists the three nearest skills they
-  have not started, each opening its path. One tick moves the marker: the map
-  answers direction, not score.
-- **The landscape is generated, never hand-placed.** `tools/landscape.mjs`
-  reads `data.js` and writes `landscape.js`; `npm test` regenerates it and fails
-  when the committed copy no longer matches, so adding, renaming or re-scoping a
-  skill cannot leave the map describing an older set. Weights are 0.6 shared
-  steps and 0.4 descriptions, and they are printed on the map with their
-  sensitivity rather than hidden in the code.
-- **What the map cannot say.** Only 49 of the 300 pairs of skills share a step,
-  so the space between neighbourhoods is decoration: a pair that shares a step
-  is drawn about 228px apart and a pair that shares none about 370px. The map is
-  for direction, not measurement, and it says so under the picture.
+- **Known gap: wire crossings.** 22 wires cross without meeting at a diamond.
+  That is a drawing artifact, not a missing relationship, and it is counted by
+  a test so it cannot get worse. Reaching zero needs a different drawing form
+  (braces on the rim, or two screens by group), which is Irvan's call.
 
 ## What is open
 
