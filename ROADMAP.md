@@ -64,6 +64,12 @@ app.
   picture cannot disagree with the numbers. A dashed amber ring marks every
   tile a wire runs through, and the panel names them after the count, most
   crossed first. Issues #18, #19 and #20.
+- **Every view has an address.** The hash carries the view (#map, #teach,
+  #<skill id>, and empty for home) and the query keeps the edit flag, because a
+  hash change never reloads the page, so the editor keeps its state. Back from a
+  skill opened on the map returns to the map, forward returns to teaching, and a
+  link to the map opens the map. The teaching view is #teach because
+  "teaching" is a skill id. Issue #27.
 - **A dot opens the whole step card on the map.** Tapping a joint dot floats
   its card beside the dot, over the tiles and wires: the numbered step name, the
   "one step, N places" sentence, and each place with its description and
