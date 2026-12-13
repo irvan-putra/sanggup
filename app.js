@@ -384,15 +384,9 @@ function renderLandscape(joints) {
     btn.addEventListener('click', () => showJoint(j));
     net.appendChild(btn);
   }
-  const here = document.createElement('div');
-  here.className = 'map-here';
-  const pos = landscapePosition();
-  here.style.left = (pos[0] / LAND_BOX[0]) * 100 + '%';
-  here.style.top = (pos[1] / LAND_BOX[1]) * 100 + '%';
-  here.setAttribute('aria-hidden', 'true');
-  // the label is for screen readers only: on the map the dot speaks for itself
-  here.innerHTML = '<span class="visually-hidden">you are here</span>';
-  net.appendChild(here);
+  // No marker is drawn any more: landscapePosition() still answers "where is
+  // this learner", but the map shows it through the nearest-three list rather
+  // than a purple dot on the canvas.
 }
 
 // A joint lists the paths that share the step, and each row opens that path.
