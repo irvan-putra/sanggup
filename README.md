@@ -11,12 +11,14 @@ also listed in the [kaji gallery](https://vanipy.com/kaji/apk/). The trusted
 checksum is GitHub's per-asset digest; older releases carry a `.sha256`
 sidecar, kept but no longer published for new releases.
 
-The roadmap is the [Roadmap ideas](#roadmap-ideas): one line per item, each pointing at its issue.
+The roadmap is [ROADMAP.md](ROADMAP.md): one line per item, each pointing at its issue.
 
 ## What this is
 
 A prototype (0.2.1) with working paths and two roles, on a 5x5 grid of
-25 paths. The paths are Cooking (five stages, with practical milestones),
+25 paths and 308 stages. The paths are joined into a net: a stage that is the
+same act in two paths is one step, so one tick counts in all of them, and the
+map draws the 20 shared steps as the joints between the paths. The paths are Cooking (five stages, with practical milestones),
 Cleaning & tidying (including KonMari and other approaches), Decisions and
 priorities, Focus and habits, Projects and business (Kanban and sprints,
 plus OKR, KPI, SOP, RACI and continuity basics), Self care and calm,
@@ -69,16 +71,10 @@ and exercises link to the Kaji reading rather than duplicating it.
 - Not built yet: accounts, instructor dashboards across students, streaks,
   content for the planned tracks.
 
-## Roadmap ideas
+## Roadmap
 
-- **Year in review (idea).** A Duolingo-style personal recap for Sanggup:
-  shareable vertical cards with a persona (a Sang-style name for how you
-  showed up this year) and a stats card (stages logged, paths explored,
-  sign-offs earned, longest streak). Self-referenced only, never ranked
-  against other learners, generated on device, and always warm about a
-  quiet year. From the [year in review](https://vanipy.com/kaji/year-in-review/)
-  note. Nothing built. Tracked as issue #2.
-- **Continue-learning pill (idea).** Sanggup is mostly reading: each stage is a short written lesson you read and then log. While a lesson is open on Android, show it as an Android 16 Live Update (promoted ongoing notification) in the style of a "continue reading" pill: the skill and stage title as the status-bar chip, Sang as the icon, and one action to jump back into that stage. It would exist only while a lesson is actually open or paused mid-read, and clear when the stage is logged or closed. Below Android 16 it degrades to a normal ongoing notification. It must be tied to that real reading session, not used as a reminder or streak nudge. Open question: what counts as "reading in progress" is not settled, because the app has no per-stage reading position yet (only self-logged practice and a streak). From the [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/) note. Nothing built. Tracked as issue #3.
+The roadmap lives in [ROADMAP.md](ROADMAP.md): what is built, one line per item
+with its issue, and what is open.
 
 ## License
 
