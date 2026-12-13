@@ -102,6 +102,25 @@ app.
   is drawn about 228px apart and a pair that shares none about 370px. The map is
   for direction, not measurement, and it says so under the picture.
 
+## What was tried and not shipped
+
+- **Layout tools do not untangle this map as well as Irvan did.** Bake-off on the
+  committed graph, each tool's ordering snapped to the canvas's 3x14 tile grid
+  and routed by the real router: his hand layout 0 crossing pairs, then
+  d3-force retuned 36, graphviz sfdp 48, twopi 48, elkjs stress 50, dot 55,
+  neato 55, dagre 56, digl 63, elkjs layered 83. No tool reached zero; the
+  closest leaves 36 crossings and 24 wires over other tiles' labels. None of
+  them respects the canvas and the 96x74 tiles on its own either: fitted without
+  the grid snap, every one drew tiles on top of each other. Issue #22.
+- **Planarity and solvers do not reach it either.** The graph is planar
+  (networkx Boyer-Myrvold) and his drawing is a planar straight-line embedding
+  at 0 crossings. A Tutte barycentric embedding also draws 0 crossings but
+  overlaps 48 tiles once fitted into 390x1100. Simulated annealing over the 3x14
+  grid reached 0 straight-line crossings in 22 seconds, and the same layout
+  routed to 94 crossing pairs with 195 wire points over other tiles' labels.
+  No tool or solver reached zero routed crossings; his arrangement is the only
+  one measured at 0 with no geometry violations. Issue #24.
+
 ## What is open
 
 - **Year in review (idea).** A Duolingo-style personal recap for Sanggup:
