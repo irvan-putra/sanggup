@@ -2199,6 +2199,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp1",
         kind: "practice",
+        sub: "talk",
         title: "One message, one audience",
         lesson:
           "Toastmasters' first guidance: know your audience and your material. A talk is not everything you know; it is one message for one group. If you cannot say the message in one sentence, the audience cannot repeat it either.",
@@ -2208,6 +2209,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp2",
         kind: "practice",
+        sub: "talk",
         title: "Structure it",
         lesson:
           "The classic shape works: tell them what you will say, say it, tell them what you said. Opening earns attention, body carries two or three points with examples, close returns to the one message.",
@@ -2217,6 +2219,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp3",
         kind: "practice",
+        sub: "talk",
         title: "Practice aloud, not in your head",
         lesson:
           "Silent reading hides problems. Practicing aloud reveals the sentence you cannot say and the section that runs long. Recording yourself once is uncomfortable and worth it: you hear your real pace and filler words.",
@@ -2226,6 +2229,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp5",
         kind: "practice",
+        sub: "talk",
         title: "Open strong, end with a call to action",
         lesson:
           "Toastmasters' speech guide says you have about 30 seconds to capture attention before listeners tune out, and recommends opening with a story, especially one with conflict. Its outline advice ends with a conclusion that emphasizes your one message and asks the audience to actually do something with it.",
@@ -2235,6 +2239,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp6",
         kind: "practice",
+        sub: "talk",
         title: "Get a talk reviewed, then try again",
         lesson:
           "Speaking improves through a feedback loop: deliver a talk, ask for a review of that specific attempt, apply the feedback, and try again. Reviewers are everywhere once you look: a colleague, a friend, or a club built for this, like Toastmasters, where members practice and evaluate each other. A chatbot can also critique a transcript and is useful for rehearsal, but it cannot hear your delivery, so its review complements a person's assessment rather than replacing it. The milestone sign-off in this path still comes from a human reviewer.",
@@ -2244,6 +2249,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sp4",
         kind: "milestone",
+        sub: "talk",
         title: "Milestone: speak to real people",
         lesson:
           "A talk only exists in front of people. Nerves are normal; Toastmasters notes that even experienced speakers feel them and convert them to energy through preparation.",
@@ -2253,6 +2259,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr1",
         kind: "practice",
+        sub: "slides",
         title: "Purpose before slides",
         lesson:
           "University presentation guides start before any software: what should the audience think, know or do afterwards, and how long do you have. The deck exists to serve that purpose; anything that does not is decoration.",
@@ -2262,6 +2269,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr2",
         kind: "practice",
+        sub: "slides",
         title: "Story before design",
         lesson:
           "Structure guides recommend a clear beginning, middle and end: set up the problem, walk through your points in an order a listener can follow, land on the takeaway. If the story works as bullet points on paper, it will work as slides.",
@@ -2271,6 +2279,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr3",
         kind: "practice",
+        sub: "slides",
         title: "Slides support, they do not read",
         lesson:
           "Slides are for the audience, not a teleprompter for you. One idea per slide, few words, readable from the back; your sentences live in your mouth and your speaker notes. If people read your slides, they are not listening to you.",
@@ -2280,6 +2289,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr5",
         kind: "practice",
+        sub: "slides",
         title: "Rehearse for real, plan for questions",
         lesson:
           "Sussex's Skills Hub notes that a presentation rarely ends with the conclusion, because a question-and-answer section usually follows, and that you can practise your delivery several times before the real event. It suggests budgeting slides per section and leaving time for questions.",
@@ -2289,6 +2299,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr6",
         kind: "practice",
+        sub: "slides",
         title: "Check AI-drafted slides before you present",
         lesson:
           "AI tools can draft a whole deck from a prompt, including numbers and sources that may not exist. Before you present, verify every figure and quote against its real source, and rewrite the story so you can defend every slide without notes. The audience holds you responsible for the content, not the tool.",
@@ -2298,6 +2309,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "pr4",
         kind: "milestone",
+        sub: "slides",
         title: "Milestone: present for real",
         lesson:
           "A presentation is finished when it lands with an audience and survives their questions. Rehearsing with the actual slides once, standing, catches most failures cheaply.",

@@ -77,9 +77,9 @@ async function openTile(page,name){
   assert.ok(await page.locator('#path-sources a').count()>=1);
   for(let i=0;i<count;i++) {
    const finish=page.getByRole('button',{name:'I did it',exact:true});
-   if(await finish.count()) { await finish.click(); continue; }
+   if(await finish.count()) { await finish.first().click(); continue; }
    // a milestone gates mid-path: complete it through the sign-off flow, then continue
-   await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
+   await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
    await page.getByRole('button',{name:"I'm teaching"}).click();
    await page.locator('.request-row').first().click();
    await page.getByRole('button',{name:'Sign off',exact:true}).click();
@@ -90,6 +90,16 @@ async function openTile(page,name){
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
  assert.equal(await page.locator('.stage-card.done').count(),8);
+ // sub-skills: the slides run their own order, so they open while the talk milestone is pending
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^Public speaking and presentation,/);
+ assert.match(await page.locator('#path-subs').innerText(),/2 sub-skills: talk \(6 stages\), slides \(6 stages\)/);
+ for(let i=0;i<5;i++) await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ assert.equal(await page.locator('#stage-sp4 button[data-act=request]').count(),1);
+ assert.equal(await page.locator('#stage-pr1 button[data-act=finish]').count(),1);
+ assert.equal(await page.locator('#stage-pr2 button[data-act=finish]').count(),0);
+ assert.match(await page.locator('#stage-pr2').innerText(),/Finish the earlier slides steps/);
  assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
  // every stage card on every path renders real content, never schema gaps like "undefined"
  for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security basics,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking and presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^3D modelling,/]) {
@@ -186,6 +196,22 @@ async function openTile(page,name){
   await openTile(page,name);
   assert.match(await page.locator('#path-detail, #track-detail, main, body').first().innerText(),labelRe);
  }
+ // skill map: 25 nodes on the home, hidden inside a path, reachable from the top menu, and it moves with progress
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.equal(await page.locator('#map-nodes .map-node').count(),25);
+ assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/Cooking/);
+ assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/0\/7/);
+ assert.equal(await page.locator('#map-nodes .map-node.started').count(),0);
+ await page.getByRole('button',{name:/^Cooking,/}).click();
+ assert.equal(await page.locator('#skill-map[hidden]').count(),1);
+ await page.getByRole('button',{name:'I did it',exact:true}).click();
+ await page.locator('#map-btn').click();
+ await page.locator('#skill-map:not([hidden])').waitFor();
+ assert.match(await page.locator('#map-nodes .map-node').first().innerText(),/1\/7/);
+ assert.equal(await page.locator('#map-nodes .map-node.started').count(),1);
+ assert.match(await page.locator('#map-nodes .map-node').first().getAttribute('aria-label'),/1 of 7 stages done/);
  for(const width of [320,390,1280]){
  await page.setViewportSize({width,height:900});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

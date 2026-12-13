@@ -17,16 +17,25 @@
   <nav class="roles" aria-label="Choose your role">
     <button id="role-learner" class="role-btn">I'm learning</button>
     <button id="role-teacher" class="role-btn">I'm teaching</button>
+    <button id="map-btn" class="role-btn" aria-controls="skill-map">Map</button>
   </nav>
 </header>
 
 <main>
   <section id="learner-view" hidden>
     <div id="track-list"></div>
+    <section id="skill-map" class="skill-map" hidden aria-labelledby="skill-map-title">
+      <h2 id="skill-map-title">Skill map</h2>
+      <p class="muted">Every path and how far you are along it. A ring fills as you log stages; nothing here is ranked against anyone else.</p>
+      <p id="map-where" class="map-where"></p>
+      <div id="map-nodes"></div>
+      <p class="muted map-legend">The number is stages done out of that path's stages. A started path is also named above with the stage you would do next.</p>
+    </section>
     <div id="path-view" hidden>
       <button id="back-to-tracks" class="link-btn">&larr; all skills</button>
       <h2 id="path-title"></h2>
       <p id="path-tagline" class="muted"></p>
+      <p id="path-subs" class="path-subs" hidden></p>
       <div class="honesty-note">
         Lessons show you the steps. They don't prove you can do them on
         your own. Milestones record a mentor review, not a certificate. This demo does not verify who signs off.
