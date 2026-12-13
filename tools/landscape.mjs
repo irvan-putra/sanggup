@@ -34,8 +34,40 @@ export const WEIGHTS = { joints: 0.6, text: 0.4, textThreshold: 0.3 };
 //   Surveying next to Branding: they share the AI-claims step, which spans 7
 //   paths and is the weakest kind of joint, cosine 0.000, and they were drawn
 //   265px apart. He asked for them together.
-export const PINS = {};
-export const BOX = [390, 900];
+// Every tile's position is placed by hand. The springs still compute a layout,
+// and its output is what these started from, but the picture is now a drawing
+// someone arranged: three relations he asked for (Cooking by Home, Surveying by
+// Branding, Swimming left and below Safety) and the rest kept where they were.
+// A new skill has no spring position to fall back on: add it here, in a cell
+// that keeps the 96x74 tiles clear of each other, and the layout is whole again.
+export const FIXED = {
+  'Cooking': [195, 305],
+  'Home': [62, 305],
+  'Decisions': [62, 180],
+  'Focus': [195, 555],
+  'Projects': [62, 55],
+  'Safety': [195, 680],
+  'Security': [62, 680],
+  'Network': [195, 55],
+  'Money': [62, 555],
+  'Writing': [328, 555],
+  'Swimming': [62, 805],
+  'Driving': [62, 1055],
+  'Languages': [195, 930],
+  'Music': [328, 805],
+  'Math': [62, 930],
+  'Chess': [195, 180],
+  'Branding': [195, 430],
+  'Self care': [195, 805],
+  'Speaking': [328, 430],
+  'Surveying': [62, 430],
+  'Teaching': [328, 180],
+  'Negotiation': [328, 1055],
+  'Coding': [328, 930],
+  'Career': [328, 305],
+  '3D': [328, 680],
+};
+export const BOX = [390, 1100];
 export const NODE = [96, 74];
 
 const STOP = new Set(
@@ -283,6 +315,7 @@ function place(P, names, pins = {}) {
   return Q;
 }
 
+export const PINS = {};
 export function build(pins = PINS) {
   const { tracks, groups } = readData();
   const names = tracks.map((t) => t.short);
@@ -290,6 +323,11 @@ export function build(pins = PINS) {
   const B = textSignal(tracks);
   const { P, tied, above } = layout(names, A, B);
   const Q = place(P, names, pins);
+  // the drawing is hand-placed: FIXED wins, and a skill without a spot is an
+  // error rather than a quiet spring guess
+  const missing = names.filter((n) => !FIXED[n]);
+  if (missing.length) throw new Error('landscape: no hand-placed spot for ' + missing.join(', ') + '; add it to FIXED');
+  names.forEach((n, i) => (Q[i] = [FIXED[n][0], FIXED[n][1]]));
   for (const name of Object.keys(pins)) {
     if (names.indexOf(name) === -1) throw new Error('landscape: pinned skill ' + name + ' does not exist');
   }

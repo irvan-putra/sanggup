@@ -172,10 +172,15 @@ export function settleDots(dots, L, labels) {
     for (const id of ids) {
       let [x, y] = dots[id];
       const push = (tx, ty, want) => {
-        const d = Math.hypot(x - tx, y - ty) || 0.01;
+        const d = Math.hypot(x - tx, y - ty);
         if (d >= want) return false;
-        x = tx + ((x - tx) / d) * want;
-        y = ty + ((y - ty) / d) * want;
+        // two dots can land on the same point; pick a fixed direction rather
+        // than divide by zero and leave them stacked
+        const a = d < 0.01 ? (id.length * 1.7) % (2 * Math.PI) : 0;
+        const ux = d < 0.01 ? Math.cos(a) : (x - tx) / d;
+        const uy = d < 0.01 ? Math.sin(a) : (y - ty) / d;
+        x = tx + ux * want;
+        y = ty + uy * want;
         return true;
       };
       for (const name of Object.keys(L.skills)) {
