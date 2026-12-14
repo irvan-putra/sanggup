@@ -69,7 +69,7 @@ and exercises link to the Kaji reading rather than duplicating it.
   anywhere. Both roles share one device in this prototype; syncing sign-off
   requests between devices is future work.
 - Not built yet: accounts, instructor dashboards across students, streaks,
-  content for the planned tracks.
+  content for the planned tracks. Tracked as issues #29 to #32.
 
 ## Roadmap
 
