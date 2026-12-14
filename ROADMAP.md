@@ -51,8 +51,8 @@ research numbers live there rather than here.
 ## What is not built
 
 - Accounts, an instructor dashboard across students, and syncing sign-off
-  requests between devices. Both roles share one device today.
-- Streaks and any content for paths that do not exist yet.
+  requests between devices. Both roles share one device today. Issues #29 and #30.
+- Streaks and any content for paths that do not exist yet. Issues #31 and #32.
 
 ## Checks
 
