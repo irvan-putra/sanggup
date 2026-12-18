@@ -93,6 +93,8 @@ AGPL-3.0. See [LICENSE](LICENSE).
 
 Original SVG artwork: [mascot.svg](mascot.svg), app icon: [icon.svg](icon.svg).
 
+Clearance has not been done. What a clearance opinion can and cannot cover, the free searches, and the official fees for Indonesia, the US, the EU and Madrid are in [Legal clearance for a software mascot](https://vanipy.com/kaji/mascot-legal-clearance/). No search was run, nothing was filed and no lawyer was contacted.
+
 Sign-off in this demo is not authenticated and is not proof of competency.
 Use synthetic practice notes only. No real learner records are required.
 
