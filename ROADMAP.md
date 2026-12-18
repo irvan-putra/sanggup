@@ -31,6 +31,11 @@ research numbers live there rather than here.
 - **Continue-learning pill (idea).** An Android 16 Live Update while a lesson is
   open, tied to that real reading session rather than used as a nudge. Nothing
   built. Issue #3.
+- **An animated Sang, and what a widget can run (idea).** Rive for a character
+  that reacts, Lottie for fixed loops, and pre-rendered stills on a widget
+  because RemoteViews cannot host a runtime; research in the [Kaji
+  note](https://vanipy.com/kaji/lottie-rive-android-animation/). Nothing built.
+  Issue #33.
 
 ## Settled
 
