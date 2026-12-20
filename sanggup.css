@@ -1,0 +1,11 @@
+/* sanggup - the rules the site's inner pages share.
+
+Linked by the five inner pages. Each keeps its own block for the rest: the palette, the body type,
+the page width, the headings and the buttons have all drifted between the pages, so they stay where
+they are until those are decided. The root index.html is a different page and links styles.css.
+*/
+* { box-sizing: border-box; }
+.muted { color: var(--muted); }
+.card { background: var(--paper); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0.55rem 0; }
+a { color: var(--accent); }
+footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
