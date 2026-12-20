@@ -1,11 +1,21 @@
 /* sanggup - the rules the site's inner pages share.
 
-Linked by the five inner pages. Each keeps its own block for the rest: the palette, the body type,
-the page width, the headings and the buttons have all drifted between the pages, so they stay where
-they are until those are decided. The root index.html is a different page and links styles.css.
+Linked by the five inner pages. Each keeps its own block for the rest: its palette, and the
+components only it draws. The values here are the ones the pages were made to agree on
+(20 Dec 2026, Irvan's rule: his phone width, the smallest type, the least white space), so a
+page no longer keeps its own copy of them. Two palettes stay page-local on purpose: purple is
+the site colour and teal is the templates' section colour.
 */
 * { box-sizing: border-box; }
+body { margin:0; font:16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.3rem; margin: 0.5rem 0 0.25rem; }
+h2 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; border-bottom: 2px solid var(--accent); padding-bottom: 0.2rem; }
 .muted { color: var(--muted); }
 .card { background: var(--paper); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0.55rem 0; }
 a { color: var(--accent); }
+button.copy { background: var(--accent); color:#fff; border:0; border-radius:8px; padding: 0.45rem 0.95rem; font-size: 0.95rem; cursor: pointer; }
+button.primary { background: var(--accent); color:#fff; border:0; border-radius:8px; padding: 0.5rem 0.9rem; font-size: 0.95rem; cursor: pointer; }
+.tag { font-size: 0.78rem; border: 1px solid var(--muted); border-radius: 99px; padding: 0.05rem 0.45rem; color: var(--muted); display: inline-block; line-height: 1.35; overflow-wrap: break-word; }
+.honesty { background:#fff7e6; border:1px solid #e8d9a8; border-radius: 10px; padding: 0.6rem 0.9rem; font-size: 0.9rem; margin: 1rem 0; }
 footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); }
