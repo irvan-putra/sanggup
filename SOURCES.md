@@ -1,0 +1,25 @@
+# Links Irvan sent
+
+External links Irvan sent in chat that belong to this repo's subject, filed on
+21 December 2026 from a sweep of 438 links he sent between 24 October and
+21 December 2026. Links are kept whether or not a page here uses them: nothing is
+dropped for being unused, and no use is claimed for a link that has none.
+
+Each line gives the date he sent it, the link, what it is, and where this repo
+uses it. A link that no longer opens is written as code with what happened to it,
+so the repo's link check does not chase a dead page. Compiled with AI; every link
+was fetched once on 21 December 2026.
+
+## Sources
+
+- 21 December 2026: `tryhackme.com/path/outline/cybersecurity101` - TryHackMe cybersecurity 101 path. Could not be checked on 21 Dec 2026. Used in `data.js`.
+- 25 November 2026: <https://github.com/startup-class/setup> - Startup-class/setup on GitHub. Used in `data.js`.
+- 25 November 2026: <https://en.wikipedia.org/wiki/DARVO> - DARVO, Wikipedia. Used in `data.js`.
+- 21 November 2026: <https://pingpolls.com> - PingPolls | Chat-Style Forms, Without the Mess. Used in `docs/pingpolls-survey-methods.md`.
+- 18 November 2026: <https://lingonaut.app/meet-the-crew> - Meet The Crew - Lingonaut. Used in `docs/mascot-similarity.md`.
+
+## Own pages and artifacts
+
+- 18 December 2026: <https://github.com/irvan-putra/kaji/blob/main/docs/mascot-legal-clearance.md> - Kaji/docs/mascot-legal-clearance.md at main · irvan-putra/kaji. Used in `docs/mascot-similarity.md`.
+- 14 December 2026: <https://github.com/irvan-putra/sanggup/blob/main/ROADMAP.md> - Sanggup/ROADMAP.md at main · irvan-putra/sanggup. Not used in this repo.
+- 20 November 2026: `vanipy.com/tindak/code-review` - His tindak code-review page (now 404). Page no longer opens (404 on 21 Dec 2026). Used in `review/tools/index.html`.
