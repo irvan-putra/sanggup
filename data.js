@@ -859,7 +859,10 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "VirtualBox", url: "https://www.virtualbox.org/", note: "free, runs a throwaway machine on your own computer" },
           { label: "TryHackMe: Cyber Security 101", url: "https://tryhackme.com/path/outline/cybersecurity101", note: "hosted labs: some rooms free, the rest needs a subscription" },
+          { label: "Kaji: Cyber Security 101, the 56 rooms in order", url: "https://vanipy.com/kaji/cyber-security-101/", note: "our reading of it: optional, 41 of its 56 rooms are free but a free run has gaps mid-sequence, and its certificate is a completion record rather than a certification" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy2",
@@ -883,6 +886,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "The Linux Command Line (free book)", url: "https://linuxcommand.org/tlcl.php" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy4",
@@ -906,6 +911,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "Nmap reference guide", url: "https://nmap.org/book/man.html" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy6",
@@ -919,6 +926,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "MDN: Overview of HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy7",
@@ -932,6 +941,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "Have I Been Pwned", url: "https://haveibeenpwned.com/", note: "checks an address against known breaches" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy8",
@@ -945,6 +956,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "OWASP Top 10", url: "https://owasp.org/Top10/" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy9",
@@ -959,6 +972,8 @@ window.SANGGUP_TRACKS = [
           { label: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/" },
           { label: "Docker: get started", url: "https://docs.docker.com/get-started/", note: "one way to run Juice Shop on your own machine" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy10",
@@ -982,6 +997,8 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "CISA: Secure Our World", url: "https://www.cisa.gov/secure-our-world" },
         ],
+        toolsNote:
+          "Any equivalent tool does the job, and the lab you set up is the one that counts.",
       },
       {
         id: "cy12",
