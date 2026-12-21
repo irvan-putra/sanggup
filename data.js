@@ -2818,6 +2818,7 @@ window.SANGGUP_TRACKS = [
       { label: "Falsehoods Programmers Believe About Addresses", url: "https://ctemm.me/falsehoods/addresses/" },
       { label: "Ivo: Tokenomics of Testing deck (IDSW 2026, Indonesian)", url: "https://decks.ivokun.com/tokenomics-of-testing-bahasa-indonesia" },
       { label: "Vincent Koc: Making OpenClaw CI faster and 95% cheaper (measured, caveated follow-up)", url: "https://vincent.build/openclaw-ci-cost-reduction/" },
+      { label: "Kaji: The Bugs Were Always There, the IDSW 2026 keynote read", url: "https://vanipy.com/kaji/bugs-were-always-there/" },
       { label: "Netflix concurrency-limits (example library, Java)", url: "https://github.com/Netflix/concurrency-limits" },
       { label: "Redis sorted sets documentation", url: "https://redis.io/docs/latest/develop/data-types/sorted-sets/" },
       { label: "NIST SP 800-38G Rev. 1 second public draft (FPE small-domain risks; draft, not certification)", url: "https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd" },
@@ -3153,6 +3154,24 @@ window.SANGGUP_TRACKS = [
           "A small public repo from a 2013 course, startup-class/setup, rebuilds a fresh cloud machine with one script: it installs git, Node, a linter, an editor and a deploy tool, then links personal config files from a separate dotfiles repo. The habit is worth keeping: tools and config live in a repo, so a lost machine costs minutes. Read from today, the same script shows what ages. It names one operating system release and one Node version from 2013, pipes two downloaded scripts straight into a shell, does not stop when a step fails, and moves old config aside in a way that behaves differently on a second run. It also has no license file, so the lesson is to learn the pattern, not copy the text. This is a reading of the files, not a test run.",
         practice:
           "Write a setup script on paper or in your own tools for a machine you use, with five steps: basics, one language runtime, one tool you use daily, your config files, and a final check that prints what worked. For each step note the version you pin and the operating system it assumes. Mark the first error as a stop. Then walk through running it a second time on the same machine and write down each line that would break or duplicate something. Finish by replacing one pipe-into-a-shell line with download, read, then run.",
+      },
+      {
+        id: "cd34",
+        kind: "practice",
+        title: "Price the job, not the month",
+        lesson:
+          "Eko Kurniawan Khannedy's IDSW 2026 keynote closes its second case with a billing illusion: two apps ranked by monthly bill, then the same two ranked by cost per request, where the bigger bill turns out to be the cheaper one. The transferable move is the division, not the verdict. Take cost and request counts from the same period and the same scope, say out loud whether shared costs, failed requests, retries and background jobs are counted, then divide. The keynote's own per-request figures rest on request divisors that were never on the slides, and its rounded ratio does not divide cleanly from the displayed integers, so this exercise uses fresh synthetic numbers instead: app A bills 1,000 units a month and serves 100,000 successful requests, app B bills 100 units and serves 1,000. A is 0.01 units per successful request and B is 0.10, so B costs ten times more per completed job despite the smaller bill. That ranking holds only while the two apps do equivalent work, which is an assumption you have to state, not a fact the bill carries.",
+        practice:
+          "Use the two synthetic apps above, or two real bills of your own. Compute cost per successful request for the same period, then write down what you counted and what you left out: shared costs, failed requests, retries, background jobs. Change one assumption, for example that A's 100,000 requests include 30,000 retries, and recompute. Finish with one sentence on what would have to change for the ranking to flip.",
+      },
+      {
+        id: "cd35",
+        kind: "practice",
+        title: "Put a limit on, then watch the queue",
+        lesson:
+          "The same keynote ends its second case with two simulation graphs: a system with no concurrency limit, where new instances come ready, are flooded at once and die again while response time stays high, and one with an adaptive limit, where response time spikes briefly and then settles as the limit drops under load and rises during recovery. The slides label both as illustrations, so take them as the shape of a design, not as measurements. What transfers is the experiment: separate concurrency, the number of requests in flight at once, from request rate, the number arriving per second, then change one and record what happens to accepted, rejected and completed work. A limit without a rejection policy, a retry with backoff and a recovery path is only a number, and low latency on the requests that succeeded says nothing about the ones you turned away.",
+        practice:
+          "Model one service locally with synthetic numbers: a fixed number of workers, each taking a fixed time per request. Drive it twice with the same arrival pattern, once unbounded and once with a limit on active requests. Record accepted, rejected, completed, the latency of completed work and the peak queue length. Change only the limit, then only the arrival rate, and write a paragraph on which number moved and why. Do not claim to reproduce the keynote's graphs: they are illustrations.",
       },
     ],
   },
