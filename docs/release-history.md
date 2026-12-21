@@ -28,7 +28,7 @@ Content parity with web prototype 0.2.5:
 Content parity with the web version, 21 commits bundled:
 
 - Cross-skill references are now hyperlinks that scroll to the exact stage they mean, and #languages resolves to the Languages path.
-- Security gains the lost-wallet preparation stage (web-only until now), and the Focus capture Tools line links intodo web.
+- Security gains the lost-wallet preparation stage (web-only until now), and the Focus capture Tools line links tindak web.
 - Tool links are web-only and verified: menit, tengok and kokok point at their web versions with the limits those pages state; tindak points at the tindak web app.
 - The shared milestone note no longer uses safety framing; lost-wallet timing wording softened; small wording fixes in Negotiation and Presenting.
 - An automated upgrade check now verifies that an in-place update keeps learner progress, done states and the streak (v0.1.4 to v0.2.0 verified).
@@ -42,7 +42,7 @@ Content parity with the web version, 29 web commits bundled:
 - Career moves reorganizes into one direct path with managing-up, staff engineering and AI-era stages; Coding joins as its own tile with falsehoods-style breaking exercises and a code-review stage; investing basics, corporation concepts and fiscal sponsorship stages land in Money and Network.
 - Network gains community-renewal, knowledge handover, paperwork and personal memory-file stages; Home broadens from Tidying with 3D printing and plastic recycling; Self care gains movement stages; Writing gains book interviewing; Cooking gains a food-prep week stage.
 - Emergency numbers are jurisdiction-qualified against Kominfo's 112 page: 112 coverage depends on your city or regency, 119 for medical.
-- Seven stage cards gain an optional "Tools to try" line linking sibling apps (intodo, menit, kokok, tengok APKs; kapan, nada, denting, daya, bedah web prototypes), each marked optional with the manual route stated. The web footer now links this Android test build.
+- Seven stage cards gain an optional "Tools to try" line linking sibling apps (tindak, menit, kokok, tengok APKs; kapan, nada, denting, daya, bedah web prototypes), each marked optional with the manual route stated. The web footer now links this Android test build.
 - Shareable direct skill links via hash routing (#network and friends), with aliases for merged paths.
 
 Every stage keeps its id, so progress and pending sign-off requests carry over. No new permissions, no signing-key change.
