@@ -13,6 +13,10 @@ Content parity with web prototype 0.2.5:
 - New community kit page: starter materials for running a small learning community.
 - Career gains the "Place your skill and confidence honestly" stage with an original four-quadrants diagram adapted from an IDSW 2026 lightning talk (attributed on the diagram).
 - Sign-off and plan share links always point at the public web base, so they open in a browser when tapped from the offline app.
+- Security basics becomes Security and cyber security: one path, two runs that
+  unlock in their own order, personal security (9 stages) and cyber security
+  (13 new stages, from setting up a lab you are allowed to break to writing the
+  finding). The grid stays 5x5 with 25 paths, now 324 stages.
 - No new permissions, no signing-key change.
 
 ## Changes since 0.2.1
