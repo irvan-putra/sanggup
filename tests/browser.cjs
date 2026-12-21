@@ -112,6 +112,14 @@ async function openTile(page,name){
   assert.ok(cards.length>=1);
   for (const c of cards) { assert.ok(!/undefined/.test(c), 'undefined text in stage card'); }
  }
+ // the cyber run needs a machine, so its tools line says optional without claiming the exercise works on paper,
+ // and cy1 links the Kaji reading on TryHackMe's path as optional
+ await page.goto(url);
+ await openTile(page,/^Security and cyber security,/);
+ assert.equal(await page.locator('#stage-cy1 a[href="https://vanipy.com/kaji/cyber-security-101/"]').count(),1);
+ { const line = await page.locator('#stage-cy1 .tools-line').innerText();
+   assert.match(line,/Any equivalent tool does the job/);
+   assert.ok(!/pen and paper/.test(line),'a lab stage must not claim it works on paper'); }
  // direct skill links: fresh load on #branding opens that path, back returns to grid, tile click sets hash, unknown hash falls back to grid
  await page.goto(url+'/#branding');
  assert.match(await page.locator('#path-title').innerText(),/Branding and creator/);
