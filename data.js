@@ -660,7 +660,7 @@ window.SANGGUP_TRACKS = [
         kind: "practice",
         title: "Pack a go-bag",
         lesson:
-          "BNPB describes a Tas Siaga Bencana as a bag with basic needs for the first 3x24 hours when help may not have arrived. Contents listed by Kemenkes include copies of important documents in waterproof cover, first-aid supplies and personal medicines, a whistle, flashlight and batteries, some cash, phone charger, power bank and radio, spare clothes, long-life food and drinking water. Keep it to what you need; don't overload it. Ready.gov likewise says to prepare for several days on your own. Documents and cards can also go missing through theft rather than disaster; the <a href='#security/sec9'>Security basics path's lost-wallet stage</a> covers what to block first and how reporting a loss differs from replacing a document.",
+          "BNPB describes a Tas Siaga Bencana as a bag with basic needs for the first 3x24 hours when help may not have arrived. Contents listed by Kemenkes include copies of important documents in waterproof cover, first-aid supplies and personal medicines, a whistle, flashlight and batteries, some cash, phone charger, power bank and radio, spare clothes, long-life food and drinking water. Keep it to what you need; don't overload it. Ready.gov likewise says to prepare for several days on your own. Documents and cards can also go missing through theft rather than disaster; the <a href='#security/sec9'>Security and cyber security path's lost-wallet stage</a> covers what to block first and how reporting a loss differs from replacing a document.",
         practice:
           "Assemble a go-bag with what you can. Put in your personal medicines, check expiry dates, and store it where you can grab it quickly.",
       },
@@ -821,11 +821,11 @@ window.SANGGUP_TRACKS = [
   },
   {
     id: "security", short: "Security", icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    title: "Security basics",
-    tagline: "Protect what matters, in layers",
+    title: "Security and cyber security",
+    tagline: "Protect yourself, then learn the craft",
     status: "prototype",
     note:
-      "Defensive basics only. This path does not teach security testing or anything offensive, and finishing it does not make you a security professional. No single lock, alarm or app guarantees protection: visible protection discourages opportunists, while a determined attacker plans around a single barrier, so protection comes in layers. If something happens, contact your bank, provider or local police through their official channels, not a chatbot.",
+      "Two runs in one path, and you can start either one. Personal security is defensive basics only, and no single lock, alarm or app guarantees protection: visible protection discourages opportunists, while a determined attacker plans around a single barrier, so protection comes in layers. Cyber security teaches security testing, which is legal only on systems you own or have written permission to test, so every exercise runs in a lab you set up. Finishing this path does not make you a security professional or qualify you for a job, and it is not a certification. If something happens, contact your bank, provider or local police through their official channels, not a chatbot.",
     sources: [
       { label: "askthe.police.uk: How can I protect my home from burglary?", url: "https://www.askthe.police.uk/faq/?id=bb3d1fc7-11db-eb11-bacb-0022483f5223" },
       { label: "police.uk: Keep burglars out of your property", url: "https://www.police.uk/cp/crime-prevention/protect-home-crime/keep-burglars-out-property" },
@@ -837,11 +837,176 @@ window.SANGGUP_TRACKS = [
       { label: "LockPickingLawyer: $329 smart lock opened in seconds (video)", url: "https://www.youtube.com/watch?v=m_MX96MVD00" },
       { label: "CISA: Recognize and report phishing", url: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" },
       { label: "Krebs on Security: Legal threats make powerful phishing lures (2019 case)", url: "https://krebsonsecurity.com/2019/05/legal-threats-make-powerful-phishing-lures/" },
+      { label: "TryHackMe: Cyber Security 101 path", url: "https://tryhackme.com/path/outline/cybersecurity101" },
+      { label: "OWASP Top 10:2025", url: "https://owasp.org/Top10/" },
+      { label: "OWASP Juice Shop: an insecure app for practice", url: "https://owasp.org/www-project-juice-shop/" },
+      { label: "Nmap reference guide", url: "https://nmap.org/book/man.html" },
+      { label: "MDN: Overview of HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
+      { label: "Have I Been Pwned: check an address against known breaches", url: "https://haveibeenpwned.com/" },
+      { label: "The Linux Command Line, William Shotts (free book)", url: "https://linuxcommand.org/tlcl.php" },
+      { label: "Wikipedia: Undang-Undang Informasi dan Transaksi Elektronik (UU ITE)", url: "https://id.wikipedia.org/wiki/Undang-Undang_Informasi_dan_Transaksi_Elektronik" },
     ],
     stages: [
       {
+        id: "cy1",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Only test what you own or are allowed to test",
+        lesson:
+          "Every technique in this run is legal only on a machine you own or have written permission to test. Opening someone else's site, phone or account without permission is unauthorized access, which is a criminal offence in Indonesia under the ITE law and in most other countries, whatever the intention was. The working habit is a lab you own, plus one line you could show a stranger: what you are testing, who owns it, and until when.",
+        practice:
+          "Write your authorization line: what you will test, who owns it, and how it stays separate from everything else. Then build the lab, either a virtual machine on your own computer or a free account on a practice site, and note which one you used.",
+        tools: [
+          { label: "VirtualBox", url: "https://www.virtualbox.org/", note: "free, runs a throwaway machine on your own computer" },
+          { label: "TryHackMe: Cyber Security 101", url: "https://tryhackme.com/path/outline/cybersecurity101", note: "hosted labs: some rooms free, the rest needs a subscription" },
+        ],
+      },
+      {
+        id: "cy2",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Name the three kinds of harm",
+        lesson:
+          "Security work starts with what would hurt if it broke, and the field describes that harm with three words: confidentiality, someone reading what they should not; integrity, someone changing what should not change; availability, something that should work stopping. Every risk list, incident report and sales pitch in this field is a version of those three.",
+        practice:
+          "Take three things you rely on, such as your email, one work file and your phone. For each, write the most realistic version of each harm in one line, then mark the one that would actually cost you most.",
+      },
+      {
+        id: "cy3",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Move around a Linux machine",
+        lesson:
+          "Most security tools are command-line programs and most servers run Linux, so the entry price is about six commands, not a certification: where you are (pwd), what is here (ls -la), who you are (id), what is running (ps aux), what is listening (ss -ltn), and how to read a file (cat, less, tail). Permissions are one question asked three times of every file: may the owner, the group, or everyone else read, write or execute it.",
+        practice:
+          "In your lab, run those six commands. Then create a file, take away other people's read permission with chmod o-r, and prove with ls -l that it changed. Write one sentence on what that permission now prevents.",
+        tools: [
+          { label: "The Linux Command Line (free book)", url: "https://linuxcommand.org/tlcl.php" },
+        ],
+      },
+      {
+        id: "cy4",
+        kind: "practice",
+        sub: "cyber security",
+        title: "See what your machine tells the network",
+        lesson:
+          "A machine on a network has an address, is reached through numbered ports, and is found by name through DNS. ip a lists the addresses, ss -ltn lists the ports something is listening on, and dig asks a name server what a name resolves to. Every listening port is a door, and the fewer doors you can explain, the smaller the surface you have to defend.",
+        practice:
+          "In the lab, list the addresses, then the listening ports, then resolve one domain with dig. For each listening port, write what it is and why it is running. For any you cannot explain, stop the service or note it as your first finding.",
+      },
+      {
+        id: "cy5",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Scan a machine you own",
+        lesson:
+          "nmap is the standard tool for asking which ports answer on a machine and what service sits behind them, which is why it is the first step of both an audit and an intrusion. Run against your own lab it tells you what you actually expose; run against anything else it is an attack. Reading the output is the real skill: an open port is a question, not a verdict.",
+        practice:
+          "Scan your lab machine from the host, for example nmap -sV followed by its address. Take two open ports and write, for each, what service and version answered, whether you meant to run it, and what you would do about it.",
+        tools: [
+          { label: "Nmap reference guide", url: "https://nmap.org/book/man.html" },
+        ],
+      },
+      {
+        id: "cy6",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Follow one web request",
+        lesson:
+          "The web is a text conversation: a request with a method, a path and headers, then a response with a status code and a body. Cookies are how a site recognises you between requests, which is why a stolen cookie can be worth as much as a stolen password. HTTPS encrypts the conversation in transit and proves which domain answered; it says nothing about whether the site is honest.",
+        practice:
+          "Open a site you use, open the browser's developer tools on the network panel, reload, and pick one request. Write its method, its status code, one request header, one response header, and whether it carried a cookie. Then find the padlock and write what it promises and what it does not.",
+        tools: [
+          { label: "MDN: Overview of HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" },
+        ],
+      },
+      {
+        id: "cy7",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Passwords are stored as hashes",
+        lesson:
+          "A site that stores passwords properly keeps a hash: a one-way function with a fixed output length, so the same input always gives the same output and a login can be checked without the password being kept. That is why breaches leak hashes rather than passwords, why a reused password is the real danger, since cracking one hash gives an attacker a password to try everywhere, and why length beats clever punctuation. A salt makes identical passwords hash differently, and a deliberately slow function makes guessing expensive.",
+        practice:
+          "In the lab, hash two strings with sha256sum, confirm the same input gives the same output, then change one character and watch the whole output change. Then write two sentences on why a site that emails you your own password is storing it badly.",
+        tools: [
+          { label: "Have I Been Pwned", url: "https://haveibeenpwned.com/", note: "checks an address against known breaches" },
+        ],
+      },
+      {
+        id: "cy8",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Use the attack list as a map",
+        lesson:
+          "OWASP's Top 10 is a consensus list of the risk categories that hit web applications hardest, rebuilt with new data every few years; the 2025 edition leads with broken access control, security misconfiguration and software supply chain failures, and puts injection and authentication failures further down. Read it as a checklist of what to test, not a course to finish, and check which edition you are reading, because the order and the entries change.",
+        practice:
+          "Open the 2025 list, pick the category you understand least, and write three sentences: what it means, what it would look like in a site you use, and what a developer would change to close it.",
+        tools: [
+          { label: "OWASP Top 10", url: "https://owasp.org/Top10/" },
+        ],
+      },
+      {
+        id: "cy9",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Break an app that is meant to be broken",
+        lesson:
+          "You cannot learn to find mistakes on a site you must not touch, so the field ships deliberately insecure applications to practise on. OWASP Juice Shop is one: a modern web app with the mistakes built in and a scoreboard of challenges. Each challenge is an exercise in reading an app the way an attacker does: where the input goes, what the server trusts, and what the browser only hides.",
+        practice:
+          "Run Juice Shop yourself, or open one beginner room on a practice site, and complete one challenge. Write what the app trusted that it should not have, and which of the OWASP categories it falls under.",
+        tools: [
+          { label: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/" },
+          { label: "Docker: get started", url: "https://docs.docker.com/get-started/", note: "one way to run Juice Shop on your own machine" },
+        ],
+      },
+      {
+        id: "cy10",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Read the logs like someone was there",
+        lesson:
+          "Most defensive work is reading records: a login that failed twenty times, a process that started at three in the morning, an account nobody created. A log only means something against a baseline of what normal looks like, so the first job is a quiet day you can compare against. A time, a user and an address is the smallest story a log line can tell.",
+        practice:
+          "In the lab, find one successful login and one failed attempt in the system log (on Debian-based systems /var/log/auth.log, otherwise journalctl). Write the line, the time, the user and where the attempt came from, then say what you would look for if there were fifty of them.",
+      },
+      {
+        id: "cy11",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Fix one thing and prove it",
+        lesson:
+          "A finding without a fix is gossip. Hardening is a short list of small, checkable changes: patch what is out of date, remove the service nobody needs, give an account only the permissions it uses, turn on a second factor, keep a backup you have actually restored once. Least privilege and patching stop more real incidents than any clever tool.",
+        practice:
+          "Pick one finding from the lab, fix it, and prove the change: the setting or scan before, what you changed, and the setting or scan after. Then write what still depends on a person remembering to do it.",
+        tools: [
+          { label: "CISA: Secure Our World", url: "https://www.cisa.gov/secure-our-world" },
+        ],
+      },
+      {
+        id: "cy12",
+        kind: "practice",
+        sub: "cyber security",
+        title: "Write the finding so someone can act",
+        lesson:
+          "The skill that gets a junior security person trusted is the written finding: a busy reader should be able to decide from it. The shape is fixed: a title that names the problem, where it is, numbered steps to reproduce it, what an attacker gains, how bad it is and why, and the fix. No drama, no adjectives, and no screenshot of a system you were not allowed to touch.",
+        practice:
+          "Write a one-page report for your Juice Shop or lab finding in that shape. Then hand it to someone else and watch them follow the steps without your help, and note every place they got stuck.",
+      },
+      {
+        id: "cy13",
+        kind: "milestone",
+        sub: "cyber security",
+        title: "Milestone: a lab, a finding, a fix",
+        lesson:
+          "The point of this run is one small loop you can repeat for the rest of your career: a lab you are allowed to break, one real weakness found, one fix, and a report someone else can act on. Doing it once with someone watching is what separates reading about security from working in it.",
+        milestone:
+          "Show your lab, the finding, the fix and the one-page report to an instructor or a working security practitioner, and walk them through the reproduction steps. They sign off in the app. This records that you closed the loop once; it is not a certification and it does not qualify you for a job.",
+      },
+      {
         id: "sec1",
         kind: "practice",
+        sub: "personal security",
         title: "Think about threats before tools",
         lesson:
           "Security starts with two questions: what are you protecting, and who is likely to bother it? UK police note that many domestic burglaries are committed by opportunists who look for homes with little or no obvious security. Visible protection mainly discourages that opportunist; a determined attacker plans around any single barrier. The LockPickingLawyer's videos make the same point from the other side: even an expensive consumer lock can be opened in seconds by someone skilled, so a lock buys time and discourages rather than guarantees. That is why protection works in layers, and why no one product makes you safe.",
@@ -851,6 +1016,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec2",
         kind: "practice",
+        sub: "personal security",
         title: "Layer protection at home",
         lesson:
           "Police advice starts with basics that cost little: lock doors and windows every time you leave, double-lock the door, keep valuables and keys out of sight and away from the letterbox, light the entrances, and avoid giving anyone cover, such as high front hedges to hide behind. An exit routine makes this automatic. Cameras and alarms can help, but police stress that CCTV is no substitute for secure doors and windows.",
@@ -860,6 +1026,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec3",
         kind: "practice",
+        sub: "personal security",
         title: "Use strong, unique passwords",
         lesson:
           "CISA lists four core steps for everyone, and two of them are strong passwords and a password manager. A unique password per account means one leak does not open everything, and a password manager makes unique passwords practical to live with.",
@@ -869,6 +1036,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec4",
         kind: "practice",
+        sub: "personal security",
         title: "Turn on multi-factor authentication",
         lesson:
           "Multi-factor authentication asks for a second proof when you log in: something you know, something you have, or something you are, as the US FTC explains it. CISA includes it in its four core steps because a stolen password alone is then no longer enough to get in.",
@@ -878,6 +1046,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec5",
         kind: "practice",
+        sub: "personal security",
         title: "Spot phishing before it hooks you",
         lesson:
           "The FTC describes the pattern: an unexpected message that looks like a company you know, tells a story such as a suspicious login, a payment problem or a refund, and pushes you to click a link or share information. Real companies do not email or text you a link to update your payment details. Check by contacting the company through a number or website you already know is real, never the one in the message.",
@@ -887,6 +1056,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec6",
         kind: "practice",
+        sub: "personal security",
         title: "Pause when a message pressures you",
         lesson:
           "Pressure is the tell. CISA's signs of phishing start with urgent or emotionally appealing language and threats of dire consequences, and Krebs on Security documented a real campaign where fake lawsuits were the bait that made people open booby-trapped files. Fraud works the same way: a family emergency, a prize, a police or bank call that demands action now. The defense is a pause, then verification through a separate route you already trust: the number on the back of your card or the official website, never the contact details in the message. If you already clicked or paid, speed matters more than embarrassment: call your bank's official line, change the affected passwords, and report it.",
@@ -896,6 +1066,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec7",
         kind: "practice",
+        sub: "personal security",
         title: "Update, and know who to call",
         lesson:
           "CISA's fourth core step is updating software, because updates close the holes attackers use. Plan the bad day before it happens as well: know your bank's official fraud contact, your local emergency number, and where to report. If you suspect a scammer has your details, act quickly through those official channels.",
@@ -905,6 +1076,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec9",
         kind: "practice",
+        sub: "personal security",
         title: "Prepare for a lost wallet",
         lesson:
           "A lost wallet is two emergencies at different speeds. Money moves fast: a card can be misused within minutes, so use the issuer's official lost-card route promptly; availability and process vary by issuer, and cards and accounts come first. Documents move slowly: each one is replaced through its own issuing authority, and the rules vary by document and country. Three different actions are easy to confuse: reporting the loss, blocking what can be blocked, and replacing what can be reissued. Blocking exists for payment cards and accounts; do not assume an identity document can be cancelled the same way - check with the issuing authority, and expect to report the loss, request a replacement and watch for misuse. The US government's IdentityTheft.gov turns misuse into a step-by-step recovery plan, and USA.gov's replacement table shows how each document has its own route. The calm version of all of this is prepared today: a private inventory of what you carry, each item's issuer, and each issuer's official contact taken from its own website or app. Keep that list somewhere private, and never put card numbers or ID photos into sanggup.",
@@ -914,6 +1086,7 @@ window.SANGGUP_TRACKS = [
       {
         id: "sec8",
         kind: "milestone",
+        sub: "personal security",
         title: "Milestone: review your security with someone you trust",
         lesson:
           "A second pair of eyes catches what you have stopped noticing. Walk through your layers with someone you trust: the home entry routine, passwords, multi-factor authentication, and what you would do first if an account were breached.",
@@ -2825,7 +2998,7 @@ window.SANGGUP_TRACKS = [
         kind: "practice",
         title: "Evaluate, monitor and expect manipulation",
         lesson:
-          "The same keynote titled its closing question: is AI safe? Its answer was yes, but. Machine-learning systems are naturally brittle, they are susceptible to adversarial manipulation, and so they need evaluation and monitoring to be safe. Read that claim carefully: safety is an engineering practice, not a property the model ships with. Test accuracy is measured on data drawn like the training data, while production meets shifted inputs, difficult cases and sometimes attackers who craft inputs to force the answer they want. Deploy is step five of five, not the finish line: watch for input drift, sample failures for review, probe your own model the way an adversary would, and keep a way to roll back. The keynote grouped the interventions into three levers: data augmentation, so the training data covers the difficult, shifted and perturbed cases instead of only the easy ones; model architecture, since some model families resist specific failure modes better than others; and the train, evaluate and deploy strategy around the model, which is where drift watches, failure sampling and rollback live. Defending inputs against deliberate manipulation is the <a href='#security'>Security basics</a> path applied to models. The keynote's closing image was the Swiss-cheese model, from James Reason's 1990 'Human Error', applied to ML with layers from 'Algorithms for Validation' (Katz, Corso, Moss and Kochenderfer, MIT Press 2025): every defense layer has holes, so stack them (failure analysis, formal guarantees, explanations, runtime assurances) and an incident needs the holes to line up before it gets through. The talk's final takeaway: specify, verify and monitor your product.",
+          "The same keynote titled its closing question: is AI safe? Its answer was yes, but. Machine-learning systems are naturally brittle, they are susceptible to adversarial manipulation, and so they need evaluation and monitoring to be safe. Read that claim carefully: safety is an engineering practice, not a property the model ships with. Test accuracy is measured on data drawn like the training data, while production meets shifted inputs, difficult cases and sometimes attackers who craft inputs to force the answer they want. Deploy is step five of five, not the finish line: watch for input drift, sample failures for review, probe your own model the way an adversary would, and keep a way to roll back. The keynote grouped the interventions into three levers: data augmentation, so the training data covers the difficult, shifted and perturbed cases instead of only the easy ones; model architecture, since some model families resist specific failure modes better than others; and the train, evaluate and deploy strategy around the model, which is where drift watches, failure sampling and rollback live. Defending inputs against deliberate manipulation is the <a href='#security'>Security and cyber security</a> path applied to models. The keynote's closing image was the Swiss-cheese model, from James Reason's 1990 'Human Error', applied to ML with layers from 'Algorithms for Validation' (Katz, Corso, Moss and Kochenderfer, MIT Press 2025): every defense layer has holes, so stack them (failure analysis, formal guarantees, explanations, runtime assurances) and an incident needs the holes to line up before it gets through. The talk's final takeaway: specify, verify and monitor your product.",
         practice:
           "For the same classifier, write a one-page safety plan in three parts: what you evaluate before release, including difficult cases and adversarial probes; what you monitor after release, such as input drift and reported failures; and the trigger that rolls the model back. End with one sentence: which of the three parts does your current project actually have?",
       },
