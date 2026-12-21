@@ -746,7 +746,9 @@ function renderPath(track) {
         .join(" · ");
       html +=
         `<p class="tools-line"><strong>Tools to try, optional:</strong> ${items}. ` +
-        `Never required: the exercise above works with pen and paper.</p>`;
+        (stage.toolsNote ||
+          `Never required: the exercise above works with pen and paper.`) +
+        `</p>`;
     }
 
     if (st === "open" && stage.kind === "practice") {
