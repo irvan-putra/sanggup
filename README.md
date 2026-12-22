@@ -16,7 +16,7 @@ The roadmap is [ROADMAP.md](ROADMAP.md): one line per item, each pointing at its
 ## What this is
 
 A prototype (0.2.1) with working paths and two roles, on a 5x5 grid of
-25 paths and 363 stages. The paths are joined into a net: a stage that is the
+25 paths and 364 stages. The paths are joined into a net: a stage that is the
 same act in two paths is one step, so one tick counts in all of them, and the
 map draws the 22 shared steps as the joints between the paths. The paths are Cooking (five stages, with practical milestones),
 Cleaning & tidying (including KonMari and other approaches), Decisions and
