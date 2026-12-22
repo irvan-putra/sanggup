@@ -1,0 +1,33 @@
+{
+ "totals": {
+  "instructions": 751,
+  "branches": 34,
+  "functions": 26,
+  "lines": 101
+ },
+ "files": {
+  "instructions": {
+   "com/vanipy/sanggup/MainActivity.kt": 402,
+   "com/vanipy/sanggup/StreakLogic.kt": 45,
+   "com/vanipy/sanggup/StreakStore.kt": 59,
+   "com/vanipy/sanggup/StreakWidgetProvider.kt": 245
+  },
+  "branches": {
+   "com/vanipy/sanggup/MainActivity.kt": 8,
+   "com/vanipy/sanggup/StreakLogic.kt": 12,
+   "com/vanipy/sanggup/StreakWidgetProvider.kt": 14
+  },
+  "functions": {
+   "com/vanipy/sanggup/MainActivity.kt": 11,
+   "com/vanipy/sanggup/StreakLogic.kt": 3,
+   "com/vanipy/sanggup/StreakStore.kt": 3,
+   "com/vanipy/sanggup/StreakWidgetProvider.kt": 9
+  },
+  "lines": {
+   "com/vanipy/sanggup/MainActivity.kt": 58,
+   "com/vanipy/sanggup/StreakLogic.kt": 7,
+   "com/vanipy/sanggup/StreakStore.kt": 8,
+   "com/vanipy/sanggup/StreakWidgetProvider.kt": 28
+  }
+ }
+}
