@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    jacoco
 }
 
 android {
@@ -20,6 +21,11 @@ android {
         release {
             isMinifyEnabled = false
         }
+        debug {
+            // The unit-test run has to record coverage at all, or the report is skipped and the
+            // gate verifies nothing.
+            enableUnitTestCoverage = true
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -29,6 +35,20 @@ android {
         jvmTarget = "17"
     }
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("webAssets"))
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            // Robolectric defines the app's classes in its own sandbox classloader, which reports no
+            // source location; without this every class a Robolectric test exercises is measured as
+            // if it never ran. jdk.internal.* is out because the JDK's loader is not this app's code.
+            all {
+                it.extensions.configure<org.gradle.testing.jacoco.plugins.JacocoTaskExtension> {
+                    setIncludeNoLocationClasses(true)
+                    setExcludes(listOf("jdk.internal.*"))
+                }
+            }
+        }
+    }
 }
 
 // The learning paths are the repo's own web app, bundled so everything works offline.
@@ -45,7 +65,46 @@ tasks.matching { (it.name.endsWith("Assets") && it.name.startsWith("merge")) || 
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    // Local-only JVM tests (Robolectric); never shipped in the APK.
+    testImplementation("org.robolectric:robolectric:4.14.1")
     androidTestImplementation("androidx.test:runner:1.5.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test:core:1.5.0")
+}
+
+// ---- coverage ------------------------------------------------------------------------------
+// The measured classes are the ones the build actually writes, read from the directories rather
+// than a guessed single path: Kotlin puts its output under tmp/kotlin-classes, Java under
+// intermediates/javac. R and BuildConfig are generated from the manifest and resources, not
+// written in this repo, so they are the only classes left out.
+jacoco { toolVersion = "0.8.12" }
+
+val appClasses = files(
+    fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) {
+        include("com/vanipy/sanggup/**")
+        exclude("**/R.class", "**/R\$*.class", "**/BuildConfig.class")
+    },
+    fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) {
+        include("com/vanipy/sanggup/**")
+        exclude("**/R.class", "**/R\$*.class", "**/BuildConfig.class")
+    }
+)
+
+// Both layouts AGP has used for the unit-test execution data, listed together: an empty
+// executionData set makes the report task skip silently, which reads as "nothing to report".
+val unitData = fileTree(layout.buildDirectory) {
+    include("outputs/unit_test_code_coverage/debugUnitTest/**/*.exec")
+    include("jacoco/testDebugUnitTest.exec")
+}
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testDebugUnitTest")
+    classDirectories.setFrom(appClasses)
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(unitData)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(true)
+    }
 }
