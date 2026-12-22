@@ -3180,11 +3180,50 @@ window.SANGGUP_TRACKS = [
       {
         id: "cd36",
         kind: "practice",
+        title: "Read a contract before you code",
+        lesson:
+          "A task arrives as a written contract: what goes in, what comes out, and what counts as correct. Most of the work sits in what the contract leaves out. PAN's shared tasks publish a task description and a submission format, and TIRA's participant docs fix the mechanical part, a program that reads its input from a directory named by one environment variable and writes its results to another. Everything else, the empty input, the record that is half missing, the case nobody mentioned, is left to whoever builds it. Reading for those gaps is a skill on its own, and it is much cheaper than finding them after submission.",
+        practice:
+          "Take one published task description you did not write: one of PAN's task pages, an API reference, or a bug report with a fix expected. Write four lists from it: what goes in, what comes out, what is limited (time, memory, no internet), and what is left open. For each open item, write the question you would ask the author and the assumption you would make if nobody answered. Finish by marking the two items where a wrong assumption would cost the most.",
+        tools: [
+          { label: "PAN at CLEF 2027: the task list", url: "https://pan.webis.de/clef27/pan27-web/", note: "web, read: ten task descriptions, each with its own submission page" },
+        ],
+      },
+      {
+        id: "cd37",
+        kind: "practice",
+        title: "Write the checks before the code",
+        lesson:
+          "A check written from the same misreading as the code passes and proves nothing, so a green run is not evidence on its own. The checks you can run yourself still matter: they are where your reading of the contract becomes specific, and they are the only feedback you get before someone else judges the work. Written from the contract rather than from the code, four cases cover most of what goes wrong: the ordinary case, the boundary, the empty or malformed input, and the one that must be rejected. A check that cannot fail is decoration.",
+        practice:
+          "Using the contract you read in the previous stage, write five checks before any solution exists: one ordinary case, one boundary, one empty or malformed input, one that should be rejected, and one you expect to be hard. For each, write what it proves and what it cannot. Then mark the one that would still pass if you had misread the contract, and say why that makes it the weakest of the five.",
+      },
+      {
+        id: "cd38",
+        kind: "practice",
+        title: "Work without the answer key",
+        lesson:
+          "The internet turns most exercises into a search: the answer, or something close to it, is one query away. PAN's sandbox removes that option, and its docs give the reason plainly, reproducibility and confidentiality, with a side effect that matters more for learning: the submitted code has to be understood by the person who wrote it. Standard library only and a fixed clock do the same work in miniature, because they force judgement about what to build instead of what to install.",
+        practice:
+          "Take a small task you can finish in two hours. Keep three rules: no searching and no asking an assistant, standard library only, and a timer. Keep a log while you work: every time you wanted to look something up, write the question and what you did instead, from memory, from offline documentation, or by testing. At the end, mark the three places where a search would have changed your design.",
+      },
+      {
+        id: "cd39",
+        kind: "practice",
         title: "Submit to a checker you cannot read",
         lesson:
-          "PAN, the shared-task lab at CLEF, asks teams for software instead of answers: a Docker image that TIRA runs on a test set the entrant never sees, in a sandbox with no internet, so a submission cannot call an online model. TIRA's docs give the reason in one line, reproducibility and confidentiality, and one consequence follows: nobody gets feedback from the real evaluator while building. PAN then asks for a second piece of work. In 2026 the software was due on 7 May and the notebook paper describing it on 28 May, so explaining the system was part of the entry rather than a report after it. The pair is the lesson. A checker you cannot read forces you to write the contract and your assumptions down before you know whether they hold, and a short paper forces you to say what you would change while the reason is still fresh.",
+          "PAN is the real version of this. Teams submit software rather than answers: a Docker image that TIRA runs on a test set the entrant never sees, in a sandbox with no internet, and then a notebook paper describing what they built. The whole flow, from CLEF registration to the paper deadline, is in the Kaji note on <a href='https://vanipy.com/kaji/stylometry-and-pan/#how-to-take-part'>how to take part in PAN</a>. The part you can practise without an account is the blind handover: whoever judges the work reads the contract and not the code, so the contract is the only thing speaking for you.",
         practice:
-          "Write a half-page contract for a small task: the input, the output, and what counts as correct. Hold yourself to PAN's constraints: no internet while it runs, standard library only, two hours to build and one minute to run. Build your solution and three test cases of your own. Then hand over the contract and not the code: someone who has not read your code writes five cases from the contract alone, runs your solution against them, and tells you only the score. Finish with one page, which they also score: what the contract left open, what you assumed, which of their cases you would have missed, and the one change you would make next time. A solution that passes with a thin page has not finished the exercise.",
+          "Give the contract and your solution to someone who has not read your code. They write five cases from the contract alone, run your solution against them, and tell you only the score, not the cases. Do not explain, defend or hint while they work. Write the score down before you ask anything, and note the first thing you wanted to say when it came back wrong.",
+      },
+      {
+        id: "cd40",
+        kind: "practice",
+        title: "Write the note that explains your own work",
+        lesson:
+          "PAN asks for a second piece of work after the software: in 2026 the submission was due on 7 May and the notebook paper describing it on 28 May. The paper is where the reasoning the code cannot show gets recorded, and it is written while the decisions are still fresh enough to describe. The habit carries into any review: a change with a note saying what you assumed and what you would change is easier to trust than one that only passes.",
+        practice:
+          "Write one page about the submission: what the contract left open, what you assumed, which of the checker's cases you would have missed, and the one change you would make next time. Ask the checker to score the page separately, on whether it names a real assumption and a real change rather than restating the code. A solution that passes with a thin page has not finished the exercise.",
       },
     ],
   },
