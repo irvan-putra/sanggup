@@ -2850,6 +2850,10 @@ window.SANGGUP_TRACKS = [
       { label: "Zain Fathoni: (Human) Attention is All You Need, the talk's own page", url: "https://zainf.dev/idsw-2026" },
       { label: "Kristin Neff: the three elements of self-compassion", url: "https://self-compassion.org/the-three-elements-of-self-compassion-2/" },
       { label: "Theodorus Clarence: design engineering portfolio and blog", url: "https://theodorusclarence.com" },
+      { label: "PAN at CLEF 2027: the shared tasks, dates TBA (read 22 Dec 2026)", url: "https://pan.webis.de/clef27/pan27-web/" },
+      { label: "TIRA participant docs: submissions are sandboxed and cannot access the internet", url: "https://docs.tira.io/participants/intro.html" },
+      { label: "TIRA participant guide: a submission reads $inputDataset and writes $outputDir", url: "https://docs.tira.io/participants/participate.html" },
+      { label: "Kaji: stylometry and PAN, the how-to-take-part section", url: "https://vanipy.com/kaji/stylometry-and-pan/#how-to-take-part" },
     ],
     stages: [
       {
@@ -3172,6 +3176,15 @@ window.SANGGUP_TRACKS = [
           "The same keynote ends its second case with two simulation graphs: a system with no concurrency limit, where new instances come ready, are flooded at once and die again while response time stays high, and one with an adaptive limit, where response time spikes briefly and then settles as the limit drops under load and rises during recovery. The slides label both as illustrations, so take them as the shape of a design, not as measurements. What transfers is the experiment: separate concurrency, the number of requests in flight at once, from request rate, the number arriving per second, then change one and record what happens to accepted, rejected and completed work. A limit without a rejection policy, a retry with backoff and a recovery path is only a number, and low latency on the requests that succeeded says nothing about the ones you turned away.",
         practice:
           "Model one service locally with synthetic numbers: a fixed number of workers, each taking a fixed time per request. Drive it twice with the same arrival pattern, once unbounded and once with a limit on active requests. Record accepted, rejected, completed, the latency of completed work and the peak queue length. Change only the limit, then only the arrival rate, and write a paragraph on which number moved and why. Do not claim to reproduce the keynote's graphs: they are illustrations.",
+      },
+      {
+        id: "cd36",
+        kind: "practice",
+        title: "Submit to a checker you cannot read",
+        lesson:
+          "PAN, the shared-task lab at CLEF, asks teams for software instead of answers: a Docker image that TIRA runs on a test set the entrant never sees, in a sandbox with no internet, so a submission cannot call an online model. TIRA's docs give the reason in one line, reproducibility and confidentiality, and one consequence follows: nobody gets feedback from the real evaluator while building. PAN then asks for a second piece of work. In 2026 the software was due on 7 May and the notebook paper describing it on 28 May, so explaining the system was part of the entry rather than a report after it. The pair is the lesson. A checker you cannot read forces you to write the contract and your assumptions down before you know whether they hold, and a short paper forces you to say what you would change while the reason is still fresh.",
+        practice:
+          "Write a half-page contract for a small task: the input, the output, and what counts as correct. Hold yourself to PAN's constraints: no internet while it runs, standard library only, two hours to build and one minute to run. Build your solution and three test cases of your own. Then hand over the contract and not the code: someone who has not read your code writes five cases from the contract alone, runs your solution against them, and tells you only the score. Finish with one page, which they also score: what the contract left open, what you assumed, which of their cases you would have missed, and the one change you would make next time. A solution that passes with a thin page has not finished the exercise.",
       },
     ],
   },
