@@ -3928,6 +3928,8 @@ window.SANGGUP_TRACKS = [
       { label: "Wikipedia: 3D modeling", url: "https://en.wikipedia.org/wiki/3D_modeling" },
       { label: "Wikipedia: 3D printing", url: "https://en.wikipedia.org/wiki/3D_printing" },
       { label: "NIOSH: Safe 3D printing is for everyone, everywhere", url: "https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html" },
+      { label: "Play Conveyor: We Built Infinite Storage, Part 42 (a clear window, 7 Oct 2026)", url: "https://youtube.com/shorts/OYGgnQDBm8U" },
+      { label: "Kaji: a clear 3D print, the two changes and what the video does not settle", url: "https://vanipy.com/kaji/clear-3d-prints/" },
     ],
     stages: [
       {
@@ -3978,6 +3980,18 @@ window.SANGGUP_TRACKS = [
           "A model that looks right can still be impossible to make. Blender's mesh analysis overlays exist mainly for 3D printing and name the usual failures: overhangs steeper than the printer can lay down, walls thinner than it can print, surfaces that intersect so inside and outside stop being clear, and distorted faces that triangulate unpredictably. The same checks catch a part someone will machine or mould: closed, thick enough, no stray intersections.",
         practice:
           "Run the checks on your part. Look for intersecting surfaces and thin walls, confirm it is a closed surface with no loose or doubled vertices, and if you have a slicer, open the exported file there and read what it reports. Write down the two problems you found and what you changed.",
+      },
+      {
+        id: "dm9",
+        kind: "practice",
+        title: "Print a window that stays clear",
+        lesson:
+          "Clear filament does not give a clear part on its own. The bottom face is a cast of the build plate, and every plate carries some micro-texture to help parts release, so the window comes out with hundreds of tiny bumps that scatter light like privacy glass. A one-minute Play Conveyor short on printing window inserts shows the fix in two moves: stick glossy high-temperature tape on the smoothest plate so the first layer sits on something glassy, then widen the extrusion lines so fewer boundaries cross the window. The same part on a textured plate is milky however clear the plastic is. The video's own next test is the material, and it names neither the tape nor the settings.",
+        practice:
+          "Print one flat window, about the size of a phone, twice: once on your usual textured plate and once on the same plate covered with glossy high-temperature tape, with the extrusion lines widened on both. Hold each against a printed page and photograph both from the same angle. Done means both parts exist, the difference is visible in the photograph, and you can say which of the two changes did more of the work. Note the tape's bubbles and what they did to the surface.",
+        tools: [
+          { label: "Kaji: a clear 3D print", url: "https://vanipy.com/kaji/clear-3d-prints/", note: "web, read: the two changes, why the plate matters, and what the video leaves out" },
+        ],
       },
       {
         id: "j5",
