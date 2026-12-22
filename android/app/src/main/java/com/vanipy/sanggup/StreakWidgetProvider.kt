@@ -22,14 +22,16 @@ class StreakWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        // Date or time changes can break or move the streak: redraw.
-        when (intent.action) {
-            Intent.ACTION_DATE_CHANGED, Intent.ACTION_TIME_CHANGED,
-            Intent.ACTION_TIMEZONE_CHANGED -> refreshAll(context)
-        }
+        // Date or time changes can break or move the streak: redraw. A set membership test rather
+        // than a when over strings, whose hashCode dispatch leaves branches no input can take.
+        if (intent.action in CLOCK_CHANGES) refreshAll(context)
     }
 
     companion object {
+        private val CLOCK_CHANGES = setOf(
+            Intent.ACTION_DATE_CHANGED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED
+        )
+
         fun build(context: Context, options: Bundle? = null): RemoteViews {
             if (Build.VERSION.SDK_INT >= 31) {
                 return RemoteViews(mapOf(
