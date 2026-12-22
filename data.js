@@ -2854,6 +2854,19 @@ window.SANGGUP_TRACKS = [
       { label: "TIRA participant docs: submissions are sandboxed and cannot access the internet", url: "https://docs.tira.io/participants/intro.html" },
       { label: "TIRA participant guide: a submission reads $inputDataset and writes $outputDir", url: "https://docs.tira.io/participants/participate.html" },
       { label: "Kaji: stylometry and PAN, the how-to-take-part section", url: "https://vanipy.com/kaji/stylometry-and-pan/#how-to-take-part" },
+      { label: "HackerRank FAQ: Run Code, Submit, and the Accepted, Wrong Answer and timeout verdicts", url: "https://www.hackerrank.com/faq/code-on-hackerrank/" },
+      { label: "HackerRank: hidden test cases", url: "https://candidatesupport.hackerrank.com/articles/6052652546-hidden-test-cases" },
+      { label: "TryHackMe: learning paths, from Pre Security to Cyber Security 101", url: "https://tryhackme.com/" },
+      { label: "TryHackMe write-up convention as a moderator states it (community guidance, 2020)", url: "https://www.reddit.com/r/tryhackme/comments/jxtifl/guide_to_doing_writeups/" },
+      { label: "TryHackMe acceptable use policy (what the rooms cover)", url: "https://tryhackme.com/legal/acceptable-use-policy" },
+      { label: "Codewars: the kata library and its kyu ranks", url: "https://www.codewars.com/kata" },
+      { label: "Advent of Code 2026: two-part puzzles, any language", url: "https://adventofcode.com/" },
+      { label: "OverTheWire: Bandit, a wargame for absolute beginners", url: "https://overthewire.org/wargames/bandit/" },
+      { label: "pwn.college: a free dojo with a belt ladder (Arizona State University)", url: "https://pwn.college/" },
+      { label: "PortSwigger Web Security Academy: free, with graded labs", url: "https://portswigger.net/web-security" },
+      { label: "picoCTF, now the CyLab Security Academy (Carnegie Mellon, free)", url: "https://picoctf.org/" },
+      { label: "scikit-learn: precision, recall, F-measures, macro and micro averaging", url: "https://scikit-learn.org/stable/modules/model_evaluation.html" },
+      { label: "An example PAN notebook paper (PAN 2026, Team ChatOnly)", url: "https://downloads.webis.de/pan/publications/papers/nagy_2026.pdf" },
     ],
     stages: [
       {
@@ -3219,11 +3232,263 @@ window.SANGGUP_TRACKS = [
       {
         id: "cd40",
         kind: "practice",
-        title: "Write the note that explains your own work",
+        title: "Earn a kata rank on Codewars",
         lesson:
-          "PAN asks for a second piece of work after the software: in 2026 the submission was due on 7 May and the notebook paper describing it on 28 May. The paper is where the reasoning the code cannot show gets recorded, and it is written while the decisions are still fresh enough to describe. The habit carries into any review: a change with a note saying what you assumed and what you would change is easier to trust than one that only passes.",
+          "Codewars hands you a small exercise with its tests already written: you fill in a function, press Test, and the page runs the kata's own cases and shows which ones failed. The ranks start at 8 kyu, the easiest, and count up towards 1 kyu and the dan ranks, so there is always a next rung and the difficulty is printed on it. It is the gentlest real checker here: instant feedback, someone else's tests, and nothing to install.",
         practice:
-          "Write one page about the submission: what the contract left open, what you assumed, which of the checker's cases you would have missed, and the one change you would make next time. Ask the checker to score the page separately, on whether it names a real assumption and a real change rather than restating the code. A solution that passes with a thin page has not finished the exercise.",
+          "Make a free account, pick a kata at 8 or 7 kyu, and work until the page says every test passes. Then read the top-voted solutions and note one thing they do that yours does not. Done means a completed kata on your profile and one written comparison with a better solution. The editor runs in the page.",
+      },
+      {
+        id: "cd41",
+        kind: "practice",
+        title: "Solve one Advent of Code day",
+        lesson:
+          "Advent of Code publishes a two-part puzzle for each day of December, with one small example input and a much larger input generated for your own account. Part two usually changes the rules enough that the first answer has to be rewritten, which is the honest version of a spec change halfway through the task. Any language works, the site installs nothing, and the answer is a number or a short string you paste back.",
+        practice:
+          "Solve one day, both parts, in whatever language you like, reading your own puzzle input from a file. Keep the code for part one when part two arrives, and note what had to change: the data structure, the loop, or the whole approach. Done means both stars for that day and a note saying which part of your part-one design survived.",
+      },
+      {
+        id: "cd42",
+        kind: "practice",
+        title: "Read the input and output format exactly",
+        lesson:
+          "Every competitive problem hides its real contract in two short blocks: the input format and the output format. The story around them is flavour, and the constraints line, n up to a hundred thousand, is part of the contract too, because it decides which approach can pass. Reading for those three things is the skill: the exact shape of the input, the exact shape of the output down to spacing and newlines, and the limits. A program that solves the right problem and prints the wrong shape scores zero, because the match against the expected output is literal.",
+        practice:
+          "Open one HackerRank challenge and copy only three blocks into a note: input format, output format, constraints. Rewrite each as a check you could run: a byte-exact sample input with its expected output including spaces and line breaks, and the largest input the constraints allow. Say in one line which approach the constraints rule out. Done means the note has the three blocks, the byte-exact sample and the ruled-out approach, and you have written no code yet.",
+      },
+      {
+        id: "cd43",
+        kind: "practice",
+        title: "Estimate the cost before you code",
+        lesson:
+          "A time limit is a budget and the constraints say what fits in it. The rule of thumb is around a hundred million simple operations per second in a compiled language and nearer ten million in Python, so n up to a hundred thousand allows about n log n and forbids n squared, n up to a thousand allows n squared, and n up to a million wants linear. Memory is the second budget, and a structure that copies the input for every element spends it without asking. Estimating first turns a timeout from a mystery into a prediction you made and got wrong.",
+        practice:
+          "For the challenge you picked, write the input size and the number of operations your idea needs, as a function of n. Multiply out the worst case at the stated limit, compare it with a hundred million operations, and write whether it fits and in which language. Then name the structure you will use and why: array, hash map, heap, sorted list, two pointers. Done means the estimate is written before the code, and the verdict later either matches it or you can name the assumption that was wrong.",
+      },
+      {
+        id: "cd44",
+        kind: "practice",
+        title: "Get fluent in the standard library",
+        lesson:
+          "Most challenges are a handful of standard operations arranged carefully: sorting, mapping, counting, set membership, a heap for the smallest or largest few, and string handling. Knowing what your language already does, and how fast it does it, is most of the speed advantage, and it is what keeps an accepted solution short enough to check by eye. The trap is a convenient call with the wrong complexity, such as a linear search inside a loop or a sort that runs again for every element.",
+        practice:
+          "Write six programs in your language, each ten lines or fewer: sort pairs by the second field, count occurrences into a map, test membership of ten thousand items in a set against the same test in a list, keep the five largest with a heap, split and rejoin a string on a delimiter, and parse integers from a line of text. Time the set against the list at that size. Done means all six run and the two timings are written down with the reason they differ.",
+      },
+      {
+        id: "cd45",
+        kind: "practice",
+        title: "Cover the edges before the hidden cases do",
+        lesson:
+          "Hidden cases are usually the same handful of edges: empty input, one element, the maximum size, duplicates, values at the boundary of the stated range, and overflow in a language with fixed-width integers. HackerRank's own help says a Wrong Answer is often a corner case missed rather than a wrong idea. Writing those six down and running each one is a five-minute habit that turns a resubmission into a first acceptance.",
+        practice:
+          "For your challenge, write six edge inputs and the output you expect from each, by hand, before running anything, including the largest input the constraints allow. Run them and mark which ones your solution already handles. Done means all six exist with expected outputs and every one has been run at least once.",
+      },
+      {
+        id: "cd46",
+        kind: "practice",
+        title: "Check your answer with a slow one",
+        lesson:
+          "The cheapest way to know whether a fast solution is right is a second solution that is obviously right and obviously too slow: try every pair, every subset, every candidate. On small inputs the two must agree, and when they disagree the smallest disagreeing input is your bug in a form you can read. This is the friend who checks your contract, done by you, with a computer, and it is what makes a submission worth pressing.",
+        practice:
+          "Write a brute force for your challenge that only has to work for n up to about eight, generate random small inputs, and compare its answers with your fast solution over a few hundred of them. When they differ, shrink the input until it is the smallest that still differs. Done means the comparison ran over at least a hundred random cases, and the failing input you kept, if any, is the smallest one.",
+      },
+      {
+        id: "cd47",
+        kind: "practice",
+        title: "Debug under a clock",
+        lesson:
+          "On a timed run you cannot spend ten minutes reading a stack trace. Three moves cover most of it: print the state you believe rather than the state you hope for, shrink the failing case until it is three lines, and change one thing per submission so the next verdict tells you something. Submissions are free and the clock is not, and the log of what you changed is what stops you looping on the same wrong idea.",
+        practice:
+          "Take a challenge you have not solved and give yourself forty minutes. Keep one line per submission: what you changed, the verdict, and what you concluded from it. When you are stuck, print the input you actually received rather than the one you assumed. Done means the log has at least three submissions and you can name the smallest input that failed, or the challenge is accepted.",
+      },
+      {
+        id: "cd48",
+        kind: "practice",
+        title: "Get an accepted submission on HackerRank",
+        lesson:
+          "HackerRank is the first hard checker: write in the page or upload your code, Run Code tests it against a few small samples, and Submit runs it against the whole set, hidden cases included. Their FAQ says what that means, that the hidden cases are where the corner cases and boundary values live and they do not show you the expected output, and that the verdicts are exact: Accepted, Wrong Answer, or Terminated due to timeout. The samples are the part of the contract you can read; the hidden set is the contract as they meant it.",
+        practice:
+          "Pick one practice challenge at your level, Easy first, with the difficulty printed on the challenge page. Read the statement twice, write down the input, the output and the constraints, then solve it and press Submit. Done means Accepted: a Wrong Answer or a timeout is a rung you have not finished, so note the verdict, change one thing you can name, and submit again. One accepted challenge, not a pile of attempts.",
+      },
+      {
+        id: "cd49",
+        kind: "practice",
+        title: "Stay inside the labs, and know why",
+        lesson:
+          "Everything in the next stages is a technique that is illegal pointed at a machine you do not own, so the line is authorisation and not skill. OverTheWire, pwn.college, PortSwigger and TryHackMe give you targets they own and expect you to attack, and TryHackMe's acceptable use policy says what its rooms cover. The same rule holds for every lab here: the target in the exercise and nothing else, not the network around it, not a real site, not a friend's server without their written yes, not a scan you think is harmless.",
+        practice:
+          "Read TryHackMe's acceptable use policy and the rules page of one other platform named in this path. Write four lines for yourself: what you are allowed to touch, what you are not, what you will do if you find a real vulnerability by accident, and who you would tell. Done means the four lines exist, with the policy's own wording quoted for the first two.",
+      },
+      {
+        id: "cd50",
+        kind: "practice",
+        title: "Walk the Bandit levels",
+        lesson:
+          "OverTheWire's Bandit is aimed at absolute beginners and needs no account: you connect over SSH as the level's user, find the password for the next level with the tools that level teaches, and move on. The levels are the curriculum, from listing and reading files with awkward names through permissions and cron to archives. It is the cheapest way to meet a real shell on a machine you are allowed to poke, and the password you find is the check that you were actually there.",
+        practice:
+          "Connect to level 0 and finish ten levels. Keep one line per level: the goal, the command that worked, and the thing that surprised you. Done means ten levels cleared with the next password found each time, and the notes written as you went rather than afterwards. You need an SSH client; macOS and Linux already have one.",
+      },
+      {
+        id: "cd51",
+        kind: "practice",
+        title: "Earn a belt on pwn.college",
+        lesson:
+          "pwn.college is a free dojo, run by a team at Arizona State University, that teaches the layer under the tools: how a program runs, how memory and syscalls work, and how a machine can be made to do what it was never asked to do. Progress is belts, white to black, and each module has challenges with a flag to submit, so the ladder is graded and the check belongs to the platform. It is harder than Bandit, and it is meant to be.",
+        practice:
+          "Start the dojo, finish the first module's challenges, and submit each flag in the page. Then write one paragraph on what the module changed about how you think a program runs. Done means the module's challenges are marked solved and the paragraph is written. Work in a terminal, against the dojo's own targets.",
+      },
+      {
+        id: "cd52",
+        kind: "practice",
+        title: "Work the PortSwigger labs",
+        lesson:
+          "PortSwigger's Web Security Academy is free, from the people who make Burp Suite, and each topic pairs reading with labs you solve in a browser: a deliberately broken shop, a login that trusts the wrong thing, a parameter the server passes straight on. Every lab states its goal and marks itself solved when you reach it, so the ladder is graded and the check is the lab's own. The topics run from SQL injection and access control in a sensible order.",
+        practice:
+          "Pick one topic, read its page, and solve three of its apprentice-level labs. Keep one line per lab: the flaw in a sentence, the request you changed, and what the server should have done instead. Done means three labs marked solved and the three lines written. Most labs need only a browser; Burp Suite Community is free if you want the proxy.",
+      },
+      {
+        id: "cd53",
+        kind: "practice",
+        title: "Take a beginner flag on CyLab Security Academy",
+        lesson:
+          "picoCTF, Carnegie Mellon's beginner competition, now runs as the CyLab Security Academy, which the site describes as Carnegie Mellon's free cybersecurity learning platform. The challenges are small and self-contained: a file to inspect, an encoding to undo, a web page to look at properly. Each one has a flag you submit, so the platform decides whether you found it, and the categories cover the same ground the later rooms do.",
+        practice:
+          "Register, open the beginner material, and solve three challenges in different categories, for example one forensics, one cryptography and one web. Write the flag and one line on the method for each. Done means three flags accepted by the platform and the three lines written, against their own challenge targets only.",
+      },
+      {
+        id: "cd54",
+        kind: "practice",
+        title: "Know what a request actually is",
+        lesson:
+          "Every room you will open is a conversation between two programs. An address names a machine, a port names a service on it, DNS turns a name into an address, and a request is a few lines of text asking for something with a few lines answering. Reading that exchange once, in full and by hand, makes every later tool look like what it is: a program that sends those lines and reads the reply for you.",
+        practice:
+          "On a machine you own or a lab that gives you one, make one request by hand: open a connection to a host and port, send a request line and a Host header, then read the reply. Write down the four parts you had to get right: the request line, the headers, the blank line, and the body. Then run curl -v against the same address and match its output to what you wrote. Done means your hand-made request got an answer and you can point at each part of it.",
+      },
+      {
+        id: "cd55",
+        kind: "practice",
+        title: "Find your way around Linux",
+        lesson:
+          "A room hands you a shell on a machine you did not set up. You need five things: where you are and what is there, who you are and what you may read, how to look inside a file without opening an editor, how to search a tree, and how to read a permission string. That string is the one that matters most, owner, group and others with read, write and execute, and the s that appears in place of an x when a program runs as its owner.",
+        practice:
+          "On a lab machine or your own, do a walk: print the working directory and list it including hidden files, print your user and groups, find files owned by another user that you can read, search a directory tree for a word, and explain a permission string such as -rwsr-xr-x out loud. Done means all five were done and you can say what that s allows.",
+      },
+      {
+        id: "cd56",
+        kind: "practice",
+        title: "Enumerate before you exploit",
+        lesson:
+          "Reconnaissance is reading what a machine tells everyone: which ports answer, which service and version sits behind each, what the banners say, and which names resolve. Versions matter because they date the software, and the date is often the whole vulnerability. The discipline is to write the map down before trying anything, so a failed attempt does not erase what you already knew.",
+        practice:
+          "Against a lab target only, scan the ports, read the banner of each open service, and write a table: port, service, version, and the one thing that version makes you want to check. Then take the oldest version in the table and say what you would look up about it. Done means the table exists and names a version you read rather than guessed.",
+      },
+      {
+        id: "cd57",
+        kind: "practice",
+        title: "Encode, decode, and know the difference",
+        lesson:
+          "Rooms are full of strings that are not secrets: base64 that looks like noise, hex that looks like a hash, rot13 that looks like bad English. Encoding is reversible and protects nothing, hashing is one-way and is not encryption, and encryption is reversible with a key. Knowing which one you are looking at decides what you do next, because a hash you cannot reverse is not a wall but a question about where the password came from.",
+        practice:
+          "Take five strings, from a lab or invented: base64, hex, rot13, a hash, and one encrypted blob. Identify each, decode the reversible ones, and write one line per string saying what it is and what it does not protect. Done means all five are identified and the hash is marked as one you would attack by guessing, not by decoding.",
+      },
+      {
+        id: "cd58",
+        kind: "practice",
+        title: "Read a web page as a program sees it",
+        lesson:
+          "A web form is three things: where it sends, what it sends, and what the server does with it. Parameters in a URL, fields in a body, cookies that carry state between requests, and the fact that a browser will send anything you type. Input validation matters because the server, not the form, decides what is allowed, and a form that checks in JavaScript checks nothing.",
+        practice:
+          "On a lab's web target, submit a form once with the browser's developer tools open and write down the request: method, path, every parameter and cookie, and the response code. Then change one parameter by hand, send it again, and record what changed in the response. Done means both requests are written down and you have one sentence on what the server validated and what it did not.",
+      },
+      {
+        id: "cd59",
+        kind: "practice",
+        title: "Write a write-up that teaches without spoiling",
+        lesson:
+          "A write-up is not a walkthrough. The convention the community follows, as one of TryHackMe's moderators states it, is no flags, passwords or answers, the write-up sent to the room's creator before you advertise it, and the content written as what you tried and why. That last part is the useful half: a reader should be able to follow your reasoning and still do the room themselves. Publishing the flag takes away the only thing the room was going to teach.",
+        practice:
+          "Write a write-up for the room you have just finished: what it asked, what you tried first, what failed and why, what worked, and what you would do differently, with no flags or passwords in it. Put the reasoning before the command in each section. Then read it as someone who has not done the room and mark the one place where you accidentally gave the answer away. Done means the note exists, the flags are absent, and the marked place is rewritten.",
+      },
+      {
+        id: "cd60",
+        kind: "practice",
+        title: "Finish a TryHackMe room and publish the write-up",
+        lesson:
+          "TryHackMe is the second hard checker, and the first one that grades your work and then asks you to explain it in public. A beginner room gives you a machine and a set of questions, the flags you find show you were actually there, and the room counts as finished when its tasks are. Their paths start at Pre Security and Cyber Security 101, so there is a beginner ladder rather than a cliff.",
+        practice:
+          "Finish one beginner room, all tasks, every flag found. Then publish the write-up from the previous stage where people can read it, your own blog or a site like dev.to, and send the link to the room if its page asks for that. Done means the room is complete and the write-up is public, not drafted. This stage needs a TryHackMe account; Sanggup keeps nothing from it.",
+      },
+      {
+        id: "cd61",
+        kind: "practice",
+        title: "Read a task page like an organiser wrote it",
+        lesson:
+          "A PAN task page is a contract plus an evaluation plan: what data you get, what your system must output, which metric decides the ranking, what counts as a valid submission, and what is not scored at all. Reading for those five things before writing code is the difference between a system that scores and one that has to be rebuilt, and it is the same reading as the first stage of this path, on a page written for everyone rather than for you. Ambiguity in it is not yours to fix by guessing.",
+        practice:
+          "Open one PAN task page, a 2026 one because those are complete, and fill five headings: what goes in, what comes out, the metric and how it is computed, what a valid submission is, and what is not scored. Then mark the two sentences you had to read twice and write what you assumed. Done means the five lists come from the page alone, with the assumptions written down, and no code yet.",
+      },
+      {
+        id: "cd62",
+        kind: "practice",
+        title: "Compute a metric by hand, then find the baseline",
+        lesson:
+          "Precision is true positives over true positives plus false positives, recall is true positives over true positives plus false negatives, and F1 is their harmonic mean. Macro averages the score per class and then averages the classes; micro pools the counts first, so a big class dominates, and in a single-label task micro F1 equals accuracy. A results table is only readable if you can find its baseline, the run everyone had to beat. In PAN 2019 the winner scored 0.690 macro F1 against a majority-class baseline of 0.686.",
+        practice:
+          "Write ten predictions and ten labels for a two-class problem, build the four counts, and compute precision, recall and F1 by hand. Then compute the macro and micro versions across both classes and say in one line why they differ. Open a published PAN results table and identify the baseline row and the winning row, and write what the gap between them is. Done means both numbers check out by hand and you can point at the baseline.",
+      },
+      {
+        id: "cd63",
+        kind: "practice",
+        title: "Handle data you are allowed to use, and only that",
+        lesson:
+          "PAN gives you training data and keeps the test set, and using the test labels, or training on them, is leakage: the score is real and means nothing. Three habits protect you. Keep train, dev and test apart from the first minute, because dev is yours to tune on and test is theirs. Check the class balance before tuning, since a ninety-five per cent majority makes accuracy look fine and useless. Read the licence before you republish anything, because a public dataset is not automatically one you may redistribute. Some PAN tasks keep the test set confidential and release it after the conference, which is why they ask for software rather than answers.",
+        practice:
+          "Take one small public dataset with a licence you can read. Write four rules: what counts as train, dev and test here, what you must never do with the test part, what the class balance is, and what the licence lets you publish, the data, the model, or neither. Then, in a throwaway copy, score yourself the wrong way by training and testing on the same rows, note how much better it looks, and delete the copy. Done means the four rules are written with the licence quoted, and the wrong-scored copy is gone.",
+      },
+      {
+        id: "cd64",
+        kind: "practice",
+        title: "Make it run twice with the same numbers",
+        lesson:
+          "A result you cannot reproduce is a claim, not a result. Three things make the difference: a fixed seed with the same library versions, a run with no network so nothing depends on a download that may change, and a container that carries the code and its dependencies together. TIRA enforces the middle one on every PAN submission, and its docs give the reason, reproducibility and confidentiality. The test of your own setup is simple: the same command on a second machine gives the same numbers, or you know exactly which input differed.",
+        practice:
+          "Take a small script that prints a number, a score, a count, or a hash of its own output. Pin the seed and the versions, then package it to run offline: a Dockerfile if you have Docker, otherwise a directory with a lockfile and a run script. Run it on your machine, then on a second machine or a fresh directory, and compare the numbers exactly. Done means the second run matches and you can name the three things you had to pin.",
+      },
+      {
+        id: "cd65",
+        kind: "practice",
+        title: "Keep an experiment log you can defend in May",
+        lesson:
+          "Months pass between the run and the paper, and memory invents reasons. A log with one line per experiment, the date, what changed, the data, the seed, the metric and the number, is what lets you say later why a result was what it was, and it is the raw material of the results table. The habit costs a minute per run and saves a week of guessing, which is exactly the gap PAN's calendar leaves between the software deadline and the paper.",
+        practice:
+          "Start a log for the work you have done in this path so far: the accepted challenge, the room, the baseline, whichever you have run. Use six columns, date, what changed, data, seed, metric, result, and add every run for the next week including the failed ones. Mark one line you would have forgotten without the log. Done means the log exists with at least five lines and one of them records a failure and what you learned from it.",
+      },
+      {
+        id: "cd66",
+        kind: "practice",
+        title: "Read a short paper, then write one page",
+        lesson:
+          "A PAN notebook paper is short and has a fixed shape: what the task was, what you built, a results table, and an error analysis that says where the system fails. It is reviewed, and in 2026 the paper was due on 28 May, with notification on 30 June, camera-ready on 6 July, and publication at CEUR-WS. Reading one published notebook first shows how little room there is for narrative and how much for the table and the failures, which is the opposite of how most people write about their own work.",
+        practice:
+          "Read one published PAN notebook paper and map its sections onto the five headings from the task-page stage. Then write one page about an experiment of your own, using that shape: what you tried, what you measured, a results table with at least two rows, and two error examples taken from your own output. Done means the page has all four parts, the errors are real examples rather than guesses, and it is one page.",
+      },
+      {
+        id: "cd67",
+        kind: "practice",
+        title: "Work a deadline with one other person",
+        lesson:
+          "A PAN team of two splits by task or by role: one builds and one runs experiments and writes, or each takes a subtask. The failure that hurts is a result landing after the paper is due, because a late number is not a number you can write about. Two habits prevent it: a freeze date well before the deadline, after which no new result enters the paper, and a fallback already agreed, which is the last working baseline submitted and described honestly.",
+        practice:
+          "For the PAN task you picked, write a one-page plan for a team of two: who owns the system, who owns the paper and the log, the freeze date, what goes in the paper if a result lands after it, and where the log lives so both of you can read it. Done means the plan exists, names a freeze date at least a week before the submission, and states the fallback in one sentence.",
+      },
+      {
+        id: "cd68",
+        kind: "practice",
+        title: "Enter PAN for real, at the size it really is",
+        lesson:
+          "PAN is the last and largest checker, and this stage is honest about what entering costs. It is a season: register for a task at CLEF, register on TIRA, get the data, build a system, submit a Docker image that TIRA runs blind in a sandbox with no internet, write the notebook paper, then present at the CLEF workshop. Teams do this over months, and 2026 put the training data in January and the paper in May. The Kaji note on <a href='https://vanipy.com/kaji/stylometry-and-pan/#how-to-take-part'>how to take part in PAN</a> has the route and the state of the 2027 edition, where ten tasks are listed and every date is still TBA.",
+        practice:
+          "Do the first four steps for one PAN task. Read its page and write down what it asks for and what a submission must contain. Register at CLEF and on TIRA when that edition opens, and note the date it opens for 2027, which is still TBA. Download the training data, since a past edition's data is public on its task page, and run the task's baseline unchanged on your own machine, recording the number it scores. Done means the baseline ran and you have its score, not that you entered the competition. After that, the season is a decision you make with the plan from the previous stage in hand.",
       },
     ],
   },
