@@ -2867,6 +2867,10 @@ window.SANGGUP_TRACKS = [
       { label: "picoCTF, now the CyLab Security Academy (Carnegie Mellon, free)", url: "https://picoctf.org/" },
       { label: "scikit-learn: precision, recall, F-measures, macro and micro averaging", url: "https://scikit-learn.org/stable/modules/model_evaluation.html" },
       { label: "An example PAN notebook paper (PAN 2026, Team ChatOnly)", url: "https://downloads.webis.de/pan/publications/papers/nagy_2026.pdf" },
+      { label: "TLX, TOKI's contest platform: rated contests and upsolving", url: "https://tlx.toki.id/" },
+      { label: "TLX contest archive, including the BNPC-HS mirrors open to everyone", url: "https://tlx.toki.id/contests" },
+      { label: "Judgels, TOKI's contest system: batch, interactive, output-only and subtask problems", url: "https://judgels.toki.id/" },
+      { label: "Jollybee, BINUS's competitive programming team (the scene, not a place to submit)", url: "https://socs.binus.ac.id/jollybee/" },
     ],
     stages: [
       {
@@ -3250,6 +3254,33 @@ window.SANGGUP_TRACKS = [
       {
         id: "cd42",
         kind: "practice",
+        title: "Upsolve a finished TLX contest",
+        lesson:
+          "TLX is TOKI's own contest platform, and its past contests stay open: a finished contest page says the contest is over and offers upsolving, so the problems are still there after the clock has gone. The archive is full of mirrors of Indonesian contests, including BNPC-HS, the Bina Nusantara Programming Contest for High School Students that BINUS runs inside BeeFest, and those mirrors are open to everyone, not only high school students. Upsolving is the habit that makes a contest teach anything, because the problems you could not solve are exactly the ones worth an hour the next day.",
+        practice:
+          "Open TLX's contest archive and pick a finished beginner-friendly mirror, such as a BNPC-HS qualification or final round. Attempt two problems you did not solve during any contest, and submit until both are accepted. Write one line per problem: what the statement wanted, what you tried, and what unlocked it. Done means two accepted submissions after the contest ended, and the two lines written. A TLX account is free.",
+      },
+      {
+        id: "cd43",
+        kind: "practice",
+        title: "Meet a problem type a batch judge cannot show you",
+        lesson:
+          "Judgels, TOKI's contest system, supports the problem types a plain judge does not: batch, interactive, output-only, and functional or grader problems, with and without subtasks. Each one asks something different. An interactive problem gives you a program to talk to, so input arrives as answers to your questions and the order matters. An output-only problem gives you the data and takes a file, so the work is analysis rather than code. Subtasks mean a partial solution scores, which changes how you spend your time.",
+        practice:
+          "On Judgels, find one output-only problem and one interactive problem, and get a score above zero on each. For the output-only one, write how you produced the answers. For the interactive one, write what the protocol was and the first thing that confused you about it. Done means both show a score above zero and both notes are written.",
+      },
+      {
+        id: "cd44",
+        kind: "practice",
+        title: "Take a rated TLX contest",
+        lesson:
+          "A rated contest is the real thing: a fixed window, a rating that moves, and ICPC scoring where a wrong submission costs a penalty, so guessing is expensive. The skill it trains is not the one you practise at home, because choosing which problem to attempt, and when to abandon one, decides more of the result than raw speed. TLX runs rated mirrors of Indonesian contests, including the ICPC Asia Jakarta regional, so the problems are the ones Indonesian teams actually faced.",
+        practice:
+          "Register for a rated TLX contest when the contests page shows one open, and sit the full window without pausing. Keep a log: the order you attempted problems, the time on each, every wrong submission and what you changed. Then write what you would do differently with the same problems. Done means the contest was sat in one sitting and the log names one decision you got wrong. If no rated contest is open, note the next date from the contests page, keep upsolving, and come back to this stage.",
+      },
+      {
+        id: "cd45",
+        kind: "practice",
         title: "Read the input and output format exactly",
         lesson:
           "Every competitive problem hides its real contract in two short blocks: the input format and the output format. The story around them is flavour, and the constraints line, n up to a hundred thousand, is part of the contract too, because it decides which approach can pass. Reading for those three things is the skill: the exact shape of the input, the exact shape of the output down to spacing and newlines, and the limits. A program that solves the right problem and prints the wrong shape scores zero, because the match against the expected output is literal.",
@@ -3257,7 +3288,7 @@ window.SANGGUP_TRACKS = [
           "Open one HackerRank challenge and copy only three blocks into a note: input format, output format, constraints. Rewrite each as a check you could run: a byte-exact sample input with its expected output including spaces and line breaks, and the largest input the constraints allow. Say in one line which approach the constraints rule out. Done means the note has the three blocks, the byte-exact sample and the ruled-out approach, and you have written no code yet.",
       },
       {
-        id: "cd43",
+        id: "cd46",
         kind: "practice",
         title: "Estimate the cost before you code",
         lesson:
@@ -3266,7 +3297,7 @@ window.SANGGUP_TRACKS = [
           "For the challenge you picked, write the input size and the number of operations your idea needs, as a function of n. Multiply out the worst case at the stated limit, compare it with a hundred million operations, and write whether it fits and in which language. Then name the structure you will use and why: array, hash map, heap, sorted list, two pointers. Done means the estimate is written before the code, and the verdict later either matches it or you can name the assumption that was wrong.",
       },
       {
-        id: "cd44",
+        id: "cd47",
         kind: "practice",
         title: "Get fluent in the standard library",
         lesson:
@@ -3275,7 +3306,7 @@ window.SANGGUP_TRACKS = [
           "Write six programs in your language, each ten lines or fewer: sort pairs by the second field, count occurrences into a map, test membership of ten thousand items in a set against the same test in a list, keep the five largest with a heap, split and rejoin a string on a delimiter, and parse integers from a line of text. Time the set against the list at that size. Done means all six run and the two timings are written down with the reason they differ.",
       },
       {
-        id: "cd45",
+        id: "cd48",
         kind: "practice",
         title: "Cover the edges before the hidden cases do",
         lesson:
@@ -3284,7 +3315,7 @@ window.SANGGUP_TRACKS = [
           "For your challenge, write six edge inputs and the output you expect from each, by hand, before running anything, including the largest input the constraints allow. Run them and mark which ones your solution already handles. Done means all six exist with expected outputs and every one has been run at least once.",
       },
       {
-        id: "cd46",
+        id: "cd49",
         kind: "practice",
         title: "Check your answer with a slow one",
         lesson:
@@ -3293,7 +3324,7 @@ window.SANGGUP_TRACKS = [
           "Write a brute force for your challenge that only has to work for n up to about eight, generate random small inputs, and compare its answers with your fast solution over a few hundred of them. When they differ, shrink the input until it is the smallest that still differs. Done means the comparison ran over at least a hundred random cases, and the failing input you kept, if any, is the smallest one.",
       },
       {
-        id: "cd47",
+        id: "cd50",
         kind: "practice",
         title: "Debug under a clock",
         lesson:
@@ -3302,7 +3333,7 @@ window.SANGGUP_TRACKS = [
           "Take a challenge you have not solved and give yourself forty minutes. Keep one line per submission: what you changed, the verdict, and what you concluded from it. When you are stuck, print the input you actually received rather than the one you assumed. Done means the log has at least three submissions and you can name the smallest input that failed, or the challenge is accepted.",
       },
       {
-        id: "cd48",
+        id: "cd51",
         kind: "practice",
         title: "Get an accepted submission on HackerRank",
         lesson:
@@ -3311,7 +3342,7 @@ window.SANGGUP_TRACKS = [
           "Pick one practice challenge at your level, Easy first, with the difficulty printed on the challenge page. Read the statement twice, write down the input, the output and the constraints, then solve it and press Submit. Done means Accepted: a Wrong Answer or a timeout is a rung you have not finished, so note the verdict, change one thing you can name, and submit again. One accepted challenge, not a pile of attempts.",
       },
       {
-        id: "cd49",
+        id: "cd52",
         kind: "practice",
         title: "Stay inside the labs, and know why",
         lesson:
@@ -3320,7 +3351,7 @@ window.SANGGUP_TRACKS = [
           "Read TryHackMe's acceptable use policy and the rules page of one other platform named in this path. Write four lines for yourself: what you are allowed to touch, what you are not, what you will do if you find a real vulnerability by accident, and who you would tell. Done means the four lines exist, with the policy's own wording quoted for the first two.",
       },
       {
-        id: "cd50",
+        id: "cd53",
         kind: "practice",
         title: "Walk the Bandit levels",
         lesson:
@@ -3329,7 +3360,7 @@ window.SANGGUP_TRACKS = [
           "Connect to level 0 and finish ten levels. Keep one line per level: the goal, the command that worked, and the thing that surprised you. Done means ten levels cleared with the next password found each time, and the notes written as you went rather than afterwards. You need an SSH client; macOS and Linux already have one.",
       },
       {
-        id: "cd51",
+        id: "cd54",
         kind: "practice",
         title: "Earn a belt on pwn.college",
         lesson:
@@ -3338,7 +3369,7 @@ window.SANGGUP_TRACKS = [
           "Start the dojo, finish the first module's challenges, and submit each flag in the page. Then write one paragraph on what the module changed about how you think a program runs. Done means the module's challenges are marked solved and the paragraph is written. Work in a terminal, against the dojo's own targets.",
       },
       {
-        id: "cd52",
+        id: "cd55",
         kind: "practice",
         title: "Work the PortSwigger labs",
         lesson:
@@ -3347,7 +3378,7 @@ window.SANGGUP_TRACKS = [
           "Pick one topic, read its page, and solve three of its apprentice-level labs. Keep one line per lab: the flaw in a sentence, the request you changed, and what the server should have done instead. Done means three labs marked solved and the three lines written. Most labs need only a browser; Burp Suite Community is free if you want the proxy.",
       },
       {
-        id: "cd53",
+        id: "cd56",
         kind: "practice",
         title: "Take a beginner flag on CyLab Security Academy",
         lesson:
@@ -3356,7 +3387,7 @@ window.SANGGUP_TRACKS = [
           "Register, open the beginner material, and solve three challenges in different categories, for example one forensics, one cryptography and one web. Write the flag and one line on the method for each. Done means three flags accepted by the platform and the three lines written, against their own challenge targets only.",
       },
       {
-        id: "cd54",
+        id: "cd57",
         kind: "practice",
         title: "Know what a request actually is",
         lesson:
@@ -3365,7 +3396,7 @@ window.SANGGUP_TRACKS = [
           "On a machine you own or a lab that gives you one, make one request by hand: open a connection to a host and port, send a request line and a Host header, then read the reply. Write down the four parts you had to get right: the request line, the headers, the blank line, and the body. Then run curl -v against the same address and match its output to what you wrote. Done means your hand-made request got an answer and you can point at each part of it.",
       },
       {
-        id: "cd55",
+        id: "cd58",
         kind: "practice",
         title: "Find your way around Linux",
         lesson:
@@ -3374,7 +3405,7 @@ window.SANGGUP_TRACKS = [
           "On a lab machine or your own, do a walk: print the working directory and list it including hidden files, print your user and groups, find files owned by another user that you can read, search a directory tree for a word, and explain a permission string such as -rwsr-xr-x out loud. Done means all five were done and you can say what that s allows.",
       },
       {
-        id: "cd56",
+        id: "cd59",
         kind: "practice",
         title: "Enumerate before you exploit",
         lesson:
@@ -3383,7 +3414,7 @@ window.SANGGUP_TRACKS = [
           "Against a lab target only, scan the ports, read the banner of each open service, and write a table: port, service, version, and the one thing that version makes you want to check. Then take the oldest version in the table and say what you would look up about it. Done means the table exists and names a version you read rather than guessed.",
       },
       {
-        id: "cd57",
+        id: "cd60",
         kind: "practice",
         title: "Encode, decode, and know the difference",
         lesson:
@@ -3392,7 +3423,7 @@ window.SANGGUP_TRACKS = [
           "Take five strings, from a lab or invented: base64, hex, rot13, a hash, and one encrypted blob. Identify each, decode the reversible ones, and write one line per string saying what it is and what it does not protect. Done means all five are identified and the hash is marked as one you would attack by guessing, not by decoding.",
       },
       {
-        id: "cd58",
+        id: "cd61",
         kind: "practice",
         title: "Read a web page as a program sees it",
         lesson:
@@ -3401,7 +3432,7 @@ window.SANGGUP_TRACKS = [
           "On a lab's web target, submit a form once with the browser's developer tools open and write down the request: method, path, every parameter and cookie, and the response code. Then change one parameter by hand, send it again, and record what changed in the response. Done means both requests are written down and you have one sentence on what the server validated and what it did not.",
       },
       {
-        id: "cd59",
+        id: "cd62",
         kind: "practice",
         title: "Write a write-up that teaches without spoiling",
         lesson:
@@ -3410,7 +3441,7 @@ window.SANGGUP_TRACKS = [
           "Write a write-up for the room you have just finished: what it asked, what you tried first, what failed and why, what worked, and what you would do differently, with no flags or passwords in it. Put the reasoning before the command in each section. Then read it as someone who has not done the room and mark the one place where you accidentally gave the answer away. Done means the note exists, the flags are absent, and the marked place is rewritten.",
       },
       {
-        id: "cd60",
+        id: "cd63",
         kind: "practice",
         title: "Finish a TryHackMe room and publish the write-up",
         lesson:
@@ -3419,7 +3450,7 @@ window.SANGGUP_TRACKS = [
           "Finish one beginner room, all tasks, every flag found. Then publish the write-up from the previous stage where people can read it, your own blog or a site like dev.to, and send the link to the room if its page asks for that. Done means the room is complete and the write-up is public, not drafted. This stage needs a TryHackMe account; Sanggup keeps nothing from it.",
       },
       {
-        id: "cd61",
+        id: "cd64",
         kind: "practice",
         title: "Read a task page like an organiser wrote it",
         lesson:
@@ -3428,7 +3459,7 @@ window.SANGGUP_TRACKS = [
           "Open one PAN task page, a 2026 one because those are complete, and fill five headings: what goes in, what comes out, the metric and how it is computed, what a valid submission is, and what is not scored. Then mark the two sentences you had to read twice and write what you assumed. Done means the five lists come from the page alone, with the assumptions written down, and no code yet.",
       },
       {
-        id: "cd62",
+        id: "cd65",
         kind: "practice",
         title: "Compute a metric by hand, then find the baseline",
         lesson:
@@ -3437,7 +3468,7 @@ window.SANGGUP_TRACKS = [
           "Write ten predictions and ten labels for a two-class problem, build the four counts, and compute precision, recall and F1 by hand. Then compute the macro and micro versions across both classes and say in one line why they differ. Open a published PAN results table and identify the baseline row and the winning row, and write what the gap between them is. Done means both numbers check out by hand and you can point at the baseline.",
       },
       {
-        id: "cd63",
+        id: "cd66",
         kind: "practice",
         title: "Handle data you are allowed to use, and only that",
         lesson:
@@ -3446,7 +3477,7 @@ window.SANGGUP_TRACKS = [
           "Take one small public dataset with a licence you can read. Write four rules: what counts as train, dev and test here, what you must never do with the test part, what the class balance is, and what the licence lets you publish, the data, the model, or neither. Then, in a throwaway copy, score yourself the wrong way by training and testing on the same rows, note how much better it looks, and delete the copy. Done means the four rules are written with the licence quoted, and the wrong-scored copy is gone.",
       },
       {
-        id: "cd64",
+        id: "cd67",
         kind: "practice",
         title: "Make it run twice with the same numbers",
         lesson:
@@ -3455,7 +3486,7 @@ window.SANGGUP_TRACKS = [
           "Take a small script that prints a number, a score, a count, or a hash of its own output. Pin the seed and the versions, then package it to run offline: a Dockerfile if you have Docker, otherwise a directory with a lockfile and a run script. Run it on your machine, then on a second machine or a fresh directory, and compare the numbers exactly. Done means the second run matches and you can name the three things you had to pin.",
       },
       {
-        id: "cd65",
+        id: "cd68",
         kind: "practice",
         title: "Keep an experiment log you can defend in May",
         lesson:
@@ -3464,7 +3495,7 @@ window.SANGGUP_TRACKS = [
           "Start a log for the work you have done in this path so far: the accepted challenge, the room, the baseline, whichever you have run. Use six columns, date, what changed, data, seed, metric, result, and add every run for the next week including the failed ones. Mark one line you would have forgotten without the log. Done means the log exists with at least five lines and one of them records a failure and what you learned from it.",
       },
       {
-        id: "cd66",
+        id: "cd69",
         kind: "practice",
         title: "Read a short paper, then write one page",
         lesson:
@@ -3473,7 +3504,7 @@ window.SANGGUP_TRACKS = [
           "Read one published PAN notebook paper and map its sections onto the five headings from the task-page stage. Then write one page about an experiment of your own, using that shape: what you tried, what you measured, a results table with at least two rows, and two error examples taken from your own output. Done means the page has all four parts, the errors are real examples rather than guesses, and it is one page.",
       },
       {
-        id: "cd67",
+        id: "cd70",
         kind: "practice",
         title: "Work a deadline with one other person",
         lesson:
@@ -3482,7 +3513,7 @@ window.SANGGUP_TRACKS = [
           "For the PAN task you picked, write a one-page plan for a team of two: who owns the system, who owns the paper and the log, the freeze date, what goes in the paper if a result lands after it, and where the log lives so both of you can read it. Done means the plan exists, names a freeze date at least a week before the submission, and states the fallback in one sentence.",
       },
       {
-        id: "cd68",
+        id: "cd71",
         kind: "practice",
         title: "Enter PAN for real, at the size it really is",
         lesson:
