@@ -312,6 +312,7 @@ window.SANGGUP_TRACKS = [
       { label: "James Clear: Atomic Habits summary", url: "https://jamesclear.com/atomic-habits-summary" },
       { label: "James Clear: How to start new habits that stick", url: "https://jamesclear.com/three-steps-habit-change" },      { label: "Getting Things Done: the method", url: "https://gettingthingsdone.com/what-is-gtd/" },
       { label: "Building a Second Brain", url: "https://www.buildingasecondbrain.com/" },
+      { label: "AI Safety for Fleshy Humans: a whirlwind tour (Nicky Case with Hack Club)", url: "https://aisafety.dance/" },
       { label: "Wikipedia: Zettelkasten", url: "https://en.wikipedia.org/wiki/Zettelkasten" },
       { label: "Wikipedia: Spaced repetition", url: "https://en.wikipedia.org/wiki/Spaced_repetition" },
       { label: "Wikipedia: Method of loci", url: "https://en.wikipedia.org/wiki/Method_of_loci" },
@@ -416,9 +417,9 @@ window.SANGGUP_TRACKS = [
         kind: "practice",
         title: "Remember with spaced repetition",
         lesson:
-          "Spaced repetition means reviewing information at increasing intervals, just before you would forget it, which beats cramming for long-term memory. Flashcards are the classic tool: a question on one side, an answer on the other, reviewed on a schedule. Paper cards and a box work as well as any app.",
+          "Spaced repetition means reviewing information at increasing intervals, just before you would forget it, which beats cramming for long-term memory. Flashcards are the classic tool: a prompt on one side, a short answer on the other, reviewed on a schedule. The mechanic is the same in paper or software: a deck per topic, cards added as you meet them, and a review queue that shows only what is due. AI Safety for Fleshy Humans is a worked example, since each of its parts ends with optional flashcards in the page and a downloadable Anki deck, and its author points out that the in-page flashcard app is third party while Anki is the open-source alternative you can keep. Paper cards and a box do the same job.",
         practice:
-          "Make five paper flashcards for something you want to remember, real or fictional: a question or prompt on the front, a short answer on the back. Review them today, then plan reviews for tomorrow, three days, and a week, and note which cards were hardest.",
+          "Make five paper flashcards for something you want to remember, real or fictional: a prompt on the front, a short answer on the back. Review them today, then plan reviews for tomorrow, three days, and a week, and note which cards were hardest. Finish by writing where your deck would live, paper, Anki, or another app, and one reason for that choice.",
       },
       {
         id: "h9",
@@ -467,6 +468,15 @@ window.SANGGUP_TRACKS = [
           "Attention is easier to change when you can see it. A three-day log is enough: for each day write the block you planned, what actually interrupted it, and one number for how you felt at midday. Numbers beat adjectives, and three days is short enough that you finish it. The same three days can carry a sleep and energy check, which is why the two are worth doing together: one log, two columns, one change.",
         practice:
           "Keep a three-day log with three columns: the block you planned, what interrupted it, and your energy at midday from one to five. At the end, write one change you would make to the block and one to the day.",
+      },
+      {
+        id: "h14",
+        kind: "practice",
+        title: "Tour AI safety with flashcards, not vibes",
+        lesson:
+          "AI Safety for Fleshy Humans is a three-part tour by Nicky Case with teenagers at Hack Club, published across May 2024, August 2024 and December 2025, and it is friendly and slightly opinionated on purpose. Two distinctions it keeps apart are the ones most arguments merge: logic against intuition inside the machine, and risk from the AI against risk from people using it. Part two lays out seven sub-problems, from goal mis-specification and instrumental convergence to interpretability, robustness, algorithmic bias, goal mis-generalisation, and the question of what humane values are. Every part also carries optional spaced-repetition flashcards and an Anki deck, with the author noting that the in-page flashcard app is third party and Anki is the open-source alternative.",
+        practice:
+          "Read part one and part two, and after each write the seven sub-problems from memory before checking. Then take one sub-problem you did not believe at first and write what evidence would change your mind. Use the flashcards if they help: the point is recall, not reading twice. Done means both parts read, the seven written from memory with the gaps marked, and that one belief written down. The project's repository states no standard licence, so this stage links to the site and copies none of its text.",
       },
     ],
   },
