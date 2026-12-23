@@ -128,7 +128,7 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Cook a full meal, rice plus a vegetable dish plus a protein, for at least one other person. Instructor or mentor sign-off required.",
         tools: [
-          { label: "masak: nasi, ayam kecap and sayur bayam", url: "https://vanipy.com/masak/nasi-ayam-sayur/", note: "a whole plate in three threads: rice, chicken in kecap and spinach, all landing at the same time" },
+          { label: "masak: ayam kecap, sayur bayam and rice", url: "https://vanipy.com/masak/ayam-kecap-sayur-bayam/", note: "a whole plate in three threads: chicken in kecap, spinach and rice, all landing at the same time" },
         ],
         toolsNote:
           "The plate is one worked example of this milestone, not the only one: any staple, protein and vegetable you can land together counts.",
