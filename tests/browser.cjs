@@ -94,6 +94,28 @@ async function openTile(page,name){
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
  { const n = await page.locator('.stage-card.done').count(); console.log('DBG home done', n, 'hash', await page.evaluate(() => location.hash), 'title', await page.locator('#path-title').innerText().catch(() => 'none')); assert.ok(n>=8); }
+ // every stage has its own address, and the path carries the index of them
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^3D modelling,/);
+ {
+  const cards=await page.locator('.stage-card').count();
+  assert.equal(await page.locator('#path-index li').count(),cards);
+  assert.match(await page.locator('#path-index-title').innerText(),new RegExp('Stages in this path \\(\\d+\\)'));
+  assert.equal(await page.locator('#path-index a').first().getAttribute('href'),'#modelling/dm1');
+  await page.locator('#path-index a').nth(2).click();
+  await page.waitForTimeout(250);
+  assert.equal(new URL(page.url()).hash,'#modelling/dm3');
+  assert.ok(await page.locator('#stage-dm3').evaluate(el=>el.classList.contains('jump-target')));
+  // a cold load of a stage address opens the path on that stage
+  await page.goto(url+'#modelling/dm9');
+  await page.waitForTimeout(400);
+  assert.match(await page.locator('#path-title').innerText(),/3D modelling/);
+  assert.equal(await page.locator('#stage-dm9').count(),1);
+  assert.ok(await page.locator('#stage-dm9').evaluate(el=>el.classList.contains('jump-target')));
+  // the stage card carries the same address
+  assert.equal(await page.locator('#stage-dm9 .stage-permalink').getAttribute('href'),'#modelling/dm9');
+ }
  // sub-skills: the slides run their own order, so they open while the talk milestone is pending
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
