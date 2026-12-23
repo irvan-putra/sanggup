@@ -12,6 +12,7 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 23 December 2026: <https://aiuc-1.com> - AIUC-1: the technical standard for agents. Used in `data.js`.
 - 22 December 2026: <https://youtube.com/shorts/OYGgnQDBm8U> - Play Conveyor, "We Built Infinite Storage - Part 42": printing a clear window on glossy tape with wider layer lines. Used in `data.js`.
 - 21 December 2026: `tryhackme.com/path/outline/cybersecurity101` - TryHackMe cybersecurity 101 path. Could not be checked on 21 Dec 2026. Used in `data.js`.
 - 25 November 2026: <https://github.com/startup-class/setup> - Startup-class/setup on GitHub. Used in `data.js`.

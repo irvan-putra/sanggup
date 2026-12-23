@@ -16,7 +16,7 @@ The roadmap is [ROADMAP.md](ROADMAP.md): one line per item, each pointing at its
 ## What this is
 
 A prototype (0.2.1) with working paths and two roles, on a 5x5 grid of
-25 paths and 369 stages. The paths are joined into a net: a stage that is the
+25 paths and 382 stages. The paths are joined into a net: a stage that is the
 same act in two paths is one step, so one tick counts in all of them, and the
 map draws the 22 shared steps as the joints between the paths. The paths are Cooking (five stages, with practical milestones),
 Cleaning & tidying (including KonMari and other approaches), Decisions and
@@ -37,7 +37,8 @@ stages are logged, and a line saying where you are. It is reachable from the
 Map button in the top menu. Paths can also carry **sub-skills**: stages tagged
 `talk` and `slides` form two runs inside one path, each unlocking in its own
 order, which is how the merged speaking and presentation path works, and
-Security carries `personal security` and `cyber security` the same way.
+Security carries `personal security`, `cyber security` and `agent security`
+the same way.
 
 The roles:
 

@@ -693,7 +693,7 @@ function renderPath(track) {
       ? subs.length +
         (subs.length === 1 ? " sub-skill: " : " sub-skills: ") +
         subs.map((x) => x.name + " (" + x.count + " stages)").join(", ") +
-        ". Each runs its own order, so you can do either one first."
+        ". Each runs its own order, so you can do any of them first."
       : "";
   }
   $("path-note").textContent = track.note || "";
