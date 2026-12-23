@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -80,7 +82,7 @@ val fetchRobolectricAndroidAll = tasks.register("fetchRobolectricAndroidAll") {
         target.parentFile.mkdirs()
         val url = "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/" +
             "$robolectricSdk/android-all-instrumented-$robolectricSdk.jar"
-        java.net.URI(url).toURL().openStream().use { input ->
+        URI(url).toURL().openStream().use { input ->
             target.outputStream().use { output -> input.copyTo(output) }
         }
     }
