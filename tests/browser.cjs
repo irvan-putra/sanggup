@@ -26,7 +26,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.track-card:disabled').count(),0);
  assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  await page.getByRole('button',{name:/^Cooking,/}).click();
- assert.equal(await page.locator('.stage-card.locked').count(),6);
+ assert.equal(await page.locator('.stage-card.locked').count(),7);
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
@@ -42,7 +42,7 @@ async function openTile(page,name){
  await page.getByRole('button',{name:'Ask for more practice'}).click();
  await page.getByRole('button',{name:"I'm learning"}).click();
  assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
- assert.equal(await page.locator('.stage-card.locked').count(),4);
+ assert.equal(await page.locator('.stage-card.locked').count(),5);
  await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
  await page.getByRole('button',{name:"I'm teaching"}).click();
  await page.locator('.request-row').click();
@@ -58,16 +58,17 @@ async function openTile(page,name){
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.getByRole('button',{name:'I did it',exact:true}).click();
+ await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
  await page.getByRole('button',{name:"I'm teaching"}).click();
  await page.locator('.request-row').click();
  await page.getByRole('button',{name:'Sign off',exact:true}).click();
  await page.getByRole('button',{name:"I'm learning"}).click();
- assert.equal(await page.locator('.stage-card.done').count(),7);
- assert.equal(await page.locator('#archive-list .archive-row').count(),7);
+ assert.equal(await page.locator('.stage-card.done').count(),8);
+ assert.equal(await page.locator('#archive-list .archive-row').count(),8);
  await page.reload();
  assert.match(await page.locator('#path-title').innerText(),/Cooking/);
- assert.equal(await page.locator('.stage-card.done').count(),7);
+ assert.equal(await page.locator('.stage-card.done').count(),8);
  await page.locator('#back-to-tracks').click();
  // new tracks: every one has notes and sources, practice stages complete in order, state survives reload
  for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security and cyber security,/,35,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^3D modelling,/,9,/not a professional CAD/]]) {
@@ -780,7 +781,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  const cookingTile = page.locator('.map-node-net[aria-label^="Cooking:"]');
  assert.equal(await cookingTile.count(),1);
  assert.match(await cookingTile.innerText(),/Cooking/);
- assert.match(await cookingTile.innerText(),/0\/7/);
+ assert.match(await cookingTile.innerText(),/0\/8/);
  assert.equal(await page.locator('#map-nodes').count(),0);
  // a joint lists the paths that share the step, and each row opens its path
  await page.locator('.map-joint').first().click();
@@ -795,9 +796,9 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.getByRole('button',{name:'I did it',exact:true}).click();
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
- assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/7/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/8/);
  assert.equal(await page.locator('.map-node-net.started').count(),1);
- assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').getAttribute('aria-label'),/1 of 7 stages done/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').getAttribute('aria-label'),/1 of 8 stages done/);
  for(const width of [320,390,1280]){
  await page.setViewportSize({width,height:900});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

@@ -68,6 +68,21 @@ window.SANGGUP_TRACKS = [
           "Plan a week of dinners for one, real or on paper: pick four simple meals you can already make, note which ingredients repeat, and choose one batch-cook meal to prep ahead for two days. Write how you will store and reheat that batch safely. Then write your shopping list from the plan, grouped by how soon each item spoils.",
       },
       {
+        id: "c8",
+        kind: "practice",
+        title: "Cool, store and reheat leftovers",
+        lesson:
+          "Leftovers are a clock and a temperature, not a feeling. Bacteria grow rapidly between 40°F and 140°F, so cooked food goes into the refrigerator within 2 hours of cooking, or within 1 hour if the room is above 90°F, and reheated food has to reach 165°F. Cooling is the step people skip: a full pot of soup sits warm in the middle for hours, while the same soup split into shallow containers cools quickly. Stored cold, it keeps 3 to 4 days in the refrigerator or 3 to 4 months in the freezer, and sauces, soups and gravies are reheated to a rolling boil.",
+        practice:
+          "Cook a batch that leaves leftovers, and do this one timed, with a food thermometer, because every number here is an internal temperature rather than a time. Inside 2 hours of cooking, divide the food into shallow containers, cover them, write the date on each, and refrigerate. Then reheat one portion and keep the thermometer in it until it reads 165°F, checking a second spot as well, and write down the two readings, where you measured, and the date on the container. Anything that sat out longer than 2 hours, or 1 hour above 90°F, is thrown away instead of refrigerated.",
+        tools: [
+          { label: "masak: leftovers, cooling and reheating", url: "https://vanipy.com/masak/leftovers/", note: "the same rules as a reference page beside the recipes: 40°F to 140°F, 2 hours, 3 to 4 days, 165°F" },
+          { label: "USDA FSIS: Leftovers and food safety", url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety", note: "the source both pages follow; its numbers are Fahrenheit, as written here" },
+        ],
+        toolsNote:
+          "A cheap probe thermometer is the tool this stage is about. Without one the exercise is a guess, so buy or borrow one first.",
+      },
+      {
         id: "c5",
         kind: "milestone",
         title: "Milestone: cook a full meal",
