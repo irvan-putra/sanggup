@@ -30,8 +30,8 @@ jobs:
       - name: Cache the Robolectric Android runtime
         uses: actions/cache@v4
         with:
-          path: android/.robolectric-deps
-          key: robolectric-android-all-14-robolectric-10818077-i7
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-m2-v1
       - name: Unit tests and debug APK
         working-directory: android
         run: gradle --no-daemon testDebugUnitTest assembleDebug

@@ -1,5 +1,3 @@
-import java.net.URI
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -63,35 +61,6 @@ val copyWeb = tasks.register<Copy>("copyWeb") {
 }
 tasks.matching { (it.name.endsWith("Assets") && it.name.startsWith("merge")) || it.name.contains("Lint") || it.name.startsWith("lint") }.configureEach {
     dependsOn(copyWeb)
-}
-
-// ---- Robolectric's Android runtime jar ------------------------------------------------
-// Robolectric downloads the Android runtime it runs against at test time, into ~/.m2, which no
-// CI cache covers. A hiccup at Maven Central then reads as twenty-six failing tests before a
-// single assertion runs (sanggup#38). So the jar is fetched here, once, and the tests run
-// offline against that copy: a failed fetch fails this one task, not every test.
-val robolectricSdk = "14-robolectric-10818077-i7" // the jar for targetSdk = 34, Robolectric 4.14.1
-val robolectricDeps = rootProject.layout.projectDirectory.dir(".robolectric-deps")
-
-val fetchRobolectricAndroidAll = tasks.register("fetchRobolectricAndroidAll") {
-    val jar = robolectricDeps.file("android-all-instrumented-$robolectricSdk.jar")
-    outputs.file(jar)
-    doLast {
-        val target = jar.asFile
-        if (target.isFile && target.length() > 0L) return@doLast
-        target.parentFile.mkdirs()
-        val url = "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/" +
-            "$robolectricSdk/android-all-instrumented-$robolectricSdk.jar"
-        URI(url).toURL().openStream().use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
-        }
-    }
-}
-
-tasks.withType<Test>().configureEach {
-    dependsOn(fetchRobolectricAndroidAll)
-    systemProperty("robolectric.offline", "true")
-    systemProperty("robolectric.dependency.dir", robolectricDeps.asFile.absolutePath)
 }
 
 dependencies {
