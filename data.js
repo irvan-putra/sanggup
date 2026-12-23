@@ -4161,6 +4161,9 @@ window.SANGGUP_TRACKS = [
       { label: "NIOSH: Safe 3D printing is for everyone, everywhere", url: "https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html" },
       { label: "Play Conveyor: We Built Infinite Storage, Part 42 (a clear window, 7 Oct 2026)", url: "https://youtube.com/shorts/OYGgnQDBm8U" },
       { label: "Kaji: a clear 3D print, the two changes and what the video does not settle", url: "https://vanipy.com/kaji/clear-3d-prints/" },
+      { label: "3Dnatives: Can your 3D printer weave? (FilaLoom, 22 Dec 2026)", url: "https://youtube.com/shorts/XxDK7_KU3Nc" },
+      { label: "Kaji: FilaLoom, the parked tool and the printed anchors", url: "https://vanipy.com/kaji/filaloom/" },
+      { label: "GitHub: johaas-ams/FilaLoom (STLs, assembly guide, Grasshopper scripts)", url: "https://github.com/johaas-ams/FilaLoom" },
     ],
     stages: [
       {
@@ -4223,6 +4226,21 @@ window.SANGGUP_TRACKS = [
         tools: [
           { label: "Kaji: a clear 3D print", url: "https://vanipy.com/kaji/clear-3d-prints/", note: "web, read: the two changes, why the plate matters, and what the video leaves out" },
         ],
+      },
+      {
+        id: "dm10",
+        kind: "practice",
+        title: "Anchor yarn inside a print",
+        lesson:
+          "A printer can hold yarn, not only plastic. FilaLoom, a tool-changing add-on from Delft University of Technology, parks a yarn depositor at the edge of the bed, picks it up, drags yarn from anchor to anchor and parks it again, all with the printer's own moves and no extra motor or electronics. The part that makes it work is smaller than the machine: anchors, stubby printed pillars with a crease or a hook, taller than the yarn is thick, with a crease about half its diameter. The yarn sits in the crease and the next layers print over it, so the yarn is held by geometry rather than glue. The makers' files are public under CC BY-NC 4.0 and modelled for a Bambu Lab A1: STLs, an assembly guide, five Grasshopper scripts and the paper preprint. The reading is <a href='https://vanipy.com/kaji/filaloom/'>the Kaji note</a>.",
+        practice:
+          "Design and print a small anchor panel, then lace it by hand. Model a flat panel about 80 x 60 mm with two rows of anchor posts, 5 mm tall and about 10 mm apart, each with a crease at half its height; measure your yarn first and make the crease about half its diameter. Print it in PLA or PETG with a brim. Lace one length of yarn zigzag from post to post, tie off both ends and pull firmly: note which posts held and which let the yarn slip. Then change one thing, a deeper crease, taller posts or wider spacing, print it again and compare. Done means two printed panels, a yarn run that stays put under a firm pull on the better one, and two sentences on what the change did.",
+        tools: [
+          { label: "Kaji: FilaLoom, the parked tool and the printed anchors", url: "https://vanipy.com/kaji/filaloom/", note: "web, read: what the short shows, the paper's numbers, and what the build assumes" },
+          { label: "johaas-ams/FilaLoom on GitHub", url: "https://github.com/johaas-ams/FilaLoom", note: "optional: STLs, the assembly guide and the Grasshopper scripts for the full tool changer, CC BY-NC 4.0, modelled for a Bambu Lab A1" },
+        ],
+        toolsNote:
+          "Any FDM printer and a soft cotton yarn are enough for this stage. The tool changer is the optional part, and it needs a Bambu Lab A1, PETG plus a needle, a compression spring and magnets.",
       },
       {
         id: "j5",

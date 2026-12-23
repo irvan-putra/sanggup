@@ -1,6 +1,6 @@
 window.SANGGUP_LANDSCAPE_EDGES = {
  "generatedFrom": "landscape.js + label boxes measured in the browser",
- "inputHash": "5e346ce5b1412b02e601fc1da49783aaa7ece0e63c915ddee9506fea9dcc52bc",
+ "inputHash": "7f96c16a0ebe660f1740e1a0457a6f4e6cf85c5703db2c3fca3e0afbf666952d",
  "ring": 21,
  "wireClear": 12,
  "dotsMoved": [],
@@ -152,9 +152,9 @@ window.SANGGUP_LANDSCAPE_EDGES = {
    "h": 26.5
   },
   "3D": {
-   "x": 79.8,
+   "x": 80.2,
    "y": 489,
-   "w": 20.3,
+   "w": 19.5,
    "h": 26.5
   }
  },
