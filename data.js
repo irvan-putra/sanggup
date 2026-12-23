@@ -4275,6 +4275,21 @@ window.SANGGUP_TRACKS = [
           "A printer and a strap or a rubber band are enough for this stage. The motor, the driver and the potentiometers are optional, and at his prices they come to about $5 for one finger.",
       },
       {
+        id: "dm12",
+        kind: "practice",
+        title: "Drive the linkage with a motor",
+        lesson:
+          "The print-and-fit stage proves that locking one distance stops a finger. This stage is what turns that into force feedback: a motor that holds the linkage and can push and pull it. The parts are an N20 geared motor at $3.83, a DRV8833 driver at $1.32 that runs two fingers, two potentiometers at 23 cents each to read the angle, and the linkage already printed, which is his $5.28 for one finger with cables. The board is the part that total leaves out: an ESP32-C3 was Rp49,500 in Jakarta on 19 December 2026 when we costed a glove, and one board covers five fingers. Two limits are worth knowing before building it. The force is small: the N20's datasheet gives 48.9 N mm of stall torque at 6 V, which at a 10 mm lever is about 4.9 N, roughly half a kilogram at the fingertip, and that is arithmetic on a guessed lever because the video gives no lever length. And it cannot feel: there is no force sensor anywhere in the rig, so the motor is told to push and nothing measures what the finger meets. A wall feels like a wall because the finger stops, not because the rig knows how hard it presses, and pressing harder on something solid does not make the motor push harder. The reading is <a href='https://vanipy.com/kaji/force-feedback-glove-finger/'>the Kaji note</a>.",
+        practice:
+          "Wire the motor and drive it from the board, then prove what it can do. Print a housing for the N20 and the DRV8833, wire the driver between the board and the motor, and connect both potentiometers to the board. Write the smallest loop that reads them and sets the motor either to hold the linkage where it is or to push it one way or the other on a key. Then run three tests and write down what each did: with the hold on, try to close the finger with your other hand; with the push on, watch the fingertip move without your hand moving it; and at the lowest push setting, close the finger anyway, which the hand should win. Add one sentence on what happens when you press the fingertip against something solid, and why the rig cannot tell. Done means the motor holds and moves the finger on command, all three tests are written down, and the one thing that went wrong, motor direction, a potentiometer reading backwards or a jitter at the hold, is named with what fixed it.",
+        tools: [
+          { label: "Kaji: a force-feedback glove finger for $5.28", url: "https://vanipy.com/kaji/force-feedback-glove-finger/", note: "web, read: the cost table part by part, the force arithmetic and what the number leaves out" },
+          { label: "MinikPide: Feeling an Object That Doesn't Exist ($5 VR Glove)", url: "https://youtu.be/eax7zgx3JAM", note: "video, 5:34: the motor and driver in their housing, and the demos it drives" },
+        ],
+        toolsNote:
+          "An ESP32 board, an N20 geared motor, a DRV8833 driver, two potentiometers and a 6 V supply are the parts. The driver and the motor leads need soldering; the rest works on a breadboard.",
+      },
+      {
         id: "j5",
         kind: "practice",
         title: "Understand 3D printing",
