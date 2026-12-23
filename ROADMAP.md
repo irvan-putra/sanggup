@@ -22,8 +22,10 @@ research numbers live there rather than here.
 - Tapping a dot floats its step card beside it: the step, and each place with its
   description and progress.
 - A nearest-three list measured from the paths the learner has ticked.
-- Every view has an address (`#map`, `#teach`, `#<skill>`), so back returns to
-  where you came from and links open the right view.
+- Every view has an address (`#map`, `#teach`, `#<skill>`), and every stage has
+  its own (`#<skill>/<stage>`), so back returns to where you came from, links
+  open the right view or stage, and each path lists its stages as an index of
+  those addresses.
 - Shared plan links and a community starter kit page.
 
 ## What is open

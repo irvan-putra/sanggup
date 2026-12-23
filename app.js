@@ -728,6 +728,30 @@ function renderPath(track) {
   }
   $("path-sources-wrap").hidden = !(track.sources && track.sources.length);
 
+  // Every stage has its own address, #<skill>/<stage>, so a link can point at
+  // the one step it is about instead of the top of the path. The index is that
+  // list of addresses on the page; each stage card carries its own as well.
+  const idxWrap = $("path-index-wrap");
+  const idxList = $("path-index");
+  if (idxWrap && idxList) {
+    idxWrap.hidden = !track.stages.length;
+    const idxTitle = $("path-index-title");
+    if (idxTitle) {
+      idxTitle.textContent =
+        "Stages in this path (" + track.stages.length + ")";
+    }
+    idxList.innerHTML = "";
+    track.stages.forEach((stage) => {
+      const li = document.createElement("li");
+      li.className = "index-" + stageState(track, stage);
+      const a = document.createElement("a");
+      a.href = "#" + track.id + "/" + stage.id;
+      a.textContent = stage.title;
+      li.appendChild(a);
+      idxList.appendChild(li);
+    });
+  }
+
   const list = $("stage-list");
   list.innerHTML = "";
 
@@ -743,7 +767,10 @@ function renderPath(track) {
       : "";
     let html =
       `<header><span class="stage-num">${i + 1}</span>` +
-      `<h3>${stage.title}</h3><span class="kind">${kindLabel}</span>${subLabel}</header>` +
+      `<h3>${stage.title}</h3><span class="kind">${kindLabel}</span>${subLabel}` +
+      `<a class="stage-permalink" href="#${track.id}/${stage.id}" ` +
+      `title="Link to this stage" aria-label="Link to stage ${i + 1}">#</a>` +
+      `</header>` +
       `<p>${stage.lesson}</p>`;
 
     if (stage.kind === "practice") {

@@ -237,6 +237,28 @@ footer {
   border-left: 3px solid var(--accent);
   font-size: 0.92rem;
 }
+.path-index {
+  margin: 0 0 1.2rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.path-index h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.path-index ol { margin: 0; padding-left: 1.5rem; }
+.path-index li { margin: 0.1rem 0; }
+.path-index a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.path-index a:hover { border-bottom-color: var(--accent); }
+.path-index .index-done a { color: var(--muted); }
+.path-index .index-locked a { color: var(--muted); }
+.stage-permalink {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0 0.15rem;
+}
+.stage-permalink:hover { color: var(--accent); }
 .sources { margin: 1rem 0; font-size: 0.92rem; }
 .sources summary { cursor: pointer; }
 .sources a { overflow-wrap: anywhere; }
