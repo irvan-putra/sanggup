@@ -70,7 +70,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.stage-card.done').count(),7);
  await page.locator('#back-to-tracks').click();
  // new tracks: every one has notes and sources, practice stages complete in order, state survives reload
- for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security and cyber security,/,20,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^3D modelling,/,9,/not a professional CAD/]]) {
+ for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security and cyber security,/,35,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^3D modelling,/,9,/not a professional CAD/]]) {
   await page.goto(url);
   await openTile(page,name);
   assert.match(await page.locator('#path-note').innerText(),noteRe);
@@ -120,6 +120,14 @@ async function openTile(page,name){
  { const line = await page.locator('#stage-cy1 .tools-line').innerText();
    assert.match(line,/Any equivalent tool does the job/);
    assert.ok(!/pen and paper/.test(line),'a lab stage must not claim it works on paper'); }
+ // the agent security run is a third run of its own: it opens with cyber and personal
+ // untouched, and its first stage links the Kaji reading on AIUC-1
+ assert.match(await page.locator('#path-subs').innerText(),/3 sub-skills: cyber security \(13 stages\), personal security \(9 stages\), agent security \(13 stages\)/);
+ assert.equal(await page.locator('#stage-as1 button[data-act=finish]').count(),1);
+ assert.equal(await page.locator('#stage-as2 button[data-act=finish]').count(),0);
+ assert.match(await page.locator('#stage-as2').innerText(),/Finish the earlier agent security steps/);
+ assert.equal(await page.locator('#stage-as1 a[href="https://vanipy.com/kaji/aiuc-1/#gap-agent"]').count(),1);
+ assert.match(await page.locator('#stage-as13 .kind').innerText(),/practical milestone/i);
  // direct skill links: fresh load on #branding opens that path, back returns to grid, tile click sets hash, unknown hash falls back to grid
  await page.goto(url+'/#branding');
  assert.match(await page.locator('#path-title').innerText(),/Branding and creator/);

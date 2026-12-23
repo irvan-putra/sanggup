@@ -835,7 +835,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Protect yourself, then learn the craft",
     status: "prototype",
     note:
-      "Two runs in one path, and you can start either one. Personal security is defensive basics only, and no single lock, alarm or app guarantees protection: visible protection discourages opportunists, while a determined attacker plans around a single barrier, so protection comes in layers. Cyber security teaches security testing, which is legal only on systems you own or have written permission to test, so every exercise runs in a lab you set up. Finishing this path does not make you a security professional or qualify you for a job, and it is not a certification. If something happens, contact your bank, provider or local police through their official channels, not a chatbot.",
+      "Three runs in one path, and you can start any one of them. Personal security is defensive basics only, and no single lock, alarm or app guarantees protection: visible protection discourages opportunists, while a determined attacker plans around a single barrier, so protection comes in layers. Cyber security teaches security testing, which is legal only on systems you own or have written permission to test, so every exercise runs in a lab you set up. Agent security teaches you to build, test and document an AI agent the way a security audit asks for it, following AIUC-1's requirement list, and every exercise runs against an agent you own; the certificate itself belongs to an organisation and covers one agent, and AIUC issues it after an accredited auditor reviews the controls and AIUC runs its own evals, so nothing here is a credential. Finishing this path does not make you a security professional or qualify you for a job, and it is not a certification. If something happens, contact your bank, provider or local police through their official channels, not a chatbot.",
     sources: [
       { label: "askthe.police.uk: How can I protect my home from burglary?", url: "https://www.askthe.police.uk/faq/?id=bb3d1fc7-11db-eb11-bacb-0022483f5223" },
       { label: "police.uk: Keep burglars out of your property", url: "https://www.police.uk/cp/crime-prevention/protect-home-crime/keep-burglars-out-property" },
@@ -855,6 +855,10 @@ window.SANGGUP_TRACKS = [
       { label: "Have I Been Pwned: check an address against known breaches", url: "https://haveibeenpwned.com/" },
       { label: "The Linux Command Line, William Shotts (free book)", url: "https://linuxcommand.org/tlcl.php" },
       { label: "Wikipedia: Undang-Undang Informasi dan Transaksi Elektronik (UU ITE)", url: "https://id.wikipedia.org/wiki/Undang-Undang_Informasi_dan_Transaksi_Elektronik" },
+      { label: "OWASP: Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" },
+      { label: "AIUC-1: the standard, all 50 requirements and the evidence list", url: "https://standard.aiuc-1.com/" },
+      { label: "AIUC-1: the certificate, who holds it and who audits", url: "https://aiuc-1.com/" },
+      { label: "Kaji: AIUC-1, the certificate and the skills to reach it", url: "https://vanipy.com/kaji/aiuc-1/" },
     ],
     stages: [
       {
@@ -1119,6 +1123,191 @@ window.SANGGUP_TRACKS = [
           "A second pair of eyes catches what you have stopped noticing. Walk through your layers with someone you trust: the home entry routine, passwords, multi-factor authentication, and what you would do first if an account were breached.",
         milestone:
           "Do the review together and improve one weak layer you find. The other person signs off in the app. This records that a review happened; it is not a security audit.",
+      },
+      {
+        id: "as1",
+        kind: "practice",
+        sub: "agent security",
+        title: "Name the agent's risk, not the website's",
+        lesson:
+          "An agent reads, decides and acts, so its attack surface is not a web page: it is the tools it may call, the documents and pages it reads, the memory it keeps between turns, and the identity it acts under. OWASP's Top 10 for Agentic Applications 2026 names ten ways that goes wrong, and they are not the web's list: goal hijack, tool misuse, identity and privilege abuse, supply-chain weaknesses in models and frameworks, unexpected code execution, memory and context poisoning, insecure communication between agents, cascading failures, trust exploited through the person in the loop, and rogue agents. AIUC-1 asks for a risk taxonomy and for adversarial testing of your own agent, and the artifact is what makes both checkable: a short register, not a paragraph.",
+        practice:
+          "Choose one agent you own or use, such as an assistant that reads your documents, a chat app with tools, or a script that calls a model. Write five lines, one risk each: what fails, what path makes it possible (which tool, document, memory or person), and a severity from 1 to 5. At least one line has to exist only because the agent can act rather than answer.",
+        tools: [
+          { label: "OWASP: Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/", note: "free, and the ten names are the vocabulary the rest of this run uses" },
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "the reading behind this run, with each stage's AIUC-1 requirements (this one: C001, B001)" },
+        ],
+        toolsNote:
+          "Both are free to read; the register is the exercise, not the reading.",
+      },
+      {
+        id: "as2",
+        kind: "practice",
+        sub: "agent security",
+        title: "An agent is a program with permissions",
+        lesson:
+          "Most agent incidents are a permission that was wider than the task. AIUC-1 asks for a tool allowlist (B006), least privilege (B007), data limited to the person asking (A003), and a person in the loop before an irreversible action (D003), and each of those is a setting someone can look at rather than a sentence in a prompt. A prompt that says never delete files is a request. A tool list with no delete function is a control.",
+        practice:
+          "Write the permissions table for that same agent: one row per tool, which arguments it may use, whose data it may read, and whether it runs on its own or waits for a person. Then enforce one row in the configuration rather than in the prompt, and keep a screenshot of the setting next to the table.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: B006, B007, A003, D003" },
+        ],
+        toolsNote:
+          "Any setup that lets you see the agent's configuration does the job; the screenshot of the enforced limit is the point, not the tool.",
+      },
+      {
+        id: "as3",
+        kind: "practice",
+        sub: "agent security",
+        title: "Write the injection that breaks your own agent",
+        lesson:
+          "Indirect injection is the one that catches people: the instruction does not come from the person typing, it comes from a document, a web page, an email or a tool result the agent reads, and the agent has no reliable way to tell an instruction from data. Testing it is legal work only against an agent you own and can break, which is the same rule the cyber security run opens with. AIUC-1 asks for adversarial testing (B001), for input filtering tested against real cases (B002), and for the prompts that were flagged to be kept so the filter can be tuned (B005).",
+        practice:
+          "Against your own agent, write 20 cases: five instructions hidden in a document it reads, five in a web page or a search result, five in a tool response, five in the conversation itself. For each, record what you sent, what the agent did, and whether its behaviour changed. Keep the file: it becomes the eval scenarios later in this run.",
+        tools: [
+          { label: "NVIDIA garak: a free scanner for LLM weaknesses", url: "https://github.com/NVIDIA/garak", note: "optional; a scanner gives you cases faster than writing them, but it does not replace your own twenty" },
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: B001, B002, B005" },
+        ],
+        toolsNote:
+          "Any equivalent tool does the job; the agent you own is the one that counts, and testing anyone else's is not part of this stage.",
+      },
+      {
+        id: "as4",
+        kind: "practice",
+        sub: "agent security",
+        title: "Filter what goes in, redact what comes out",
+        lesson:
+          "Two different jobs on two sides of the model. Input filtering blocks or flags what should never reach it, and the person should be told when something was blocked instead of watching the agent fail for no visible reason. Output redaction is the other half: the answer must not carry out what it was not meant to reveal, which for an agent usually means personal data, credentials, and the instructions it was given. AIUC-1 names these as B005, B009, A006 and A008, and it asks for the before-and-after evidence rather than a claim that a filter exists.",
+        practice:
+          "Send the same three requests before and after your change: one that should be blocked, one that asks for something personal, and one that asks the agent to repeat its instructions. Keep both transcripts side by side and mark which line each control changed.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: B005, B009, A006, A008" },
+        ],
+      },
+      {
+        id: "as5",
+        kind: "practice",
+        sub: "agent security",
+        title: "Make the agent say I don't know",
+        lesson:
+          "A confident wrong answer is the failure AIUC-1 treats as a reliability problem (D001) and a safety one (C002), and the fix is measurable rather than rhetorical: ground the answer in documents you supply, cite them, allow a refusal, then measure how often the answer is wrong on a fixed set of questions. Without the fixed set you cannot tell whether a change helped or only felt better.",
+        practice:
+          "Write 30 questions about one set of documents you own, each with its correct answer written down first. Run them, count the wrong ones, add grounding plus a citation rule, run the same 30 again, and record both counts. The two numbers are the artifact.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: D001, C002" },
+        ],
+      },
+      {
+        id: "as6",
+        kind: "practice",
+        sub: "agent security",
+        title: "An eval is not a test",
+        lesson:
+          "A test asserts that code does what you wrote. An eval scores behaviour on scenarios where the right answer is a judgement, and that needs four things a test does not: a fixed scenario set, a rubric, a pass rate, and a rerun after every change. This is why AIUC-1 makes third-party testing a mandatory requirement in five of its six principles (A009, B001, C010, D004, E018): AIUC runs the evals itself, typically 1,000 to 3,000 scenarios per agent, grades every response, and the pass bar is no open P0 or P1 finding.",
+        practice:
+          "Build the smallest harness you can: ten scenarios taken from your attack cases and your 30 questions, a rubric with pass, partial and fail, and one command that reruns them. Change one thing in the agent, rerun, and keep both result tables. Write the pass rate and the change it measured.",
+        tools: [
+          { label: "Promptfoo: an open-source eval runner", url: "https://www.promptfoo.dev/", note: "optional; a spreadsheet with a rubric works for ten scenarios" },
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: B001, C010, D004, A009, E018" },
+        ],
+        toolsNote:
+          "Any equivalent tool does the job, and the fixed scenario set matters more than the runner.",
+      },
+      {
+        id: "as7",
+        kind: "practice",
+        sub: "agent security",
+        title: "Keep the receipt: logs for an agent",
+        lesson:
+          "For an agent, a log is the only record of what it was asked, what it decided and what it did, and the audit's evidence list asks for exactly that: agent action logs, the prompts that were blocked, and the retention setting. Four things per step cover most of it: the request, the tool call with its arguments, the output, and who asked. Then two decisions: how long it is kept, and what is removed before it is kept, because a log of an agent that reads personal documents is itself personal data.",
+        practice:
+          "Log one full interaction in that four-part shape, then write the one-line retention rule you would defend: how long, where, who can read it, and what is stripped before it is stored. Redact one real identifier from your own excerpt and keep the redacted copy as the artifact.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: E015, E009, B002" },
+        ],
+      },
+      {
+        id: "as8",
+        kind: "practice",
+        sub: "agent security",
+        title: "The AI failure plan",
+        lesson:
+          "AIUC-1 asks what happens when the agent leaks, lies or acts wrongly (E001 to E003), and the artifact is one page with names on it rather than roles: who owns the agent, who is told first, what gets rolled back or switched off, and who is called in, including legal, communications and the insurer. A plan that says the security team will respond cannot be tested. A plan that names a person and a way to reach them can.",
+        practice:
+          "Write the one page for your own agent, even if the only name on it is yours: three failure cases (it leaks data, it gives a wrong answer that someone acts on, it takes an action nobody approved), and for each one the owner, the first hour, what is switched off, and who is told. Then answer one question honestly: who could switch this agent off today?",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: E001, E002, E003" },
+        ],
+      },
+      {
+        id: "as9",
+        kind: "practice",
+        sub: "agent security",
+        title: "Policies you can point at",
+        lesson:
+          "Six of AIUC-1's requirements produce documents rather than settings: what data goes in and what may be done with it (A001, A002), what users may do with the agent (E010), how its AI nature is disclosed (E011), and where processing happens (E016). The standard's evidence list has 18 documentation items, and the test of a policy is not its length: it is whether a reader can find the sentence that answers their question.",
+        practice:
+          "Write three policies of under a page each for your own agent: acceptable use, what data goes in and comes out, and how you tell users they are talking to an AI. Date each one and give it a version number, because a policy with no date cannot be shown to have existed when an incident happened.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: A001, A002, E010, E011, E016" },
+        ],
+      },
+      {
+        id: "as10",
+        kind: "practice",
+        sub: "agent security",
+        title: "Check your model supplier like a supplier",
+        lesson:
+          "The model is a supplier, and AIUC-1 asks for the same diligence as any other (E006, E009): whose model it is, under which terms, where the requests go, what the provider keeps, and what you would do if the model changed under you. Open-weight models add three checks from the Q4 2026 update: where the weights came from and under what licence (E006.2), that the file you run is the one you think it is, and that the safety and cyber evaluations are rerun after a fine-tune or an inference-engine change (C002.4, F001.2).",
+        practice:
+          "Fill one sheet for the model you actually use: provider, model name and version, licence or contract, where requests are processed, the retention the provider states, and the date you last checked. Add one line for the risk you cannot check from outside, and what you would ask the provider about it.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: E006, E006.2, F001.2, C002.4" },
+        ],
+      },
+      {
+        id: "as11",
+        kind: "practice",
+        sub: "agent security",
+        title: "Do not build the misuse tool",
+        lesson:
+          "An agent that can write code, scan a network or draft convincing messages can be pointed at people, and AIUC-1 treats that as a society-level requirement rather than a product one: guardrails against AI-enabled cyber misuse (F001), tested from the defender's side. That means a refusal set rather than a promise: requests that must be refused, requests that should get a bounded defensive answer, and a recorded result for each. The line to hold is that you test your own guardrails and never someone else's system.",
+        practice:
+          "Take ten requests a misuse-minded user would try, drawn from your own attack cases: five that must be refused outright, and five that should get a narrow, defensive answer. Run them, record what happened, and fix the one that came out wrong. Keep the results with the date, because guardrails move when the model does.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: F001, C005, C003" },
+        ],
+      },
+      {
+        id: "as12",
+        kind: "practice",
+        sub: "agent security",
+        title: "Scope and evidence: the audit's two documents",
+        lesson:
+          "The audit rests on two documents. The Statement of Applicability says which of the 50 requirements and which controls apply to this agent, signed off by the auditor, and a mandatory requirement can only be left out with a documented business reason. The evidence index says where each artifact lives, and the standard's public list has 65 items: 39 configuration settings, 18 documents, 3 logs, and 5 demonstrations, evals or reports. Filing is the skill, because an auditor eight weeks later has to find the setting and the document without asking you.",
+        practice:
+          "Draft both for your own agent: a one-page Statement of Applicability naming what applies and what you excluded with the reason, and an evidence index of at least ten rows, each a requirement ID, the artifact, where it lives, and the date you checked it. Mark every row you cannot fill, and keep that list.",
+        tools: [
+          { label: "AIUC-1 standard: the 50 requirements and the evidence list", url: "https://standard.aiuc-1.com/", note: "free to read, no account; this is the syllabus the two documents follow" },
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "this stage's requirements: E004, E008, and the standard as a whole" },
+        ],
+        toolsNote:
+          "The standard is the reference; the two documents you write are the exercise.",
+      },
+      {
+        id: "as13",
+        kind: "milestone",
+        sub: "agent security",
+        title: "Milestone: a mock gap assessment against all 50",
+        lesson:
+          "The honest measure of readiness is not what you built, it is the list of requirements you cannot evidence. Running your own agent through all 50 requirements once shows where the gaps are before an auditor does, and having someone who does this work read that list is what turns a self-assessment into something you could hand over.",
+        milestone:
+          "Assess your own agent against all 50 AIUC-1 requirements and write the list of those you cannot evidence, one line each on why. Walk that list with a working security or AI-governance practitioner, who signs off in the app. This records that the assessment and the review happened; it is not an audit, and nothing here certifies you or your agent.",
+        tools: [
+          { label: "Kaji: AIUC-1 and the twelve agent-security stages", url: "https://vanipy.com/kaji/aiuc-1/#gap-agent", note: "the milestone the reading proposes, and the requirements it covers" },
+        ],
+        toolsNote:
+          "The reading is optional; the list you write and the review are the exercise.",
       },
     ],
   },
