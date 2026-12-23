@@ -4181,6 +4181,7 @@ window.SANGGUP_TRACKS = [
       { label: "GitHub: johaas-ams/FilaLoom (STLs, assembly guide, Grasshopper scripts)", url: "https://github.com/johaas-ams/FilaLoom" },
       { label: "MinikPide: Feeling an Object That Doesn't Exist ($5 VR Glove)", url: "https://youtu.be/eax7zgx3JAM" },
       { label: "Kaji: a force-feedback glove finger for $5.28", url: "https://vanipy.com/kaji/force-feedback-glove-finger/" },
+      { label: "Kaji: Pepper's Ghost, a floating image you can build at home", url: "https://vanipy.com/kaji/pepper-ghost/" },
     ],
     stages: [
       {
@@ -4297,6 +4298,21 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "An ESP32 board, an N20 geared motor, a DRV8833 driver, two potentiometers and a 6 V supply are the parts. The driver and the motor leads need soldering; the rest works on a breadboard.",
+      },
+      {
+        id: "dm13",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Build a pepper's ghost",
+        lesson:
+          "A sheet of glass at 45 degrees, a bright screen hidden out of sight and a dark room: you look through the glass at the real scene and see the screen's reflection land in it as a floating image. The geometry is what makes it work. The screen sits 90 degrees to your sightline, overhead or below, so the reflection comes back along it, and the image appears as far behind the glass as the screen sits in front of it, mirrored left to right, which is why a screen flat under the glass puts the ghost straight ahead of you. The cheapest version that looks like the trick is an A4 photo frame with glass at Rp46,200, the phone lying flat behind it playing a video on a black background; the 40 cm display case is about Rp220,000 in parts, 3 mm acrylic at Rp89,000, one-way film at Rp31,000, black velvet at Rp42,000 and a 5 m LED strip at Rp60,000; and the free first test is a sheet of clear plastic folded against the phone. Those are single listings seen on 18 December 2026, not checkout totals. Two limits are worth knowing. It is not a hologram: the light is a reflection of a flat screen, so the image is flat, faintly transparent and only visible from the reflection cone, and one sheet gives one viewpoint. And a bare pane reflects off both faces and doubles the image, which a thin sheet keeps close enough to read as one. The reading is <a href='https://vanipy.com/kaji/pepper-ghost/'>the Kaji note</a>.",
+        practice:
+          "Print a foot that holds a pane at 45 degrees over a phone lying flat, then prove the reflection lands where you say it does. The stand needs a tray for the phone, a ledge holding the pane at 45 degrees to the table, and a base wide enough that it does not tip; print it for the pane you actually have, an A4 frame's glass or a piece of 3 mm acrylic cut to size. Play a video with a black background and one bright subject, darken the room, and put a mark on the wall or object behind the glass. Stand at a marked spot and move the stand until the ghost sits on that mark. Write three things: the angle you printed, how far you can move your head sideways before the ghost slides out of the scene, and what the room light did to it. Then change one thing, black cloth behind the phone or a darker room, and say which mattered more. Done means the ghost lands on the mark from the marked spot, the head movement that breaks it is written down, and one sentence says what killed the effect most.",
+        tools: [
+          { label: "Kaji: Pepper's Ghost, a floating image you can build at home", url: "https://vanipy.com/kaji/pepper-ghost/", note: "web, read: how the optics work, the builds and their prices, and why a teleprompter uses glass" },
+        ],
+        toolsNote:
+          "An A4 photo frame with glass, a phone and a room you can darken are enough. Clear plastic and the phone are the free test before anything is bought; acrylic, one-way film and black cloth are the upgrade.",
       },
       {
         id: "j5",
