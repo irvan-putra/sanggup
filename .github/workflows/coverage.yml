@@ -29,6 +29,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      - name: Cache the Robolectric Android runtime
+        uses: actions/cache@v4
+        with:
+          path: android/.robolectric-deps
+          key: robolectric-android-all-14-robolectric-10818077-i7
       - name: Unit tests under coverage, then the report
         working-directory: android
         run: gradle --no-daemon testDebugUnitTest jacocoTestReport
