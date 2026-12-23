@@ -54,14 +54,14 @@ android {
                 // directory and fetches nothing; android/tools/bundle_robolectric.py builds the
                 // directory from what a networked test run already resolved, so no version is
                 // written down by hand (sanggup#38).
-                systemProperty("robolectric.dependency.repo.id", "central-mirror")
-                systemProperty(
+                it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
+                it.systemProperty(
                     "robolectric.dependency.repo.url",
                     "https://maven-central.storage-download.googleapis.com/maven2",
                 )
                 val bundle = project.findProperty("robolectricBundleDir") as String?
                 if (bundle != null) {
-                    systemProperty(
+                    it.systemProperty(
                         "robolectric.dependency.dir",
                         rootProject.file(bundle).absolutePath,
                     )
