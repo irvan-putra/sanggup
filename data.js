@@ -4158,12 +4158,12 @@ window.SANGGUP_TRACKS = [
     ],
   },
   {
-    id: "modelling", short: "3D", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',
-    title: "3D modelling",
-    tagline: "From an empty scene to a part that fits",
+    id: "hardware", short: "Hardware", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',
+    title: "Hardware",
+    tagline: "Model it, print it, wire it",
     status: "prototype",
     note:
-      "Tool-neutral modelling practice written for sanggup. Blender is named because it is free and runs on an ordinary laptop, but every exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup: modelling, printing, and small builds that add a motor, a sensor or a sheet of glass. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4185,6 +4185,7 @@ window.SANGGUP_TRACKS = [
     stages: [
       {
         id: "dm1",
+        sub: "3D modelling",
         kind: "practice",
         title: "Block out before detail",
         lesson:
@@ -4198,6 +4199,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm2",
+        sub: "3D modelling",
         kind: "practice",
         title: "Model to real measurements",
         lesson:
@@ -4207,6 +4209,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm3",
+        sub: "3D modelling",
         kind: "practice",
         title: "Keep the mesh clean",
         lesson:
@@ -4216,6 +4219,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm4",
+        sub: "3D modelling",
         kind: "practice",
         title: "Build with modifiers",
         lesson:
@@ -4225,6 +4229,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm5",
+        sub: "3D modelling",
         kind: "practice",
         title: "Check that it can be made",
         lesson:
@@ -4234,6 +4239,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm9",
+        sub: "3D modelling",
         kind: "practice",
         title: "Print a window that stays clear",
         lesson:
@@ -4246,6 +4252,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm10",
+        sub: "3D modelling",
         kind: "practice",
         title: "Anchor yarn inside a print",
         lesson:
@@ -4261,6 +4268,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm11",
+        sub: "3D modelling",
         kind: "practice",
         title: "Print a linkage that stops a finger",
         lesson:
@@ -4276,6 +4284,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm12",
+        sub: "3D modelling",
         kind: "practice",
         title: "Drive the linkage with a motor",
         lesson:
@@ -4291,6 +4300,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "j5",
+        sub: "3D modelling",
         kind: "practice",
         title: "Understand 3D printing",
         lesson:
@@ -4300,6 +4310,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm6",
+        sub: "3D modelling",
         kind: "milestone",
         title: "Milestone: model and fit a real replacement part",
         lesson:
@@ -4309,6 +4320,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm7",
+        sub: "3D modelling",
         kind: "practice",
         title: "Treat a generated model as a draft",
         lesson:
@@ -4318,6 +4330,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm8",
+        sub: "3D modelling",
         kind: "milestone",
         title: "Milestone: finish one model and hand it off",
         lesson:

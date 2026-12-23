@@ -693,7 +693,7 @@ function renderPath(track) {
       ? subs.length +
         (subs.length === 1 ? " sub-skill: " : " sub-skills: ") +
         subs.map((x) => x.name + " (" + x.count + " stages)").join(", ") +
-        ". Each runs its own order, so you can do any of them first."
+        (subs.length > 1 ? ". Each runs its own order, so you can do any of them first." : ".")
       : "";
   }
   $("path-note").textContent = track.note || "";
@@ -1197,7 +1197,7 @@ function applyRoute() {
     return;
   }
   mapOpen = false;
-  const alias = { career: "work", clientwork: "work", firstaid: "disaster", languages: "language", presenting: "speaking" };
+  const alias = { career: "work", clientwork: "work", firstaid: "disaster", languages: "language", presenting: "speaking", modelling: "hardware" };
   const track = (window.SANGGUP_TRACKS || []).find(
     (t) => t.id === (alias[id] || id) && t.status !== "planned"
   );
