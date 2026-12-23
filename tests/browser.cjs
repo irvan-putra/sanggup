@@ -102,19 +102,24 @@ async function openTile(page,name){
   const cards=await page.locator('.stage-card').count();
   assert.equal(await page.locator('#path-index li').count(),cards);
   assert.match(await page.locator('#path-index-title').innerText(),new RegExp('Stages in this path \\(\\d+\\)'));
-  assert.equal(await page.locator('#path-index a').first().getAttribute('href'),'#hardware/dm1');
+  assert.equal(await page.locator('#path-index a').first().getAttribute('href'),'#hardware/block-out-before-detail');
   await page.locator('#path-index a').nth(2).click();
   await page.waitForTimeout(250);
-  assert.equal(new URL(page.url()).hash,'#hardware/dm3');
+  assert.equal(new URL(page.url()).hash,'#hardware/keep-the-mesh-clean');
   assert.ok(await page.locator('#stage-dm3').evaluate(el=>el.classList.contains('jump-target')));
   // a cold load of a stage address opens the path on that stage
-  await page.goto(url+'#hardware/dm9');
+  await page.goto(url+'#hardware/print-a-window-that-stays-clear');
   await page.waitForTimeout(400);
   assert.match(await page.locator('#path-title').innerText(),/Hardware/);
   assert.equal(await page.locator('#stage-dm9').count(),1);
   assert.ok(await page.locator('#stage-dm9').evaluate(el=>el.classList.contains('jump-target')));
   // the stage card carries the same address
-  assert.equal(await page.locator('#stage-dm9 .stage-permalink').getAttribute('href'),'#hardware/dm9');
+  assert.equal(await page.locator('#stage-dm9 .stage-permalink').getAttribute('href'),'#hardware/print-a-window-that-stays-clear');
+  // the stage id still resolves as an alias
+  await page.goto(url+'#hardware/dm11');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('#stage-dm11 h3').innerText(),'Print a linkage that stops a finger');
+  assert.ok(await page.locator('#stage-dm11').evaluate(el=>el.classList.contains('jump-target')));
  }
  // sub-skills: the slides run their own order, so they open while the talk milestone is pending
  await page.evaluate(()=>localStorage.clear());

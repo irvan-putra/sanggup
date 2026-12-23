@@ -745,7 +745,7 @@ function renderPath(track) {
       const li = document.createElement("li");
       li.className = "index-" + stageState(track, stage);
       const a = document.createElement("a");
-      a.href = "#" + track.id + "/" + stage.id;
+      a.href = "#" + track.id + "/" + stageSlug(stage);
       a.textContent = stage.title;
       li.appendChild(a);
       idxList.appendChild(li);
@@ -768,7 +768,7 @@ function renderPath(track) {
     let html =
       `<header><span class="stage-num">${i + 1}</span>` +
       `<h3>${stage.title}</h3><span class="kind">${kindLabel}</span>${subLabel}` +
-      `<a class="stage-permalink" href="#${track.id}/${stage.id}" ` +
+      `<a class="stage-permalink" href="#${track.id}/${stageSlug(stage)}" ` +
       `title="Link to this stage" aria-label="Link to stage ${i + 1}">#</a>` +
       `</header>` +
       `<p>${stage.lesson}</p>`;
@@ -1172,6 +1172,33 @@ $("code-lookup").addEventListener("click", () => {
 
 // ---------- hash routing: shareable direct links, e.g. #branding ----------
 
+// A stage's address is the stage's own words, #<skill>/<slug of the title>, so
+// a link says what it opens. The stage id (#<skill>/<dm11>) still resolves as an
+// alias, because a link written before a title changed should not break.
+function stageSlug(stage) {
+  return String(stage.title || "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['\u2019]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function findStage(track, part) {
+  let want = part;
+  try {
+    want = decodeURIComponent(part);
+  } catch (e) {
+    // a malformed escape is compared as written
+  }
+  want = want.toLowerCase();
+  return (
+    track.stages.find((s) => stageSlug(s) === want) ||
+    track.stages.find((s) => s.id === part) ||
+    null
+  );
+}
+
 function applyRoute() {
   const raw = location.hash.replace(/^#/, "");
   const slash = raw.indexOf("/");
@@ -1209,7 +1236,8 @@ function applyRoute() {
     renderTracks();
   }
   if (track && stageId) {
-    const el = document.getElementById("stage-" + stageId);
+    const stage = findStage(track, stageId);
+    const el = stage ? document.getElementById("stage-" + stage.id) : null;
     if (el) {
       const jump = () => {
         el.classList.add("jump-target");
