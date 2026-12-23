@@ -127,6 +127,11 @@ window.SANGGUP_TRACKS = [
           "A full meal is a timing puzzle: start the rice, prep everything, cook the dish that keeps warm first, finish the one that doesn't last.",
         milestone:
           "Cook a full meal, rice plus a vegetable dish plus a protein, for at least one other person. Instructor or mentor sign-off required.",
+        tools: [
+          { label: "masak: nasi, ayam kecap and sayur bayam", url: "https://vanipy.com/masak/nasi-ayam-sayur/", note: "a whole plate in three threads: rice, chicken in kecap and spinach, all landing at the same time" },
+        ],
+        toolsNote:
+          "The plate is one worked example of this milestone, not the only one: any staple, protein and vegetable you can land together counts.",
       },
     ],
   },
