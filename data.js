@@ -42,6 +42,11 @@ window.SANGGUP_TRACKS = [
           "Ask an experienced cook to demonstrate safe knife handling and stove use in person before trying them. Follow your recipe and equipment instructions; a short lesson is not a substitute for supervision.",
         practice:
           "Cut an onion and two vegetables into even pieces, then cook them and notice the difference even sizing makes.",
+        tools: [
+          { label: "masak: telur dadar", url: "https://vanipy.com/masak/telur-dadar/", note: "an omelette that is all knife work and heat control: thin, even slices, and a low flame until the top sets" },
+        ],
+        toolsNote:
+          "The dish is the practice, not a side note: slice the aromatics as thin as the page asks and keep the heat low enough that nothing browns before the middle sets.",
       },
       {
         id: "c3",
