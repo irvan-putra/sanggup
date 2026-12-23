@@ -12,6 +12,8 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 23 December 2026: <https://youtu.be/eax7zgx3JAM> - MinikPide, "Feeling an Object That Doesn't Exist ($5 VR Glove)": a one-finger force-feedback rig, its four-bar linkage, the parts and the $5.28 bill. Used in `data.js`.
+
 - 23 December 2026: <https://youtube.com/shorts/XxDK7_KU3Nc> - 3Dnatives, "Can your 3D printer weave?": FilaLoom, a tool-changing add-on that lays yarn into an FDM print. Used in `data.js`.
 - 23 December 2026: <https://github.com/johaas-ams/FilaLoom> - the FilaLoom repository: STLs, assembly guide, Grasshopper scripts and the preprint, CC BY-NC 4.0. Used in `data.js`.
 - 23 December 2026: <https://aiuc-1.com> - AIUC-1: the technical standard for agents. Used in `data.js`.

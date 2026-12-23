@@ -4179,6 +4179,8 @@ window.SANGGUP_TRACKS = [
       { label: "3Dnatives: Can your 3D printer weave? (FilaLoom, 22 Dec 2026)", url: "https://youtube.com/shorts/XxDK7_KU3Nc" },
       { label: "Kaji: FilaLoom, the parked tool and the printed anchors", url: "https://vanipy.com/kaji/filaloom/" },
       { label: "GitHub: johaas-ams/FilaLoom (STLs, assembly guide, Grasshopper scripts)", url: "https://github.com/johaas-ams/FilaLoom" },
+      { label: "MinikPide: Feeling an Object That Doesn't Exist ($5 VR Glove)", url: "https://youtu.be/eax7zgx3JAM" },
+      { label: "Kaji: a force-feedback glove finger for $5.28", url: "https://vanipy.com/kaji/force-feedback-glove-finger/" },
     ],
     stages: [
       {
@@ -4256,6 +4258,21 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Any FDM printer and a soft cotton yarn are enough for this stage. The tool changer is the optional part, and it needs a Bambu Lab A1, PETG plus a needle, a compression spring and magnets.",
+      },
+      {
+        id: "dm11",
+        kind: "practice",
+        title: "Print a linkage that stops a finger",
+        lesson:
+          "A force-feedback glove normally fights the hand one joint at a time, one actuator per joint or a tendon per finger, and the commercial ones sell for thousands: SenseGlove's own FAQ puts a pair of Nova gloves at EUR 4,499 and Nova 2 at EUR 5,999. MinikPide's one-finger rig takes a cheaper route. A finger's joints are not independent: when it curls, the distance from the MCP knuckle to the fingertip shortens, which is what the extra skin at each knuckle is for, so locking that one distance stops the whole finger, and his sentence for it is that if the fingertip cannot move, neither can the finger. The mechanism is a four-bar linkage, printed in about 5 g of PLA at 6 cents a finger, strapped over the index finger and attached at the tip. Two potentiometers at 23 cents each read the angle, and an N20 geared motor at $3.83 pulls through a DRV8833 driver at $1.32, one driver for two fingers, which puts his parts for one finger at $5.28 with cables, about $27 for five fingers plus the board he already owned. That number leaves out the failed prints, the printer, the soldering iron and four months of his time, and it is his arithmetic from the video rather than anything weighed or bought to check it. It can stop a finger and push it, and it cannot feel: there is no force sensor anywhere in it, so a wall feels like a wall because the finger stops, not because the rig knows how hard it presses. The reading is <a href='https://vanipy.com/kaji/force-feedback-glove-finger/'>the Kaji note</a>.",
+        practice:
+          "Model and print the linkage for one finger, then fit it and try to close that finger. Measure the distance from the knuckle to the fingertip with the finger straight, and the width of the finger, then model a four-bar linkage that runs from a strap at the base of the finger to a pad on the fingertip, with all four bars free to rotate. Print it in PLA and strap it on: with the linkage held still at the base the fingertip should not reach your palm, and with the linkage free the finger should close as usual. Write the two measurements you built to, the one part that did not fit, and the change you would print next. The motor, driver and potentiometers come after this and are not needed to prove the linkage; what they cost is in the lesson.",
+        tools: [
+          { label: "Kaji: a force-feedback glove finger for $5.28", url: "https://vanipy.com/kaji/force-feedback-glove-finger/", note: "web, read: the linkage idea, the cost table part by part, and what the number leaves out" },
+          { label: "MinikPide: Feeling an Object That Doesn't Exist ($5 VR Glove)", url: "https://youtu.be/eax7zgx3JAM", note: "video, 5:34: the build, the demos and the bill on screen" },
+        ],
+        toolsNote:
+          "A printer and a strap or a rubber band are enough for this stage. The motor, the driver and the potentiometers are optional, and at his prices they come to about $5 for one finger.",
       },
       {
         id: "j5",
