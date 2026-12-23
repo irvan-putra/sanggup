@@ -46,6 +46,15 @@ android {
                     setIncludeNoLocationClasses(true)
                     setExcludes(listOf("jdk.internal.*"))
                 }
+                // Robolectric resolves the Android framework jar it runs against itself, at test
+                // time, from repo1.maven.org, and a hiccup there reads as every test failing before
+                // an assertion runs (sanggup#38). It fetches from Google's Maven Central mirror
+                // instead, the way menit does, so a flaky origin does not turn into red tests.
+                systemProperty("robolectric.dependency.repo.id", "central-mirror")
+                systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2",
+                )
             }
         }
     }
