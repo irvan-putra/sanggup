@@ -32,6 +32,11 @@ class WidgetHostTest {
     private val tag = "SANGGUP"
 
     private fun save(view: View, name: String) {
+        // A view that was never laid out has no pixels to save, and createBitmap(0, 0) throws.
+        if (view.width <= 0 || view.height <= 0) {
+            Log.i(tag, "not saving $name: the view is ${view.width}x${view.height}")
+            return
+        }
         val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bmp))
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
@@ -95,10 +100,10 @@ class WidgetHostTest {
                 Thread.sleep(500)
             }
             assertTrue("Offline learning grid never loaded", ready)
-            scenario.onActivity { a ->
-                val bmp = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
-                FileOutputStream(File(ctx.filesDir, "app_ready.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            }
+            // The device screencap is not a reliable read: on the API 34 emulator it comes
+            // back null ("Failed to find ColorBuffer") and the compress below then throws.
+            // Drawing the activity's own view tree asks the app, not the compositor.
+            scenario.onActivity { a -> save(a.window.decorView, "app_ready.png") }
             // Exercise the real learning-path button and its native bridge using test data.
             js(scenario, "document.querySelector('.track-card').click(); document.querySelector('button[data-act=finish]').click(); true")
             for (attempt in 0 until 20) {
@@ -143,9 +148,9 @@ class WidgetHostTest {
                     }
                     if (i == 0 || i == 3 || i == 6) {
                         save(hostView!!, "widget_$i.png")
-                        val ctx2 = InstrumentationRegistry.getInstrumentation().targetContext
-                        val full = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
-                        FileOutputStream(File(ctx2.filesDir, "host_$i.png")).use { full.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                        // Same reason as app_ready: the full-screen evidence is drawn from the
+                        // activity's view tree, which the widget is attached to.
+                        save(it.window.decorView, "host_$i.png")
                     }
                 }
                 Thread.sleep(250)
