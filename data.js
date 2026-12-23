@@ -12,6 +12,12 @@ window.SANGGUP_TRACKS = [
       { label: "WHO: Five keys to safer food", url: "https://www.who.int/activities/promoting-safe-food-handling" },      { label: "USDA FSIS: Leftovers and food safety", url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety" },
 
     ],
+    more: {
+      lead: "The dishes behind these stages are in",
+      items: [
+        { label: "masak, the recipe boxes", url: "https://vanipy.com/masak/", note: "each dish with portions you can drag, its own food-safety notes, and the leftovers reference" },
+      ],
+    },
     stages: [
       {
         id: "c1",
@@ -21,6 +27,12 @@ window.SANGGUP_TRACKS = [
           "Mise en place: read the whole recipe first, then put every ingredient and tool on the counter before any heat goes on. For this demo, choose a familiar recipe and get hands-on help if the tools or heat are new to you.",
         practice:
           "Cook one simple dish end to end: a fried egg, tumis kangkung, or aglio e olio. Clean up as you go.",
+        tools: [
+          { label: "masak: tumis kangkung", url: "https://vanipy.com/masak/tumis-kangkung/" },
+          { label: "masak: spaghetti aglio e olio", url: "https://vanipy.com/masak/aglio-e-olio/" },
+        ],
+        toolsNote:
+          "Two of the three dishes are written out with portions you can change; a fried egg needs no recipe.",
       },
       {
         id: "c2",
@@ -39,6 +51,11 @@ window.SANGGUP_TRACKS = [
           "Rice is timing and ratios, not talent. A stir-fry is heat, order, and not crowding the pan. Together they are the smallest real meal.",
         milestone:
           "Cook rice and one stir-fry dish and serve them together, hot, at the same time. An instructor or mentor checks the result and signs off.",
+        tools: [
+          { label: "masak: tumis kangkung", url: "https://vanipy.com/masak/tumis-kangkung/", note: "a stir-fry to serve with plain rice; the rice is the timing half of this milestone" },
+        ],
+        toolsNote:
+          "The recipe is a starting point, not a spec: the milestone is that both halves land on the table hot together.",
       },
       {
         id: "c4",
@@ -57,6 +74,11 @@ window.SANGGUP_TRACKS = [
           "A chatbot can invent a plausible recipe with wrong quantities, times or temperatures. Treat its output as a draft: cross-check the ratios and cooking times against a trusted recipe for the same dish, and keep the food-safety rules from earlier stages unchanged. An impressive-sounding recipe is not evidence it works.",
         practice:
           "A fictional AI recipe for fried rice says to cook 500 grams of rice in 200 milliliters of water for 5 minutes. Write what looks wrong, what you would compare it against, and the corrected quantities you would actually try first.",
+        tools: [
+          { label: "masak: nasi goreng", url: "https://vanipy.com/masak/nasi-goreng/", note: "a fried rice with written ratios and times to check the invented one against" },
+        ],
+        toolsNote:
+          "The comparison is the exercise: write down every place the draft and the written recipe disagree.",
       },
       {
         id: "c7",
@@ -66,6 +88,11 @@ window.SANGGUP_TRACKS = [
           "Food preparation, or meal prep, for a week alone is a planning skill more than a recipe skill: a short list of simple meals you already know, ingredients that overlap so nothing spoils, and one bigger batch that becomes the next day or two. Cooked food has limits, so prep covers a few days at a time, not seven: the USDA's guidance is to refrigerate leftovers promptly and reheat them hot. The goal is a week without panic-buying or wasting food, not seven new recipes.",
         practice:
           "Plan a week of dinners for one, real or on paper: pick four simple meals you can already make, note which ingredients repeat, and choose one batch-cook meal to prep ahead for two days. Write how you will store and reheat that batch safely. Then write your shopping list from the plan, grouped by how soon each item spoils.",
+        tools: [
+          { label: "masak: minestrone", url: "https://vanipy.com/masak/minestrone/", note: "a soup that is better the next day, with portions you can scale to a batch" },
+        ],
+        toolsNote:
+          "Any batch dish works; this one is written out with a scale you can drag.",
       },
       {
         id: "c8",

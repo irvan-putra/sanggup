@@ -698,6 +698,23 @@ function renderPath(track) {
   }
   $("path-note").textContent = track.note || "";
   $("path-note").hidden = !track.note;
+  // A path can point at where its exercises are done for real, such as the
+  // recipes behind the cooking stages. The lead-in is the path's own words.
+  const more = $("path-more");
+  if (more) {
+    const links = (track.more && track.more.items) || [];
+    more.hidden = !links.length;
+    more.innerHTML = links.length
+      ? `<strong>${escapeText((track.more && track.more.lead) || "")}</strong> ` +
+        links
+          .map(
+            (m) =>
+              `<a href="${m.url}" target="_blank" rel="noopener">${escapeText(m.label)}</a>` +
+              (m.note ? ` <span class="muted">(${escapeText(m.note)})</span>` : "")
+          )
+          .join(" \u00b7 ")
+      : "";
+  }
   const src = $("path-sources");
   src.innerHTML = "";
   for (const s of track.sources || []) {
