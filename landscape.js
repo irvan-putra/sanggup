@@ -49,7 +49,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "nearest": [
     {
-     "name": "3D",
+     "name": "Hardware",
      "shares": true
     },
     {
@@ -173,7 +173,7 @@ window.SANGGUP_LANDSCAPE = {
      "shares": true
     },
     {
-     "name": "3D",
+     "name": "Hardware",
      "shares": false
     },
     {
@@ -309,7 +309,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "nearest": [
     {
-     "name": "3D",
+     "name": "Hardware",
      "shares": true
     },
     {
@@ -502,7 +502,7 @@ window.SANGGUP_LANDSCAPE = {
     }
    ]
   },
-  "3D": {
+  "Hardware": {
    "at": [
     90,
     480
@@ -656,7 +656,7 @@ window.SANGGUP_LANDSCAPE = {
   },
   "ai-model": {
    "members": [
-    "3D",
+    "Hardware",
     "Math"
    ],
    "at": [
@@ -747,7 +747,7 @@ window.SANGGUP_LANDSCAPE = {
   "measure-to-fit": {
    "members": [
     "Home",
-    "3D"
+    "Hardware"
    ],
    "at": [
     31,

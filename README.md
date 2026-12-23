@@ -16,7 +16,7 @@ The roadmap is [ROADMAP.md](ROADMAP.md): one line per item, each pointing at its
 ## What this is
 
 A prototype (0.2.1) with working paths and two roles, on a 5x5 grid of
-25 paths and 386 stages. The paths are joined into a net: a stage that is the
+25 paths and 387 stages. The paths are joined into a net: a stage that is the
 same act in two paths is one step, so one tick counts in all of them, and the
 map draws the 22 shared steps as the joints between the paths. The paths are Cooking (eight stages, with practical milestones),
 Cleaning & tidying (including KonMari and other approaches), Decisions and
@@ -29,8 +29,8 @@ delegation and common organizing tools), Money and FIRE (Indonesia focus),
 Writing and journalism, Swimming, Driving, Languages, Music, Math, Chess,
 Branding and creator, Client work (consulting and freelancing),
 Public speaking and presentation, Surveying people, Teaching and
-mentoring, Negotiation, Career moves and 3D modelling (including 3D
-printing). Each path lists its public sources and states its
+mentoring, Negotiation, Career moves and Hardware (3D modelling, printing
+and small builds). Each path lists its public sources and states its
 limits.
 The home ends with a **skill map**: one node per path, its ring filling as
 stages are logged, and a line saying where you are. It is reachable from the

@@ -67,7 +67,7 @@ export const FIXED = {
   'Negotiation': [340, 945],
   'Coding': [340, 1065],
   'Career': [185, 725],
-  '3D': [90, 480],
+  'Hardware': [90, 480],
 };
 export const BOX = [390, 1100];
 export const NODE = [96, 74];
