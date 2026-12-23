@@ -70,6 +70,11 @@ window.SANGGUP_TRACKS = [
           "Try a tofu or tempeh recipe with an experienced cook. Follow its cooking instructions, check ingredient labels and dietary needs, and taste only food that is safe to eat.",
         practice:
           "With help if needed, cook tofu or tempeh using a familiar recipe and seasoning you mixed yourself.",
+        tools: [
+          { label: "masak: oseng tempe", url: "https://vanipy.com/masak/oseng-tempe/", note: "tempeh fried golden, then tossed with shallot, garlic, chili and kecap: a seasoning you mix yourself" },
+        ],
+        toolsNote:
+          "Any tempeh or tofu dish does the job; this one is written out with portions you can scale.",
       },
       {
         id: "c6",
