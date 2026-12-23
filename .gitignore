@@ -10,3 +10,4 @@ local.properties
 android/.gradle/
 android/app/build/
 android/local.properties
+android/.robolectric-deps/
