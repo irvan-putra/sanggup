@@ -1,16 +1,16 @@
 {
  "totals": {
-  "instructions": 751,
+  "instructions": 695,
   "branches": 34,
   "functions": 26,
   "lines": 101
  },
  "files": {
   "instructions": {
-   "com/vanipy/sanggup/MainActivity.kt": 402,
+   "com/vanipy/sanggup/MainActivity.kt": 387,
    "com/vanipy/sanggup/StreakLogic.kt": 45,
-   "com/vanipy/sanggup/StreakStore.kt": 59,
-   "com/vanipy/sanggup/StreakWidgetProvider.kt": 245
+   "com/vanipy/sanggup/StreakStore.kt": 53,
+   "com/vanipy/sanggup/StreakWidgetProvider.kt": 210
   },
   "branches": {
    "com/vanipy/sanggup/MainActivity.kt": 8,
