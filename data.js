@@ -3065,7 +3065,7 @@ window.SANGGUP_TRACKS = [
     id: "coding", short: "Coding", icon: '<path d="M8 6l-6 6 6 6 M16 6l6 6-6 6"/>',
     title: "Coding",
     tagline: "Code and the assumptions that break it",
-    note: "Written exercises only: Sanggup does not run your code. You sketch the example and the fix by hand, then try it in your own tools if you want.",
+    note: "Written exercises only: Sanggup does not run your code. You sketch the example and the fix by hand, then try it in your own tools if you want. The last twelve stages follow a Haskell course, and its chapters are optional reading: every exercise is written in the language you already use.",
     sources: [
       { label: "startup-class/setup: a 2013 EC2 setup script (read, not run)", url: "https://github.com/startup-class/setup" },
       { label: "Kaji: startup-class/setup, read", url: "https://vanipy.com/kaji/startup-class-setup/" },
@@ -3135,6 +3135,7 @@ window.SANGGUP_TRACKS = [
       { label: "Computer Science Field Guide (University of Canterbury): chapters, interactives, teacher mode", url: "https://www.csfieldguide.org.nz/en/" },
       { label: "CS Unplugged: computer science without a computer", url: "https://www.csunplugged.org/en/" },
       { label: "CS Unplugged: Plugging It In, the same activities in Python, Scratch and block-based challenges", url: "https://www.csunplugged.org/en/plugging-it-in/" },
+      { label: "Kaji: Haskell Indonesia, the CIS 194 translation read, with what its licence allows", url: "https://vanipy.com/kaji/haskell-indonesia/" },
     ],
     stages: [
       {
@@ -3829,6 +3830,174 @@ window.SANGGUP_TRACKS = [
           "PAN is the last and largest checker, and this stage is honest about what entering costs. It is a season: register for a task at CLEF, register on TIRA, get the data, build a system, submit a Docker image that TIRA runs blind in a sandbox with no internet, write the notebook paper, then present at the CLEF workshop. Teams do this over months, and 2026 put the training data in January and the paper in May. The Kaji note on <a href='https://vanipy.com/kaji/stylometry-and-pan/#how-to-take-part'>how to take part in PAN</a> has the route and the state of the 2027 edition, where ten tasks are listed and every date is still TBA.",
         practice:
           "Do the first four steps for one PAN task. Read its page and write down what it asks for and what a submission must contain. Register at CLEF and on TIRA when that edition opens, and note the date it opens for 2027, which is still TBA. Download the training data, since a past edition's data is public on its task page, and run the task's baseline unchanged on your own machine, recording the number it scores. Done means the baseline ran and you have its score, not that you entered the competition. After that, the season is a decision you make with the plan from the previous stage in hand.",
+      },
+      {
+        id: "cd77",
+        kind: "practice",
+        title: "Write the type before the function",
+        lesson:
+          "The course opens with the argument for a static type system, and it is a design argument rather than a safety one: writing the type first settles what the function takes and returns, and the type rules out whole families of mistakes before any test runs. Its worked example is wholemeal programming. Instead of a loop with an index that accumulates, write the two operations you actually mean and compose them: in place of the C-style 'acc = acc + 3 * lst[i]' the chapter writes 'sum (map (3*) lst)'. Richard Bird called the loop's cost 'indexities': you track the counter by hand, and two separate ideas, multiply each item and add them up, are fused into one statement that hides what it does.",
+        practice:
+          "Take one loop you have written, an accumulator, a counter or an index. Write the type of the function you actually wanted, what goes in and what comes out, before touching the body. Then rewrite the loop as the two operations it was fusing, with no index. Done means a sketch with the type written above it and no loop left.",
+        tools: [
+          { label: "Dasar Haskell, chapter 1: Pengenalan Haskell (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/01-intro.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian: the type-first and wholemeal argument is its Tema section. Nothing here needs Haskell installed.",
+      },
+      {
+        id: "cd78",
+        kind: "practice",
+        title: "Make the illegal state unrepresentable",
+        lesson:
+          "An algebraic data type is a shape built from two moves: one of these (a sum) and all of these together (a product). Modelling a delivery as 'pending, or shipped with a tracking number, or delivered with a date' says in the type that a pending order has no tracking number, so no code can ask for one. The chapter builds these shapes from nothing, then shows pattern matching as the way to take one apart, case by case, with the compiler checking that every case is handled. Without sums you get the same thing from a sealed class, a tagged union, or an enum with its own record per case.",
+        practice:
+          "Take one record in your code with fields that are only meaningful sometimes: a nullable id, a status string, a type column. Rewrite it as named alternatives, then name one state the old shape allowed and the new one cannot express. Done means the type written out with its alternatives, and that illegal state in one line.",
+        tools: [
+          { label: "Dasar Haskell, chapter 2: Algebraic Data Types (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/02-ADTs.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The chapter's pattern matching is the half that makes the shape worth having.",
+      },
+      {
+        id: "cd79",
+        kind: "practice",
+        title: "Name the pattern your loop is",
+        lesson:
+          "Most loops are one of a few recursion patterns, and the chapter names them: map to transform every element, filter to keep some, fold to combine into one value, and zip to walk two lists together. Once you can name the pattern, a loop stops being a special case and becomes one of four things you already know, which is why a library call can replace it and why someone else's recursion gets faster to read. Polymorphism is what makes a pattern reusable: map does not care what the elements are, only that it has a function from one type to another.",
+        practice:
+          "Collect five loops from your own code and write the pattern next to each. Then write one of them out by hand as a recursive function, with its base case and its step. Done means five loops labelled and one hand-written recursion, with the base case named.",
+        tools: [
+          { label: "Dasar Haskell, chapter 3: Pola rekursi, polimorfisme, dan Prelude (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/03-rec-poly.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The chapter's recursion patterns are the vocabulary the exercise asks you to use.",
+      },
+      {
+        id: "cd80",
+        kind: "practice",
+        title: "Pass the function, not the copy",
+        lesson:
+          "Higher-order programming is what removes the near-duplicate: when two functions differ in one step, the step becomes a parameter and the rest is written once. The chapter pairs that with type inference, which is why the change stays cheap in a language that infers: you write 'sortBy(comparing(name))' and the compiler works the types out from the argument, so lifting a step into a parameter costs a line rather than a signature. It also shows where inference gives up, when a definition is too general to pin down, which is the error most people meet first.",
+        practice:
+          "Find two functions in your code that are the same except for one line. Lift that line into a parameter and delete the copy. Write the type of the result by hand, then compare it with what your compiler or type checker infers. Done means one function where there were two, and both types written side by side.",
+        tools: [
+          { label: "Dasar Haskell, chapter 4: Higher-order programming dan type inference (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/04-higher-order.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The type inference half explains why the refactor costs a line, not a signature.",
+      },
+      {
+        id: "cd81",
+        kind: "practice",
+        title: "Name the capability, not the type",
+        lesson:
+          "A type class is a list of operations a type must support, and the chapter's contrast is with Java interfaces: a Haskell class can carry a default implementation, can be defined for a type you do not own, and can constrain a function without naming any type at all. The habit worth taking is to ask what a function needs from its arguments rather than what they are: a function that only compares and prints should say so, and then it works for anything that can. Languages without classes express the same thing with interfaces, protocols, traits or duck typing, at different costs in explicitness and in how early a mistake is caught.",
+        practice:
+          "Take one function that names a concrete type but only uses two operations from it. Write the smallest interface, protocol or trait that carries those two and nothing else, and make the function take that. Done means a signature that names the capability, and a note on the methods you left out and why.",
+        tools: [
+          { label: "Dasar Haskell, chapter 5: Polimorfisme lanjutan dan type classes (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/05-type-classes.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. Its comparison with Java interfaces is the part the exercise leans on.",
+      },
+      {
+        id: "cd82",
+        kind: "practice",
+        title: "Defer the work that may never run",
+        lesson:
+          "Haskell evaluates an expression when its value is needed, not where it is written, and the chapter works through both halves: infinite structures become expressible and control structures become ordinary functions, while space and time get harder to reason about because a deferred computation still holds on to memory. You do not need a lazy language for the useful part. A log line built on every call and usually thrown away, a default computed before it is known to be unused, and a query run for a page nobody opens are the same waste, and all three can be moved behind a function.",
+        practice:
+          "Find one value your code computes on every call that is often not used: a message, a summary, a query, a default. Move it behind a function or a lazily evaluated value so it runs only when read, then measure one call path before and after. Done means the change plus one number from a measurement, even a rough one.",
+        tools: [
+          { label: "Dasar Haskell, chapter 6: Evaluasi lazy (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/06-laziness.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. Its cost section is the half that keeps the exercise honest: deferred work still holds memory.",
+      },
+      {
+        id: "cd83",
+        kind: "practice",
+        title: "Fold it, don't accumulate it",
+        lesson:
+          "A fold replaces a loop that walks a structure and accumulates, and the chapter makes the two pieces explicit: the combining function and the starting value. A monoid adds the two laws that make combining safe to reorder and to split, an empty value that changes nothing and an operation that groups however you like, which is why a fold over a monoid can run in parallel or resume from a partial result. Sums, concatenation and set union are monoids. Average is not, and that is usually where a just-fold-it answer goes wrong.",
+        practice:
+          "Take one accumulator loop of yours. Write down the combining operation and the empty value, then check both laws on paper: does combining with the empty value change anything, and does grouping change the answer. Rewrite the loop as a reduce. Done means the reduce, plus a line naming the law that failed if one did.",
+        tools: [
+          { label: "Dasar Haskell, chapter 7: Fold dan monoid (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/07-folds-monoids.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The two laws are what the paper check in the exercise is looking for.",
+      },
+      {
+        id: "cd84",
+        kind: "practice",
+        title: "Keep the effect at the edge",
+        lesson:
+          "The chapter's IO type marks a computation that talks to the world, and the mark earns its place: a function without it cannot read a file, send a request or print, so it can be tested by calling it. Most codebases have the same shape without the type, a core of functions that take values and return values and a thin layer that reads, writes and retries, and what goes wrong is the effect spread through the middle. Pushing it outward is a refactor rather than a rewrite: the middle starts taking its data as arguments.",
+        practice:
+          "Pick one feature and list every function in it that touches the outside world: a file, a network, a clock, a random number, the console. Move them into one place so the middle takes values in and returns values out. Done means a list or a sketch with the impure functions at the edge, and at least one middle function that now takes its data as an argument.",
+        tools: [
+          { label: "Dasar Haskell, chapter 8: IO (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/08-IO.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The exercise is the same idea without the type: the mark, then the move.",
+      },
+      {
+        id: "cd85",
+        kind: "practice",
+        title: "Transform inside the box",
+        lesson:
+          "A functor is anything you can map over, and the chapter's point is that one idea covers a list, a maybe, a promise and a function waiting for an environment: the container differs, the operation does not. Once you see the shape, map stops being a list method and becomes the answer to 'I have a value in a context and a plain function'. That is why the same code can be written once for several containers, and why a library that takes a functor works with types its author never saw.",
+        practice:
+          "Take two container-ish types you already use: a list and an optional, a promise and a result, an array and a stream. Write the same transformation for both without unwrapping either by hand, then write one line on what the two have in common. Done means one function that works for both, and that line.",
+        tools: [
+          { label: "Dasar Haskell, chapter 9: Functor (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/09-functors.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The functor laws are what make the one function honest for both containers.",
+      },
+      {
+        id: "cd86",
+        kind: "practice",
+        title: "Combine two contexts without unwrapping",
+        lesson:
+          "An applicative applies a function of several arguments to values that each sit in a context, without unwrapping them one at a time. The chapter builds it from the observation that map handles one argument and you need a way to chain the second, which is apply: with two optionals the result is present only when both are, and with two validations it is valid only when both are. The practical gain over a chain of early returns is that the combination is written once, in one place, instead of at every call site.",
+        practice:
+          "Take two values that can each be missing or invalid, and a function that needs both. Combine them with no early return and no null check, in whatever your language offers: an applicative, a combine helper, a builder. Done means the combination written once, plus one line on what the result is when the first value is missing.",
+        tools: [
+          { label: "Dasar Haskell, chapter 10: Applicative functor I (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/10-applicative.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. It is the chapter that separates one argument from several.",
+      },
+      {
+        id: "cd87",
+        kind: "practice",
+        title: "Collect every error, not the first",
+        lesson:
+          "The second applicative chapter is where a choice becomes visible: the same combination that stops at the first failure can instead collect all of them, because nothing in the structure forces short-circuiting. That is the difference between a form that says the email is invalid and one that says everything wrong with the form at once, and it is a design decision rather than a library feature. A validator that returns a list of errors, combined with an operation that concatenates, is the usual way to get the second behaviour.",
+        practice:
+          "Take one validator in your code that stops at the first error. Change it to collect every error, then run both versions on the same input with three faults. Done means the two outputs for that input side by side, with all three faults in the second.",
+        tools: [
+          { label: "Dasar Haskell, chapter 11: Applicative functor II (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/11-applicative2.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. The second half is about the choice between stopping and collecting.",
+      },
+      {
+        id: "cd88",
+        kind: "practice",
+        title: "Sequence the steps that depend on each other",
+        lesson:
+          "A monad is what you need when the next step depends on the previous result and a context has to be carried along: parse, then decide what to parse next; read a value, then use it to decide what to write. The chapter builds it after applicatives, and the order is the point: a monad can change the structure of the computation based on a value, which an applicative cannot. Most languages spell the same thing as then, await, ? or a pipeline, and the useful skill is telling a sequence of dependent steps from a list of independent ones.",
+        practice:
+          "Take a flow with three steps where each needs the previous result and any can fail. Write it twice: once as a chain you build by hand, and once in your language's own sugar for it. Done means both versions, plus one line on what the sugar hides.",
+        tools: [
+          { label: "Dasar Haskell, chapter 12: Monad (Indonesian translation of CIS 194, optional reading)", url: "https://haskell.web.id/lectures/12-monads.html" },
+        ],
+        toolsNote:
+          "Optional reading, in Indonesian. It comes last because a monad is strictly more powerful than an applicative, and the chapter says why.",
       },
     ],
   },
