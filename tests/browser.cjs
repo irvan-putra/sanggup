@@ -914,6 +914,84 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.evaluate(() => localStorage.removeItem('sanggup-map-edit-v1'));
  assert.equal(await page.locator('.map-joint-tip').count(), 1, 'edit mode lost the map');
  assert.deepEqual(errors,[]);
+ // self-measurement: a baseline before the path starts, a level on top of the
+ // tick, a re-check that lowers a level without un-ticking, and a profile
+ // beside the stage count. All of it additive: the tick is still one tap.
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^Cooking,/);
+ assert.equal(await page.locator('#baseline-card').count(),1,'a fresh path offers its baseline');
+ assert.equal(await page.getByRole('button',{name:'I did it',exact:true}).count(),1,'the baseline must not block the first stage');
+ assert.equal(await page.locator('.level-row').count(),0,'no level before a stage is done');
+ await page.locator('#baseline-form summary').click();
+ await page.locator('#baseline-form select[data-baseline="c2"]').selectOption('unaided');
+ await page.locator('#baseline-save').click();
+ assert.equal(await page.locator('.stage-card.done').count(),0,'a baseline answer must not tick a stage');
+ assert.equal(await page.locator('#baseline-card').count(),0,'the baseline is asked once');
+ assert.match(await page.locator('#path-profile').innerText(),/0 of 8 stages ticked/);
+ assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 6 practice stages: 1 without the recipe/);
+ assert.match(await page.locator('#path-profile').innerText(),/The baseline is a self-report for now/);
+ assert.match(await page.locator('#path-profile').innerText(),/three tasks taken from this path's own stages/);
+ // the tick is still one tap, and the level is optional detail under it
+ await page.getByRole('button',{name:'I did it',exact:true}).click();
+ assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1);
+ assert.equal(await page.locator('#stage-c1 .level-row').count(),1);
+ assert.match(await page.locator('#stage-c1 .level-now').innerText(),/No level given/);
+ await page.locator('#stage-c1 button[data-level="unaided"]').click();
+ assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'a level must not un-tick the stage');
+ assert.match(await page.locator('#path-profile').innerText(),/1 of 8 stages ticked/);
+ assert.match(await page.locator('#path-profile').innerText(),/1 stage you said you can do without the recipe/);
+ // the same answer again clears the level, and the stage stays done
+ await page.locator('#stage-c1 button[data-level="unaided"]').click();
+ assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'false');
+ assert.match(await page.locator('#path-profile').innerText(),/1 ticked with no level given yet/);
+ await page.locator('#stage-c1 button[data-level="unaided"]').click();
+ // the baseline and the level are part of the saved state, so they survive a reload
+ await page.reload();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true');
+ assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 6 practice stages/);
+ // a re-check that has come due asks once: "not any more" drops one step and keeps the tick
+ await page.evaluate(()=>{
+  const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1'));
+  raw.levels={c1:{level:'unaided',at:new Date(Date.now()-8*86400000).toISOString()}};
+  raw.rechecks={c1:{dueAt:new Date(Date.now()-86400000).toISOString()}};
+  localStorage.setItem('sanggup-demo-v1',JSON.stringify(raw));
+ });
+ await page.reload();
+ await page.locator('#recheck-card').waitFor();
+ await page.locator('#recheck-card button[data-recheck="no"][data-recheck-id="c1"]').click();
+ assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'a dropped level must not un-tick the stage');
+ assert.equal(await page.locator('#stage-c1 button[data-level="recipe"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#recheck-card').count(),0);
+ assert.match(await page.locator('#measure-status').innerText(),/Dropped to with the recipe open/);
+ // "still true" keeps the level and books the next check about a month out
+ await page.evaluate(()=>{
+  const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1'));
+  raw.levels={c1:{level:'unaided',at:new Date(Date.now()-40*86400000).toISOString()}};
+  raw.rechecks={c1:{dueAt:new Date(Date.now()-86400000).toISOString()}};
+  localStorage.setItem('sanggup-demo-v1',JSON.stringify(raw));
+ });
+ await page.reload();
+ await page.locator('#recheck-card button[data-recheck="yes"][data-recheck-id="c1"]').click();
+ assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#recheck-card').count(),0);
+ { const dueAt=await page.evaluate(()=>JSON.parse(localStorage.getItem('sanggup-demo-v1')).rechecks.c1.dueAt);
+   assert.ok(Date.parse(dueAt)-Date.now()>29*86400000,'a kept level should book the next check about thirty days out'); }
+ // skipping is allowed, leaves one line rather than a form, and can be undone
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^Hardware,/);
+ await page.locator('#baseline-skip').click();
+ assert.match(await page.locator('#baseline-card').innerText(),/No baseline for this path/);
+ assert.match(await page.locator('#path-profile').innerText(),/You skipped the baseline/);
+ await page.locator('#baseline-open').click();
+ assert.equal(await page.locator('#baseline-form').count(),1,'reopening brings the question back');
+ // a path already under way is not asked for a baseline
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ assert.equal(await page.locator('#baseline-card').count(),0);
+ assert.deepEqual(errors,[]);
  console.log('PASS: planned tracks, ordered gates, code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

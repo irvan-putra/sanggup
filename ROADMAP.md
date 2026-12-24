@@ -27,9 +27,18 @@ research numbers live there rather than here.
   open the right view or stage, and each path lists its stages as an index of
   those addresses.
 - Shared plan links and a community starter kit page.
+- What you can do, beside the tick: a baseline question when a path starts, answered on the
+  same scale the path ends on and skippable; an optional level under a done stage; a re-check
+  a week after "without the recipe"; and a profile that counts the levels next to the stage
+  count. None of it ticks a stage, and a stage still counts when it is ticked, in one tap.
 
 ## What is open
 
+- **A diagnostic at the start of a path, instead of a question (next step).** The baseline is a
+  self-report today: it records what the learner said they could do, not what anyone saw them
+  do. The replacement is three tasks taken from the path's own stages, done for real before the
+  path starts and recorded against those same stages, so the end has something the learner
+  actually did to compare against. The page says this where the numbers are. Nothing built.
 - **Year in review (idea).** A private, on-device recap of the learner's year as
   shareable cards, never ranked against other people. Nothing built. Issue #2.
 - **Continue-learning pill (idea).** An Android 16 Live Update while a lesson is
