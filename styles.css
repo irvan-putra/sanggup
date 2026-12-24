@@ -407,3 +407,73 @@ footer {
 .map-node-net.map-selected .map-ring { box-shadow: 0 0 0 4px var(--accent-dark); }
 .map-joint.map-selected { background: var(--accent-dark); opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-dark) 35%, transparent); }
 .map-edit-picking .map-node-net, .map-edit-picking .map-joint { cursor: crosshair; }
+
+/* What you can do: the starting tasks, the optional level under a done stage,
+   the re-check, and the profile. Additive to the tick: every block here sits
+   beside an existing one and none of the counts above changes. */
+.path-measure { display: grid; gap: 0.6rem; margin: 0.8rem 0 0; }
+.measure-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+}
+.measure-card h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.measure-card p { margin: 0.2rem 0 0.5rem; font-size: 0.9rem; }
+.measure-card button {
+  font: inherit;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  margin: 0.2rem 0.35rem 0 0;
+}
+.measure-card button.primary { border: 0; background: var(--accent); color: #fff; }
+.measure-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.baseline-list { list-style: none; padding: 0; margin: 0.4rem 0 0.2rem; display: grid; gap: 0.35rem; }
+.baseline-list li { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.9rem; overflow-wrap: anywhere; }
+.baseline-list li span { flex: 1; min-width: 0; }
+.baseline-list select {
+  flex: 0 0 auto;
+  max-width: 58%;
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.recheck-list { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.4rem; }
+.recheck-list li { display: flex; gap: 0.5rem; justify-content: space-between; align-items: center; font-size: 0.9rem; overflow-wrap: anywhere; }
+.recheck-list li > span:first-child { min-width: 0; }
+.recheck-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
+.level-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.45rem; }
+.level-q { font-size: 0.85rem; color: var(--muted); }
+.level-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  cursor: pointer;
+}
+.level-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.level-hint, .level-now { font-size: 0.8rem; color: var(--muted); flex-basis: 100%; }
+.path-profile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  margin: 0.6rem 0 0.8rem;
+}
+.path-profile h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.path-profile h3 .muted { font-weight: 400; font-size: 0.85rem; }
+.path-profile p { margin: 0.2rem 0 0.5rem; font-size: 0.9rem; }
+.profile-list { margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.9rem; }
+.profile-list li { margin: 0.15rem 0; }

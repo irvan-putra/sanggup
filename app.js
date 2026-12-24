@@ -25,15 +25,24 @@ function loadState() {
       if (parsed && parsed.done && typeof parsed.done === "object" &&
           Array.isArray(parsed.archive) && Array.isArray(parsed.requests)) {
         parsed.plans = Array.isArray(parsed.plans) ? parsed.plans : [];
+        // Older saves have none of these; a missing map is an empty one, so a
+        // progress file written before they existed still loads untouched.
+        parsed.levels = isPlainMap(parsed.levels) ? parsed.levels : {};
+        parsed.baselines = isPlainMap(parsed.baselines) ? parsed.baselines : {};
+        parsed.rechecks = isPlainMap(parsed.rechecks) ? parsed.rechecks : {};
         return parsed;
       }
     }
   } catch (e) { /* corrupted state falls through to fresh */ }
-  return { done: {}, archive: [], requests: [], plans: [] };
+  return { done: {}, archive: [], requests: [], plans: [], levels: {}, baselines: {}, rechecks: {} };
 }
 
 function saveState(state) {
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+function isPlainMap(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no easily-confused chars
@@ -826,6 +835,7 @@ function renderPath(track) {
         `</details>`;
     } else if (st === "done") {
       html += `<p class="done-label">done</p>`;
+      html += levelRow(stage);
     } else {
       const run = stage.sub ? " earlier " + escapeText(stage.sub) + " " : " ";
       html += `<p class="muted">Finish the${run}steps to unlock this.</p>`;
@@ -879,6 +889,8 @@ function renderPath(track) {
     );
   });
 
+  renderMeasure(track);
+  renderProfile(track);
   renderArchive();
   renderPlans(track);
 }
@@ -1027,6 +1039,355 @@ function requestSignOff(track, stage) {
   saveState(state);
   renderPath(track);
 }
+
+// ---------- what you can do: the tick, plus what you said ----------
+// Additive to the tick, never instead of it. A stage still counts when it is
+// ticked, in one tap, exactly as before. On top of that: a baseline question
+// when a path starts, answered on the same scale the path ends on and
+// skippable; a level a learner can add to a done stage; a re-check of a
+// "without the recipe" claim after a week; and a profile that sits beside the
+// stage count. Nothing here ticks a stage, and no count that existed before
+// changes shape.
+//
+// The baseline is a self-report. It records what the learner said they could
+// do before starting, not what anyone saw them do, and the profile says so
+// where the numbers are, together with what would replace it: a short
+// diagnostic taken from the path's own stages and done rather than answered.
+
+const LEVELS = [
+  { key: "teach", label: "could show someone else" },
+  { key: "unaided", label: "without the recipe" },
+  { key: "recipe", label: "with the recipe open" },
+];
+const LEVELS_ASC = LEVELS.slice().reverse();
+const LEVEL_LABEL = LEVELS.reduce((m, l) => { m[l.key] = l.label; return m; }, {});
+const RECHECK_FIRST_DAYS = 7;
+const RECHECK_NEXT_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function levelMap() {
+  state.levels = isPlainMap(state.levels) ? state.levels : {};
+  return state.levels;
+}
+function baselineMap() {
+  state.baselines = isPlainMap(state.baselines) ? state.baselines : {};
+  return state.baselines;
+}
+function recheckMap() {
+  state.rechecks = isPlainMap(state.rechecks) ? state.rechecks : {};
+  return state.rechecks;
+}
+function dueAfter(days) {
+  return new Date(Date.now() + days * DAY_MS).toISOString();
+}
+function shortDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+}
+function plural(n, one, many) {
+  return n + " " + (n === 1 ? one : many);
+}
+
+function levelOf(stageId) {
+  const row = levelMap()[stageId];
+  return row && LEVEL_LABEL[row.level] ? row.level : "";
+}
+
+function setLevel(stageId, level) {
+  const map = levelMap();
+  if (!level || !LEVEL_LABEL[level]) {
+    delete map[stageId];
+    delete recheckMap()[stageId];
+  } else {
+    map[stageId] = { level, at: new Date().toISOString() };
+    // Only "without the recipe" is asked again: it is the claim a week can
+    // quietly falsify, and the one most likely to be overstated on the day.
+    if (level === "unaided") recheckMap()[stageId] = { dueAt: dueAfter(RECHECK_FIRST_DAYS) };
+    else delete recheckMap()[stageId];
+  }
+  saveState(state);
+}
+
+function recheckDue(stageId) {
+  const row = recheckMap()[stageId];
+  return !!(row && row.dueAt && Date.parse(row.dueAt) <= Date.now());
+}
+
+// One answer, one consequence, and a sentence back so the learner can see what
+// the answer did. A level that is no longer true drops one step; the stage
+// itself stays done, because the tick records what was done, not what is still
+// true today.
+function answerRecheck(stageId, stillTrue) {
+  const now = levelOf(stageId);
+  if (stillTrue) {
+    recheckMap()[stageId] = { dueAt: dueAfter(RECHECK_NEXT_DAYS) };
+    saveState(state);
+    return "Kept: " + (LEVEL_LABEL[now] || "the level") +
+      ". The next check is in about a month.";
+  }
+  const lower = now === "teach" ? "unaided" : now === "unaided" ? "recipe" : "";
+  if (lower) levelMap()[stageId] = { level: lower, at: new Date().toISOString() };
+  else delete levelMap()[stageId];
+  delete recheckMap()[stageId];
+  saveState(state);
+  return "Dropped to " + (LEVEL_LABEL[lower] || "no level") +
+    ". The stage stays done.";
+}
+
+// The baseline is offered before a path is under way, and only then: asked
+// later it would be a claim about now, which the level under a done stage
+// already covers.
+function baselineRecord(track) {
+  return baselineMap()[track.id] || null;
+}
+// A milestone is an act someone signs off, not a thing a learner can say they
+// already do at a level, so the baseline asks about the practice stages.
+function baselineStages(track) {
+  return track.stages.filter((s) => s.kind === "practice");
+}
+function baselineNeeded(track) {
+  if (baselineRecord(track)) return false;
+  return !track.stages.some((s) => isDone(s.id));
+}
+function saveBaseline(track, stages) {
+  baselineMap()[track.id] = { at: new Date().toISOString(), stages };
+  saveState(state);
+}
+function skipBaseline(track) {
+  baselineMap()[track.id] = { at: new Date().toISOString(), skipped: true, stages: {} };
+  saveState(state);
+}
+
+function levelRow(stage) {
+  const now = levelOf(stage.id);
+  const buttons = LEVELS.map(
+    (l) =>
+      `<button type="button" class="level-btn" data-level="${l.key}" ` +
+      `data-level-id="${stage.id}" aria-pressed="${now === l.key ? "true" : "false"}">` +
+      `${escapeText(l.label)}</button>`
+  ).join("");
+  const said = now
+    ? `<span class="level-now">You said: ${escapeText(LEVEL_LABEL[now])}.</span>`
+    : `<span class="level-now">No level given.</span>`;
+  return (
+    `<div class="level-row" role="group" aria-label="How well can you do this now?">` +
+    `<span class="level-q">How well can you do this now?</span>` +
+    buttons +
+    `<span class="level-hint">Optional. Tap the same answer again to clear it.</span>` +
+    said +
+    `</div>`
+  );
+}
+
+function baselineCard(track) {
+  const card = document.createElement("section");
+  card.className = "measure-card";
+  card.id = "baseline-card";
+  const options = LEVELS_ASC.map(
+    (l) => `<option value="${l.key}">${escapeText(l.label)}</option>`
+  ).join("");
+  let html =
+    `<h3>Before you start: what can you already do?</h3>` +
+    `<p class="muted">Say what you can already do, at the level you can do it today, for the ` +
+    `stages you have already done. This is your own word, not a test, and it ticks nothing: ` +
+    `it gives the end of the path something to compare against. Skip it if you would rather ` +
+    `just start.</p>` +
+    `<details id="baseline-form"><summary>Choose from the ${baselineStages(track).length} practice stages in this path</summary>` +
+    `<ul class="baseline-list">`;
+  for (const stage of baselineStages(track)) {
+    html +=
+      `<li><span>${escapeText(stage.title)}</span>` +
+      `<select data-baseline="${stage.id}" aria-label="What you can already do: ${escapeText(stage.title)}">` +
+      `<option value="">Not yet</option>${options}</select></li>`;
+  }
+  html +=
+    `</ul><div class="measure-actions">` +
+    `<button type="button" class="primary" id="baseline-save">Save what I said</button>` +
+    `</div></details>` +
+    `<div class="measure-actions">` +
+    `<button type="button" id="baseline-skip">Skip the baseline</button>` +
+    `</div>`;
+  card.innerHTML = html;
+  return card;
+}
+
+function baselineSkippedCard() {
+  const card = document.createElement("section");
+  card.className = "measure-card";
+  card.id = "baseline-card";
+  card.innerHTML =
+    `<p class="muted">No baseline for this path, so there is nothing here to compare with ` +
+    `where you began. <button type="button" id="baseline-open">Answer the baseline</button></p>`;
+  return card;
+}
+
+function recheckCard(due) {
+  const card = document.createElement("section");
+  card.className = "measure-card";
+  card.id = "recheck-card";
+  let html =
+    `<h3>${due.length === 1 ? "One stage is due a check" : due.length + " stages are due a check"}</h3>` +
+    `<p class="muted">You said you could do ${due.length === 1 ? "this one" : "these"} ` +
+    `without the recipe. Do ${due.length === 1 ? "it" : "them"} once more and answer. ` +
+    `If it is not true any more the level drops one step and the stage stays done.</p>` +
+    `<ul class="recheck-list">`;
+  for (const stage of due) {
+    html +=
+      `<li><span>${escapeText(stage.title)}</span><span class="recheck-actions">` +
+      `<button type="button" data-recheck="yes" data-recheck-id="${stage.id}">Still true</button>` +
+      `<button type="button" data-recheck="no" data-recheck-id="${stage.id}">Not any more</button>` +
+      `</span></li>`;
+  }
+  card.innerHTML = html + `</ul>`;
+  return card;
+}
+
+function renderMeasure(track) {
+  const wrap = $("path-measure");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  const record = baselineRecord(track);
+  if (baselineNeeded(track)) {
+    wrap.appendChild(baselineCard(track));
+  } else if (record && record.skipped && !track.stages.some((s) => isDone(s.id))) {
+    wrap.appendChild(baselineSkippedCard());
+  }
+  const due = track.stages.filter((s) => isDone(s.id) && recheckDue(s.id));
+  if (due.length) wrap.appendChild(recheckCard(due));
+  // The sentence that says what an answer did lives outside this block, so a
+  // re-render that empties it cannot take the sentence with it.
+  const status = $("measure-status");
+  if (status) {
+    status.textContent = "";
+    status.hidden = true;
+  }
+  wrap.hidden = wrap.childNodes.length === 0;
+}
+
+function renderProfile(track) {
+  const wrap = $("path-profile");
+  if (!wrap) return;
+  const total = track.stages.length;
+  const done = track.stages.filter((s) => isDone(s.id)).length;
+  const record = baselineRecord(track);
+  if (!done && !record) {
+    wrap.innerHTML = "";
+    wrap.hidden = true;
+    return;
+  }
+  const counts = { teach: 0, unaided: 0, recipe: 0, none: 0 };
+  for (const s of track.stages) {
+    if (!isDone(s.id)) continue;
+    const level = levelOf(s.id);
+    if (level) counts[level] += 1;
+    else counts.none += 1;
+  }
+  const signedIds = new Set(
+    state.archive.filter((a) => a.how === "signed").map((a) => a.stageId)
+  );
+  const signed = track.stages.filter((s) => signedIds.has(s.id)).length;
+  const rows = [];
+  if (counts.teach) {
+    rows.push(`<li><strong>${counts.teach}</strong> ${counts.teach === 1 ? "stage" : "stages"} you said you could show someone else</li>`);
+  }
+  if (counts.unaided) {
+    rows.push(`<li><strong>${counts.unaided}</strong> ${counts.unaided === 1 ? "stage" : "stages"} you said you can do without the recipe</li>`);
+  }
+  if (counts.recipe) {
+    rows.push(`<li><strong>${counts.recipe}</strong> ${counts.recipe === 1 ? "stage" : "stages"} you said you can do with the recipe open</li>`);
+  }
+  if (counts.none) {
+    rows.push(`<li><strong>${counts.none}</strong> ticked with no level given yet</li>`);
+  }
+  rows.push(`<li><strong>${total - done}</strong> of ${total} not ticked yet</li>`);
+  let html =
+    `<h3>What you can do in this path <span class="muted">(${done} of ${total} stages ticked)</span></h3>` +
+    `<p class="muted">This is what you said you can do, in your own words. ` +
+    `Checked by someone else: ${plural(signed, "stage", "stages")} signed off by your ` +
+    `instructor. Everything else is your own word.</p>` +
+    `<ul class="profile-list">${rows.join("")}</ul>`;
+  if (record && record.skipped) {
+    html +=
+      `<p class="muted">You skipped the baseline, so this path has nothing to compare ` +
+      `with where you began.</p>`;
+  } else if (record) {
+    const ids = Object.keys(record.stages || {});
+    const said = { teach: 0, unaided: 0, recipe: 0 };
+    for (const id of ids) {
+      const level = record.stages[id];
+      if (said[level] !== undefined) said[level] += 1;
+    }
+    const parts = [];
+    if (said.teach) parts.push(said.teach + " could show someone else");
+    if (said.unaided) parts.push(said.unaided + " without the recipe");
+    if (said.recipe) parts.push(said.recipe + " with the recipe open");
+    html +=
+      `<p class="muted">Before you started, on ${shortDate(record.at)}, you said you could ` +
+      (ids.length
+        ? `already do ${ids.length} of these ${baselineStages(track).length} practice stages: ${parts.join(", ")}.`
+        : `already do none of these ${baselineStages(track).length} practice stages.`) +
+      `</p>`;
+  }
+  html +=
+    `<p class="muted">The baseline is a self-report for now: it records what you said you ` +
+    `could do before you started, not what anyone saw you do. The next step is a short ` +
+    `diagnostic instead: three tasks taken from this path's own stages, done for real before ` +
+    `the path starts and recorded against those same stages, so the end has something you ` +
+    `actually did to compare against rather than something you said.</p>`;
+  wrap.innerHTML = html;
+  wrap.hidden = false;
+}
+
+$("stage-list").addEventListener("click", (event) => {
+  const btn = event.target.closest("button[data-level]");
+  if (!btn || !currentTrack) return;
+  const id = btn.getAttribute("data-level-id");
+  const wanted = btn.getAttribute("data-level");
+  setLevel(id, levelOf(id) === wanted ? "" : wanted);
+  renderPath(currentTrack);
+});
+
+$("path-measure").addEventListener("click", (event) => {
+  const wrap = $("path-measure");
+  if (!currentTrack) return;
+  if (event.target.closest("#baseline-save")) {
+    const stages = {};
+    wrap.querySelectorAll("select[data-baseline]").forEach((sel) => {
+      const level = sel.value;
+      if (LEVEL_LABEL[level]) stages[sel.getAttribute("data-baseline")] = level;
+    });
+    saveBaseline(currentTrack, stages);
+    renderPath(currentTrack);
+    return;
+  }
+  if (event.target.closest("#baseline-skip")) {
+    skipBaseline(currentTrack);
+    renderPath(currentTrack);
+    return;
+  }
+  if (event.target.closest("#baseline-open")) {
+    delete baselineMap()[currentTrack.id];
+    saveState(state);
+    renderPath(currentTrack);
+    return;
+  }
+  const answer = event.target.closest("button[data-recheck]");
+  if (answer) {
+    const message = answerRecheck(
+      answer.getAttribute("data-recheck-id"),
+      answer.getAttribute("data-recheck") === "yes"
+    );
+    renderPath(currentTrack);
+    const status = $("measure-status");
+    if (status) {
+      status.textContent = message;
+      status.hidden = false;
+    }
+  }
+});
 
 function renderArchive() {
   const wrap = $("archive-list");
