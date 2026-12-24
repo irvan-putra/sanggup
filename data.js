@@ -4421,6 +4421,23 @@ window.SANGGUP_TRACKS = [
         ],
       },
       {
+        id: "dm14",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Weave two materials at the seam",
+        lesson:
+          "Two plastics that do not bond can still be held together by shape. Beam interlocking is a slicer setting, off by default in Bambu Studio, OrcaSlicer and PrusaSlicer, that prints short beams of each material a few cells into the other wherever two materials meet inside one object, so the seam is mechanically locked instead of relying on one plastic sticking to the other. The slicers give it five numbers: beam width, direction, how many printed layers tall each beam is, how far the beams reach in, and how far from the outer wall they stay. Bambu's own page on the feature recommends 2 layers per beam, warns that fewer layers are stronger but more prone to defects, and names the pair it is and is not for: TPU and PETG bond easily, while TPU and standard PLA often separate, especially at the corners, so the setting makes a weak pair stronger rather than good. The reading is <a href='https://vanipy.com/kaji/beam-interlocking/'>the Kaji note</a>.",
+        practice:
+          "Slice the same two-material block twice and compare the seam layer by layer. Build it in Blender from two boxes that touch, each assigned a different filament, as one object about 40 x 20 x 10 mm, with one part rigid and one part a grip. Slice it in OrcaSlicer or Bambu Studio with interlocking off, open the preview at a layer inside the seam, and write down that layer number and that the seam is one straight line. Turn on beam interlocking, slice again, and look at the same layer: note the beams and the direction they run. Then change the beam layers from 2 to 3 and to 1 and write what each does to the pattern. If you can print, or can send the file to a print service or a makerspace, print the pair in TPU and PETG and pull the grip off each one. Done means both previews exist at the same layer, each setting you changed is written next to what it did, and, if you printed, which of the two failed first and where it failed.",
+        tools: [
+          { label: "Kaji: beam interlocking, the setting and its defaults", url: "https://vanipy.com/kaji/beam-interlocking/", note: "web, read: what the short shows, the five settings and their defaults, and the pairing Bambu warns against" },
+          { label: "OrcaSlicer", url: "https://github.com/OrcaSlicer/OrcaSlicer/releases", note: "free; it slices and previews for a printer you do not own" },
+          { label: "LucidPrism: beam interlocking in a slicer", url: "https://youtube.com/shorts/dk1B6yF_few", note: "video, 0:54: the seam with and without beams, rendered rather than printed" },
+        ],
+        toolsNote:
+          "A free slicer on an ordinary laptop is enough for the preview, and the comparison works without a printer. Printing the pair needs a multi-material machine, an AMS, an MMU or a tool changer, or a print service or makerspace that has one.",
+      },
+      {
         id: "dm10",
         sub: "3D modelling",
         kind: "practice",
