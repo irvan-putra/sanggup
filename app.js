@@ -673,16 +673,18 @@ function stageState(track, stage) {
     );
     if (req) return "awaiting";
   }
-  // A stage unlocks when every earlier stage in its own run is done. Stages
-  // tagged with the same sub-skill form a run of their own, so a path can hold
-  // two independent sequences. A path with no tags is one run, as before.
+  // Nothing is locked. A stage whose earlier steps in its own run are not done
+  // is "ahead": reachable, and marked as further along than the learner is, so
+  // the order recommends instead of refusing (docs/decisions.md, 2026-12-25).
+  // Stages tagged with the same sub-skill form a run of their own, so a path can
+  // hold two independent sequences. A path with no tags is one run, as before.
   const idx = track.stages.indexOf(stage);
   const sub = stage.sub || null;
   const unlocked = track.stages
     .slice(0, idx)
     .filter((s) => (s.sub || null) === sub)
     .every((s) => isDone(s.id));
-  return unlocked ? "open" : "locked";
+  return unlocked ? "open" : "ahead";
 }
 
 function renderPath(track) {
@@ -804,9 +806,14 @@ function renderPath(track) {
         `</p>`;
     }
 
-    if (st === "open" && stage.kind === "practice") {
+    if (st === "ahead") {
+      const run = stage.sub ? " earlier " + escapeText(stage.sub) + " " : " ";
+      html += `<p class="muted">Ahead of where you are: the${run}steps come first, but nothing stops you doing this one now.</p>`;
+    }
+
+    if ((st === "open" || st === "ahead") && stage.kind === "practice") {
       html += `<button class="primary" data-act="finish" data-id="${stage.id}">I did it</button>`;
-    } else if (st === "open" && stage.kind === "milestone") {
+    } else if ((st === "open" || st === "ahead") && stage.kind === "milestone") {
       html += `<button class="primary" data-act="request" data-id="${stage.id}">Request sign-off</button>`;
     } else if (st === "awaiting") {
       const req = state.requests.find(
@@ -838,7 +845,7 @@ function renderPath(track) {
       html += levelRow(stage);
     } else {
       const run = stage.sub ? " earlier " + escapeText(stage.sub) + " " : " ";
-      html += `<p class="muted">Finish the${run}steps to unlock this.</p>`;
+      html += `<p class="muted">Ahead of where you are: the${run}steps come first, but nothing stops you doing this one now.</p>`;
     }
 
     card.innerHTML = html;
