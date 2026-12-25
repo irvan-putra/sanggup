@@ -4422,7 +4422,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm15",
-        sub: "3D modelling",
+        sub: "post-processing",
         kind: "practice",
         title: "Thermoform a printed sheet over a printed mould",
         lesson:
@@ -4537,7 +4537,7 @@ window.SANGGUP_TRACKS = [
       },
       {
         id: "dm17",
-        sub: "3D modelling",
+        sub: "post-processing",
         kind: "practice",
         title: "Dissolve the supports out of a print",
         lesson:
