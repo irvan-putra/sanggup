@@ -4095,6 +4095,9 @@ window.SANGGUP_TRACKS = [
           "If you have two or three service ideas, one quick filter is three yes/no questions: do I like helping these people, can I actually help them, and will they be happy to pay? An idea that gets three yeses is worth testing. This comes from one creator's advice (see the Kaji explainer, where it is marked as unverified), so treat it as a way to decide, not as proof.",
         practice:
           "Write your two or three ideas down and answer the three questions for each, honestly. Pick the one with the most yeses, and note which answer you are least sure about.",
+        tools: [
+          { label: "Kaji: Ali Abdaal's 8-step business roadmap, read", url: "https://vanipy.com/kaji/start-a-business/", note: "web, read: what the video advises, what is checked, and which parts are one creator's opinion" },
+        ],
       },
       {
         id: "fr8",
@@ -4104,6 +4107,9 @@ window.SANGGUP_TRACKS = [
           "Before building anything, talk to people who could have the problem. A common rule of thumb is about 30 conversations. You are listening for how they describe the problem now, what they have tried and what it costs them, not pitching. The number is a rule of thumb from the Kaji explainer, not a tested threshold.",
         practice:
           "Make a list of 30 people or places where your possible clients are. Talk to five this week and write down, in their words, the problem and what they do about it today.",
+        tools: [
+          { label: "Kaji: Ali Abdaal's 8-step business roadmap, read", url: "https://vanipy.com/kaji/start-a-business/", note: "web, read: what the video advises, what is checked, and which parts are one creator's opinion" },
+        ],
       },
       {
         id: "fr9",
@@ -4113,6 +4119,9 @@ window.SANGGUP_TRACKS = [
           "Words are cheap, money is not. A small paid pre-order from people you know is a stronger test than a compliment. Only take money for something you can really deliver, say clearly what and when, and check the rules where you live (for food or regulated services this is not covered here). Do not copy price targets from videos made for other countries; set a price that fits your clients.",
         practice:
           "Offer one small, specific thing to three people you know, with a date and a price, and ask whether they would pay for it. Write down who said yes, who said no and what they said.",
+        tools: [
+          { label: "Kaji: Ali Abdaal's 8-step business roadmap, read", url: "https://vanipy.com/kaji/start-a-business/", note: "web, read: what the video advises, what is checked, and which parts are one creator's opinion" },
+        ],
       },
       {
         id: "fr10",
@@ -4122,6 +4131,9 @@ window.SANGGUP_TRACKS = [
           "Give one idea a fixed trial instead of drifting between ideas: three months, one clear success mark such as one paying customer, and a date to review. At the review you keep, change or stop on purpose. The three-month window is one creator's suggestion, not a rule.",
         practice:
           "Write your idea, your success mark and your review date on one line. Put the review date in your calendar.",
+        tools: [
+          { label: "Kaji: Ali Abdaal's 8-step business roadmap, read", url: "https://vanipy.com/kaji/start-a-business/", note: "web, read: what the video advises, what is checked, and which parts are one creator's opinion" },
+        ],
       },
       {
         id: "fr11",
