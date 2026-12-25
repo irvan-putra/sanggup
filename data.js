@@ -4518,6 +4518,22 @@ window.SANGGUP_TRACKS = [
           "An A4 photo frame with glass, a phone and a room you can darken are enough. Clear plastic and the phone are the free test before anything is bought; acrylic, one-way film and black cloth are the upgrade.",
       },
       {
+        id: "dm18",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Print a box that folds shut",
+        lesson:
+          "A hinge printed in place turns one print into a working box: two halves joined by a thin bridge of the same plastic, printed flat with a gap around the knuckle so nothing fuses. ForgeCore's 32-second pitch for Playbooks, 26 board games printed as book-shaped boxes, gives the idea rather than the instruction: a shelf of games that open into books, a customiser for the covers, and a mini version for a Bambu Lab A1 Mini, with no hinge, clearance or print orientation shown at all. What a learner can take from it is the design problem, a box that prints as one piece, opens and closes, holds something small and fits a build plate. The gap is the whole skill: too tight and the hinge welds, too loose and the lid rattles.",
+        practice:
+          "Design a one-piece hinged box for a deck of cards or a set of dice, sized to a build volume you can actually use: your printer, a makerspace, or a print service's stated limit. Print a clearance test first, three pairs of bars with 0.2, 0.3 and 0.4 mm gaps. Pick the gap that moves freely without rattling, use it for the hinge, then print the box and open and close it twenty times. Done means the box closes on its own catch, the hinge has not seized or fused, and you can say which clearance you used and what the test showed.",
+        tools: [
+          { label: "Kaji: Playbooks, games printed as books", url: "https://vanipy.com/kaji/playbooks/", note: "web, read: what the pitch claims, what a 32-second clip leaves out, and the hinged-box exercise" },
+          { label: "ForgeCore: you can 3D print all my books", url: "https://youtube.com/shorts/q90qhwG5KKk", note: "video, 0:32: the shelf, the customiser and the mini version; a campaign pitch, not a build" },
+        ],
+        toolsNote:
+          "Any FDM printer or a print service will do. The clearance test is three small parts and takes minutes; the box needs a build plate at least as large as the closed book, which is exactly the limit the A1 Mini version in the video is about.",
+      },
+      {
         id: "dm16",
         sub: "3D modelling",
         kind: "practice",
