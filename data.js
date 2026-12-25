@@ -3796,6 +3796,39 @@ window.SANGGUP_TRACKS = [
           "For the PAN task you picked, write a one-page plan for a team of two: who owns the system, who owns the paper and the log, the freeze date, what goes in the paper if a result lands after it, and where the log lives so both of you can read it. Done means the plan exists, names a freeze date at least a week before the submission, and states the fallback in one sentence.",
       },
       {
+        id: "cd89",
+        kind: "practice",
+        title: "Run a small model on your own machine",
+        lesson:
+          "An assistant is three parts: a harness that runs the loop and calls tools, a model, which is only weights, and an inference server between them that sees every request. When all three sit on someone else's machine you are renting the whole stack, and the middle part is where the logging, the guardrails and the screening happen, so open weights behind a hosted API are not private: local is a property of where the model runs, not of which weights it is. Running a small model yourself moves the server onto your own machine and the request stops leaving it. It is also smaller than people expect. A quantised 7 to 8 billion parameter model in GGUF runs in about 4 to 6 GB of memory on a laptop with no graphics card, slowly, and a 27B model wants a consumer card with enough memory or a 64 to 128 GB unified-memory machine, where the primer's own quote is 8 tokens per second on an M4 Max. Every common backend speaks an OpenAI-compatible API, so the harness you already use can be pointed at it. The primer's model list is a December 2026 snapshot and will age worst of anything in it; the habit is the point, not the name.",
+        practice:
+          "Install LM Studio, with the MLX build if you are on a Mac, or llama.cpp, download one quantised model small enough for the machine you have, and serve it. Ask it the same five questions you would ask your usual assistant, and for each answer write three numbers: seconds to the first token, tokens per second, and whether the answer was right. Then point the harness you already use at the local server's address and run one real task through it. Done means the server answers on your own machine, one harness call went through it instead of a hosted API, and the three numbers sit beside the same three from your usual model on the same five questions. Then turn the network off and repeat one question: if the answer still comes, nothing left the machine. Compare your tokens per second with the primer's 8 on an M4 Max and write down which of the two machines is doing the work.",
+        tools: [
+          { label: "Kaji: open models, the three layers", url: "https://vanipy.com/kaji/open-models-primer/", note: "web, read: harness, model and server, why local is the private one, and what the primer could not check" },
+          { label: "LM Studio", url: "https://lmstudio.ai/", note: "free: downloads and serves a quantised model with a local OpenAI-compatible address" },
+          { label: "llama.cpp", url: "https://github.com/ggml-org/llama.cpp", note: "free: the same job from a terminal, on any machine with no graphics card" },
+        ],
+        toolsNote:
+          "A laptop with 8 GB of memory runs a quantised 7B model and needs nothing else. A 27B model wants a graphics card with enough memory for it or a large unified-memory machine, and the primer's prices for those are his quotes rather than checked listings.",
+      },
+      {
+        id: "cd90",
+        kind: "practice",
+        title: "Price the free route before you subscribe",
+        lesson:
+          "When the local model is not enough, a bigger one, a faster answer or a task the laptop cannot hold, the next question is not which subscription to buy. It is who runs the server and what they see. There are three routes and they differ in both price and data: a free or credit-backed tier on a hosted API, a GPU rented by the hour, and the flat subscription you were about to buy. The part people skip is that a zero-retention flag is not the same as nothing being inspected. OpenRouter's own announcement of 27 October 2026 says every request is screened in flight for CSAM and that flagged content may be retained for human review, so the free route is a data decision before it is a money decision, and the honest version of the exercise names the tasks you would not send there at all.",
+        practice:
+          "Take one task you would otherwise pay a subscription for, and price three routes on the day you do it, each from that provider's own pricing page: a free or credit tier on a hosted API, a GPU rented by the hour, and the subscription you were about to buy. Put them in one table with what each costs for that one task, and a column for what the provider says it does with the request. Run the task on the cheapest route whose data terms you can live with, and record what it cost and what it got wrong. Done means the table has three rows with a price read from the provider that day, the task was completed on one of them, and one sentence names a task of yours you would never send to the free tier and why. Then run the same task on the model you ran locally in the previous stage: if that answer was close enough, the free route was not needed at all.",
+        tools: [
+          { label: "Kaji: open models, the three layers", url: "https://vanipy.com/kaji/open-models-primer/", note: "web, read: the hosted, rented and local routes, and the zero-retention caveat with its source" },
+          { label: "OpenRouter models and pricing", url: "https://openrouter.ai/models", note: "web: per-model prices and the free tier, read on the day you do the exercise" },
+          { label: "Vast.ai", url: "https://vast.ai/", note: "web: GPUs rented by the hour, the middle route in the table" },
+        ],
+        toolsNote:
+          "Nothing has to be bought for this stage: the table and one completed run are the result. Prices move, which is why the table records the day it was read, and a free tier that has gone by the time you look is itself a finding.",
+      },
+
+      {
         id: "cd76",
         kind: "practice",
         title: "Enter PAN for real, at the size it really is",
