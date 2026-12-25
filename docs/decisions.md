@@ -45,6 +45,21 @@ Existing progress is untouched: ticking is stored per stage, and nothing is
 re-derived from it. The map does not change, because a stage's state was never part
 of its position.
 
+### How it was implemented (2026-12-25)
+
+`stageState` returns "ahead" instead of "locked" for a stage whose earlier steps in
+its own run are not done. An ahead stage renders its own button, so it can be done
+immediately, plus one line saying the earlier steps come first but nothing stops you.
+The card gets a dashed left border instead of the old faded look.
+
+The browser tests that asserted the old behaviour were changed to assert the new one:
+the two counts of locked cards became counts of ahead cards (same numbers), the
+sub-skill test now expects pr2 and as2 to carry their own buttons and the "ahead"
+line, and the shared-step test now asserts that p4 is reachable before the cascade as
+well as after it. The per-track loop walks each stage by its own id instead of
+clicking whichever button is first, because every stage now has one. The full suite
+passes.
+
 ### What it costs
 
 The "ahead" marker needs to know what "ahead" means without a lock: the order within

@@ -100,7 +100,7 @@ main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
   padding: 0.9rem 1rem;
   margin-bottom: 0.7rem;
 }
-.stage-card.locked { opacity: 0.6; }
+.stage-card.ahead { border-left: 3px dashed var(--muted); }
 .stage-card.jump-target { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stage-card header { display: flex; align-items: baseline; gap: 0.5rem; border: 0; padding: 0; background: none; text-align: left; }
 .stage-card h3 { margin: 0; font-size: 1.05rem; flex: 1; }
@@ -115,7 +115,7 @@ main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
   line-height: 1.6rem;
   font-size: 0.9rem;
 }
-.stage-card.locked .stage-num { background: var(--muted); }
+.stage-card.ahead .stage-num { background: var(--muted); }
 .kind { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 .task { background: var(--paper); border-radius: 8px; padding: 0.55rem 0.7rem; }
 .tools-line { font-size: 0.9rem; border-left: 3px solid var(--accent); padding-left: 0.6rem; }

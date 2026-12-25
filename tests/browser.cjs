@@ -26,10 +26,11 @@ async function openTile(page,name){
  assert.equal(await page.locator('.track-card:disabled').count(),0);
  assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  await page.getByRole('button',{name:/^Cooking,/}).click();
- assert.equal(await page.locator('.stage-card.locked').count(),7);
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
+ assert.equal(await page.locator('.stage-card.ahead').count(),7);
+ // nothing is locked, so every stage carries its own button: always act on the first
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
  const code=await page.locator('.code-box strong').innerText();
  assert.match(code,/^[A-Z2-9]{6}$/);
  await page.getByRole('button',{name:"I'm teaching"}).click();
@@ -41,9 +42,9 @@ async function openTile(page,name){
  await page.getByLabel('Note for the learner').fill('Try once more');
  await page.getByRole('button',{name:'Ask for more practice'}).click();
  await page.getByRole('button',{name:"I'm learning"}).click();
- assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
- assert.equal(await page.locator('.stage-card.locked').count(),5);
- await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
+ assert.ok(await page.getByRole('button',{name:'Request sign-off',exact:true}).count()>=1);
+ assert.equal(await page.locator('.stage-card.ahead').count(),5);
+ await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
  await page.getByRole('button',{name:"I'm teaching"}).click();
  await page.locator('.request-row').click();
  const note='<img src=x onerror="window.noteExecuted=true">';
@@ -52,14 +53,14 @@ async function openTile(page,name){
  assert.equal(await page.locator('#signed-list img').count(),0);
  await page.getByRole('button',{name:"I'm learning"}).click();
  assert.equal(await page.locator('.stage-card.done').count(),3);
- assert.equal(await page.getByRole('button',{name:'I did it',exact:true}).count(),1);
+ assert.ok(await page.getByRole('button',{name:'I did it',exact:true}).count()>=1);
  assert.equal(await page.locator('#archive-list img').count(),0);
  assert.ok((await page.locator('#archive-list').innerText()).includes(note));
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'I did it',exact:true}).click();
- await page.getByRole('button',{name:'Request sign-off',exact:true}).click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
  await page.getByRole('button',{name:"I'm teaching"}).click();
  await page.locator('.request-row').click();
  await page.getByRole('button',{name:'Sign off',exact:true}).click();
@@ -76,24 +77,32 @@ async function openTile(page,name){
   await openTile(page,name);
   assert.match(await page.locator('#path-note').innerText(),noteRe);
   assert.ok(await page.locator('#path-sources a').count()>=1);
-  for(let i=0;i<count;i++) {
-   const finish=page.getByRole('button',{name:'I did it',exact:true});
-   if(await finish.count()) { await finish.first().click(); continue; }
+  // nothing is locked, so every stage has its own button: walk the path's stages in
+  // order and act on each one by its own id rather than on whichever button is first
+  const stageIds = await page.evaluate(() => {
+   const t = window.SANGGUP_TRACKS.find((x) => x.title === document.getElementById('path-title').textContent);
+   return t ? t.stages.map((s) => s.id) : [];
+  });
+  for (const id of stageIds) {
+   const card = page.locator('#stage-' + id);
+   const finish = card.locator('button[data-act=finish]');
+   if (await finish.count()) { await finish.first().click(); continue; }
    // a stage shared with a path already completed counts as done already
-   const reqBtn=page.getByRole('button',{name:'Request sign-off',exact:true});
-   if(!(await reqBtn.count())) continue;
-   // a milestone gates mid-path: complete it through the sign-off flow, then continue
+   const reqBtn = card.locator('button[data-act=request]');
+   if (!(await reqBtn.count())) continue;
+   // a milestone is signed off through the flow, then the path continues
    await reqBtn.first().click();
    await page.getByRole('button',{name:"I'm teaching"}).click();
    await page.locator('.request-row').first().click();
    await page.getByRole('button',{name:'Sign off',exact:true}).click();
    await page.getByRole('button',{name:"I'm learning"}).click();
   }
-  assert.ok((await page.locator('.stage-card.done').count())>=count);
+  assert.equal(await page.locator('.stage-card.done').count(), stageIds.length);
  }
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
- { const n = await page.locator('.stage-card.done').count(); console.log('DBG home done', n, 'hash', await page.evaluate(() => location.hash), 'title', await page.locator('#path-title').innerText().catch(() => 'none')); assert.ok(n>=8); }
+ { const n = await page.locator('.stage-card.done').count(); console.log('DBG home done', n, 'hash', await page.evaluate(() => location.hash), 'title', await page.locator('#path-title').innerText().catch(() => 'none')); // Home keeps 7 stages: the three making stages moved to Craft
+  assert.ok(n>=7); }
  // every stage has its own address, and the path carries the index of them
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
@@ -129,9 +138,9 @@ async function openTile(page,name){
  for(let i=0;i<5;i++) await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  assert.equal(await page.locator('#stage-sp4 button[data-act=request]').count(),1);
  assert.equal(await page.locator('#stage-pr1 button[data-act=finish]').count(),1);
- assert.equal(await page.locator('#stage-pr2 button[data-act=finish]').count(),0);
- assert.match(await page.locator('#stage-pr2').innerText(),/Finish the earlier slides steps/);
- assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
+ assert.equal(await page.locator('#stage-pr2 button[data-act=finish]').count(),1);
+ assert.match(await page.locator('#stage-pr2').innerText(),/Ahead of where you are/);
+ assert.ok(await page.getByRole('button',{name:'Request sign-off',exact:true}).count()>=1);
  // every stage card on every path renders real content, never schema gaps like "undefined"
  for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security and cyber security,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking and presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^Craft,/]) {
   await page.goto(url);
@@ -152,8 +161,8 @@ async function openTile(page,name){
  // untouched, and its first stage links the Kaji reading on AIUC-1
  assert.match(await page.locator('#path-subs').innerText(),/3 sub-skills: cyber security \(13 stages\), personal security \(9 stages\), agent security \(13 stages\)/);
  assert.equal(await page.locator('#stage-as1 button[data-act=finish]').count(),1);
- assert.equal(await page.locator('#stage-as2 button[data-act=finish]').count(),0);
- assert.match(await page.locator('#stage-as2').innerText(),/Finish the earlier agent security steps/);
+ assert.equal(await page.locator('#stage-as2 button[data-act=finish]').count(),1);
+ assert.match(await page.locator('#stage-as2').innerText(),/Ahead of where you are/);
  assert.equal(await page.locator('#stage-as1 a[href="https://vanipy.com/kaji/aiuc-1/#gap-agent"]').count(),1);
  assert.match(await page.locator('#stage-as13 .kind').innerText(),/practical milestone/i);
  // direct skill links: fresh load on #branding opens that path, back returns to grid, tile click sets hash, unknown hash falls back to grid
@@ -244,8 +253,9 @@ async function openTile(page,name){
   assert.match(await page.locator('#path-detail, #track-detail, main, body').first().innerText(),labelRe);
  }
  // shared steps: one tick counts in every path that teaches the same step, and the
- // joint unlocks the next stage in each of them (issue #8). Without the group-aware
- // done, Network's nt20 and Decisions' d5 stay locked and their next stages never open.
+ // joint carries that tick into each of them (issue #8). Nothing is locked now, so
+ // p4 is reachable before the cascade and still reachable after it; what the shared
+ // tick changes is d5's own state, not whether p4 can be opened.
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
  await page.evaluate(()=>{
@@ -258,7 +268,8 @@ async function openTile(page,name){
  await page.reload();
  await page.goto(url+'/#decisions/d5');
  assert.equal(await page.locator('#stage-d5.stage-card.done').count(),0);
- assert.equal(await page.locator('#stage-p4 button[data-act=finish]').count(),0);
+ assert.equal(await page.locator('#stage-p4 button[data-act=finish]').count(),1);
+ assert.equal(await page.locator('#stage-p4.stage-card.ahead').count(),1);
  await page.goto(url);
  await openTile(page,/^Career,/);
  assert.equal(await page.locator('#stage-ca17 button[data-act=finish]').count(),1);
@@ -820,7 +831,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#back-to-tracks').click();
  await page.getByRole('button',{name:/^Cooking,/}).click();
  assert.equal(await page.locator('#skill-map[hidden]').count(),1);
- await page.getByRole('button',{name:'I did it',exact:true}).click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
  assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/8/);
@@ -921,7 +932,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.goto(url);
  await openTile(page,/^Cooking,/);
  assert.equal(await page.locator('#baseline-card').count(),1,'a fresh path offers its baseline');
- assert.equal(await page.getByRole('button',{name:'I did it',exact:true}).count(),1,'the baseline must not block the first stage');
+ assert.ok(await page.getByRole('button',{name:'I did it',exact:true}).count()>=1,'the baseline must not block the first stage');
  assert.equal(await page.locator('.level-row').count(),0,'no level before a stage is done');
  await page.locator('#baseline-form summary').click();
  await page.locator('#baseline-form select[data-baseline="c2"]').selectOption('unaided');
@@ -933,7 +944,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  assert.match(await page.locator('#path-profile').innerText(),/The baseline is a self-report for now/);
  assert.match(await page.locator('#path-profile').innerText(),/three tasks taken from this path's own stages/);
  // the tick is still one tap, and the level is optional detail under it
- await page.getByRole('button',{name:'I did it',exact:true}).click();
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1);
  assert.equal(await page.locator('#stage-c1 .level-row').count(),1);
  assert.match(await page.locator('#stage-c1 .level-now').innerText(),/No level given/);
@@ -992,6 +1003,6 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  assert.equal(await page.locator('#baseline-card').count(),0);
  assert.deepEqual(errors,[]);
- console.log('PASS: planned tracks, ordered gates, code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
+ console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
