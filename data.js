@@ -4581,6 +4581,22 @@ window.SANGGUP_TRACKS = [
           "Take one thing from reference to a finished file, a real object or a part you designed. Export it in a format another person can open, an .stl, .obj or .glb, add one still image or turnaround, and give both to someone who opens the file and says whether it matches the reference. Sign-off required.",
       },
       {
+        id: "dm19",
+        sub: "hand craft",
+        kind: "practice",
+        title: "Make a card that never stops opening",
+        lesson:
+          "A never-ending card is one sheet scored into a grid and folded as an accordion, so the panels flip over and over instead of opening onto an inside page. A fold along a scored line turns one way and a fold along an unscored line turns the other, and that alternation is what makes the card cycle. The drawing comes second, on every face, so each opening shows something new. Mukta easy drawing's 53-second clip shows the whole sequence, scoring along a steel ruler, folding the zigzag, closing it into a book-shaped block and drawing a panda and a pink circle on two faces, and it gives no dimensions, no paper weight and no score depth.",
+        practice:
+          "Score a sheet into a grid of equal panels with light knife passes along a ruler, fold it as an accordion, and close it into a block. Before drawing anything, open and close it through the whole cycle and write down how many distinct faces appear and in what order. Plan a picture for each face, draw them, and check the card still cycles. Done means at least four distinct views without a torn score, and you can say how many faces you planned and why. Then put it beside the published card and compare the panel count, how flat it closes and how the drawings line up across the folds, and write down where yours differs.",
+        tools: [
+          { label: "Kaji: a card that never stops opening", url: "https://vanipy.com/kaji/never-ending-card/", note: "web, read: what the five frames show, the mechanism, and what the clip leaves out" },
+          { label: "Mukta easy drawing: never ending birthday card", url: "https://youtube.com/shorts/OlJwzjiKBL0", note: "video, 0:53: scoring, the accordion, and the finished card opening" },
+        ],
+        toolsNote:
+          "Paper, a ruler and a craft knife are the whole kit, and the back of a knife blade scores as well as a scoring tool. Paper weight decides whether the folds crack at the line, so test one sheet before committing to a design.",
+      },
+      {
         id: "hm1",
         kind: "practice",
         sub: "hand craft",
