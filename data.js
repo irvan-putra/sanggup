@@ -201,33 +201,6 @@ window.SANGGUP_TRACKS = [
           "Pick one shelf. Apply a rule (nothing used in the last year goes into a donate box), then look at what is left and ask the joy question about the rest. Note which approach felt easier and which felt more like you.",
       },
       {
-        id: "hm1",
-        kind: "practice",
-        title: "Mend clothes by hand",
-        lesson:
-          "Hand sewing has kept clothes alive for thousands of years and needs almost no equipment: a needle, thread and a few basic stitches fix most everyday damage. Sewing a button back, closing a split seam and hemming an edge cover most repairs, and the same stitches let you make simple accessories like pouches or scrunchies. Mending one thing teaches more than reading about ten.",
-        practice:
-          "Do one repair and one creation, real or on paper. Repair: take an item with a small defect, such as a loose button, a split seam or a fraying hem, and write the three hand-sewing steps to fix it. Create: plan one simple handmade accessory, such as a fabric pouch or scrunchie, listing the material, the stitches and the first seam. If you have a needle and fabric, do one of the two for real.",
-      },
-      {
-        id: "hm2",
-        kind: "practice",
-        title: "Handle small apartment repairs",
-        lesson:
-          "Many apartment annoyances are safe beginner fixes, such as reattaching peeling wallpaper, patching a nail hole or tightening a loose hinge, but the first step is always the same: check the material you are working on and follow the product's own instructions, because the wrong adhesive or filler damages the surface. Renters also check the lease before changing anything permanent. The boundary is clear: anything electrical, plumbing inside walls, gas or structural belongs to building maintenance or a licensed professional. Knowing where DIY ends is part of the skill.",
-        practice:
-          "List three small issues in a home, real or imagined, such as peeling wallpaper, a wobbly hinge and a nail hole. For each, write whether it is a safe DIY fix or a call-maintenance case. For one DIY case, note the material involved, which product instructions you would read first, and the first step.",
-      },
-      {
-        id: "hm3",
-        kind: "practice",
-        title: "Keep apartment plants alive",
-        lesson:
-          "Houseplants have different needs from outdoor plants, and each species has its own requirements for light, water and soil. Two habits prevent most trouble. The RHS watering guidance: do not water on a routine; check first, and water when the surface of the compost is dry. And use a pot with drainage holes, because roots sitting in water rot. Many popular houseplants tolerate shade and irregular watering because they evolved as understory plants or succulents. Match the plant to the room, not the other way around.",
-        practice:
-          "Pick one spot in a home, real or imagined, and note its light: bright window, indirect, or dim corner. Choose one plant type suited to that light, write its watering rule of thumb and its drainage setup, and add one sign that would tell you it is being overwatered.",
-      },
-      {
         id: "hm4",
         kind: "practice",
         title: "Measure before you fix or buy",
@@ -4327,12 +4300,12 @@ window.SANGGUP_TRACKS = [
     ],
   },
   {
-    id: "hardware", short: "Hardware", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',
-    title: "Hardware",
-    tagline: "Model it, print it, wire it",
+    id: "hardware", short: "Craft", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/>',
+    title: "Craft",
+    tagline: "Model it, print it, make it by hand",
     status: "prototype",
     note:
-      "Tool-neutral builds written for sanggup: modelling, printing, and small builds that add a motor, a sensor or a sheet of glass. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup, in three sub-skills: 3D modelling, post-processing and hand craft. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4606,6 +4579,36 @@ window.SANGGUP_TRACKS = [
           "Finishing is not the same as modelling: it means someone else can open what you made. A named file in a common format, the right scale, and one still image or a short turnaround that shows the shape. A model nobody else can open is a sketch.",
         milestone:
           "Take one thing from reference to a finished file, a real object or a part you designed. Export it in a format another person can open, an .stl, .obj or .glb, add one still image or turnaround, and give both to someone who opens the file and says whether it matches the reference. Sign-off required.",
+      },
+      {
+        id: "hm1",
+        kind: "practice",
+        sub: "hand craft",
+        title: "Mend clothes by hand",
+        lesson:
+          "Hand sewing has kept clothes alive for thousands of years and needs almost no equipment: a needle, thread and a few basic stitches fix most everyday damage. Sewing a button back, closing a split seam and hemming an edge cover most repairs, and the same stitches let you make simple accessories like pouches or scrunchies. Mending one thing teaches more than reading about ten.",
+        practice:
+          "Do one repair and one creation, real or on paper. Repair: take an item with a small defect, such as a loose button, a split seam or a fraying hem, and write the three hand-sewing steps to fix it. Create: plan one simple handmade accessory, such as a fabric pouch or scrunchie, listing the material, the stitches and the first seam. If you have a needle and fabric, do one of the two for real.",
+      },
+      {
+        id: "hm2",
+        kind: "practice",
+        sub: "hand craft",
+        title: "Handle small apartment repairs",
+        lesson:
+          "Many apartment annoyances are safe beginner fixes, such as reattaching peeling wallpaper, patching a nail hole or tightening a loose hinge, but the first step is always the same: check the material you are working on and follow the product's own instructions, because the wrong adhesive or filler damages the surface. Renters also check the lease before changing anything permanent. The boundary is clear: anything electrical, plumbing inside walls, gas or structural belongs to building maintenance or a licensed professional. Knowing where DIY ends is part of the skill.",
+        practice:
+          "List three small issues in a home, real or imagined, such as peeling wallpaper, a wobbly hinge and a nail hole. For each, write whether it is a safe DIY fix or a call-maintenance case. For one DIY case, note the material involved, which product instructions you would read first, and the first step.",
+      },
+      {
+        id: "hm3",
+        kind: "practice",
+        sub: "hand craft",
+        title: "Keep apartment plants alive",
+        lesson:
+          "Houseplants have different needs from outdoor plants, and each species has its own requirements for light, water and soil. Two habits prevent most trouble. The RHS watering guidance: do not water on a routine; check first, and water when the surface of the compost is dry. And use a pot with drainage holes, because roots sitting in water rot. Many popular houseplants tolerate shade and irregular watering because they evolved as understory plants or succulents. Match the plant to the room, not the other way around.",
+        practice:
+          "Pick one spot in a home, real or imagined, and note its light: bright window, indirect, or dim corner. Choose one plant type suited to that light, write its watering rule of thumb and its drainage setup, and add one sign that would tell you it is being overwatered.",
       },
     ],
   },

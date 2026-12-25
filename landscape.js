@@ -18,7 +18,7 @@ window.SANGGUP_LANDSCAPE = {
   "pairs": 300,
   "tiedPairs": 49,
   "aboveThreshold": 5,
-  "meanTiedPx": 206,
+  "meanTiedPx": 208,
   "meanUntiedPx": 490
  },
  "skills": {
@@ -49,7 +49,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "nearest": [
     {
-     "name": "Hardware",
+     "name": "Craft",
      "shares": true
     },
     {
@@ -58,7 +58,7 @@ window.SANGGUP_LANDSCAPE = {
     },
     {
      "name": "Decisions",
-     "shares": true
+     "shares": false
     }
    ]
   },
@@ -78,7 +78,7 @@ window.SANGGUP_LANDSCAPE = {
     },
     {
      "name": "Home",
-     "shares": true
+     "shares": false
     }
    ]
   },
@@ -173,7 +173,7 @@ window.SANGGUP_LANDSCAPE = {
      "shares": true
     },
     {
-     "name": "Hardware",
+     "name": "Craft",
      "shares": false
     },
     {
@@ -309,7 +309,7 @@ window.SANGGUP_LANDSCAPE = {
    ],
    "nearest": [
     {
-     "name": "Hardware",
+     "name": "Craft",
      "shares": true
     },
     {
@@ -502,7 +502,7 @@ window.SANGGUP_LANDSCAPE = {
     }
    ]
   },
-  "Hardware": {
+  "Craft": {
    "at": [
     90,
     480
@@ -656,7 +656,7 @@ window.SANGGUP_LANDSCAPE = {
   },
   "ai-model": {
    "members": [
-    "Hardware",
+    "Craft",
     "Math"
    ],
    "at": [
@@ -707,11 +707,11 @@ window.SANGGUP_LANDSCAPE = {
   "fix-or-call": {
    "members": [
     "Decisions",
-    "Home"
+    "Craft"
    ],
    "at": [
-    73,
-    650
+    70,
+    632
    ]
   },
   "evacuation-drive": {
@@ -747,7 +747,7 @@ window.SANGGUP_LANDSCAPE = {
   "measure-to-fit": {
    "members": [
     "Home",
-    "Hardware"
+    "Craft"
    ],
    "at": [
     31,
