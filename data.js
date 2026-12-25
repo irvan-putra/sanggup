@@ -4597,6 +4597,23 @@ window.SANGGUP_TRACKS = [
           "Paper, a ruler and a craft knife are the whole kit, and the back of a knife blade scores as well as a scoring tool. Paper weight decides whether the folds crack at the line, so test one sheet before committing to a design.",
       },
       {
+        id: "dm20",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Make a print read as a drawing",
+        lesson:
+          "A figure printed in one plastic reads as a solid object: a highlight slides across every curve and the eye reads volume. A comic drawing reads flat, because the colour changes in fields with a black boundary at each change and there is no highlight anywhere. FoGo Designer's Rogue statue is modelled for the second reading, and the designer's own words for it are a classic 2D comic book-style paint job with a hand-drawn look straight out of the comics. In the file that means the colour fields are separate regions with a boundary between them, so a slicer can give each region its own filament, and the black lines are thin geometry printed in black rather than drawn afterwards: a Creator 5 Pro owner reviewing the model reports that part of the black in the eyelashes did not print and that he recoloured it, which only happens to a colour the printer was asked for. Mike's Quest Log's 2:59 short shows the result at 422 mm, 16 plates and 114.3 hours in the multi-colour profile against 12 plates and 38.1 hours unpainted, and gives no method at all: no settings, no paint, no line width. The reviews supply the failures the clip leaves out, black missing from the eyelashes, thin walls on the right leg, a chest piece that came off its own supports, a heel that broke twice, and the designer's instruction to glue the arms last because the arm on the hip is modelled with a deliberate loose fit.",
+        practice:
+          "Model a small object of your own that has to read flat, a fist-sized head, a badge or a flat character cut-out, with two flat colours and one ink line between them, at a size that prints in about an hour. Draw the boundary as a shallow groove 0.6 to 0.8 mm wide, about two extrusion widths of a 0.4 mm nozzle, and give the groove its own material slot if your slicer takes one. Print it twice, once with the groove assigned black and once in a single colour. Photograph both at arm's length under the same light and put the two photographs side by side. Done means both parts exist, the photographs are side by side, and you can say which one reads as a drawing and what the line did to the shape at that size. Then put your photograph beside the shelf of figures in the clip and compare the line weight, how much black the figure carries, and whether the surface stays flat in the light, and write down where yours still reads as plastic and why.",
+        tools: [
+          { label: "Kaji: a printed figure that reads as a 2D drawing", url: "https://vanipy.com/kaji/cel-shaded-prints/", note: "web, read: what the eight frames show, where the look comes from, and what the clip leaves out" },
+          { label: "Mike's Quest Log: 3D printed cell shaded Rogue", url: "https://youtube.com/shorts/YQHZ41fhPks", note: "video, 2:59: the shelf of figures, the print, and the finished statue beside Cyclops and Jean Grey" },
+          { label: "MakerWorld: No AI - X-Men Rouge - 2D Paint", url: "https://makerworld.com/en/models/3479880-no-ai-x-men-rouge-2d-paint", note: "free model, two print profiles, the assembly warning, and the reviews that name the failures" },
+        ],
+        toolsNote:
+          "Any FDM printer does this in one colour, and the ink line is then painted into the groove; a multi-material unit or a print service that has one prints the line in black in the same job. The groove has to be at least two extrusion widths wide or the line will not survive, and a matte filament keeps the surface from throwing the highlight that undoes the effect.",
+      },
+      {
         id: "hm1",
         kind: "practice",
         sub: "hand craft",
