@@ -44,3 +44,14 @@ run. A stage that would stretch a tag until the tag means nothing belongs outsid
 A new stage should not be a leaf by accident. If it genuinely shares a step with
 another path, make it a joint; if it does not, say so in the commit rather than
 inventing one.
+
+## 7. Both directions are linked, and the link sits where the reader needs it
+
+A stage links to the reading it came from, and that page links back to the stage.
+One direction is not enough: an exercise that points at an explanation leaves a
+reader on the page with no way to practise it, which is exactly how this rule came
+to be written. The page-side link goes near the part that explains what the exercise
+practises, not in a footer, and it names the stage rather than the app.
+
+When a page has no stage to point at, that is a candidate for a stage rather than a
+link, so list it for Irvan instead of inventing one.
