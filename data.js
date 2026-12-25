@@ -4518,6 +4518,40 @@ window.SANGGUP_TRACKS = [
           "An A4 photo frame with glass, a phone and a room you can darken are enough. Clear plastic and the phone are the free test before anything is bought; acrylic, one-way film and black cloth are the upgrade.",
       },
       {
+        id: "dm16",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Scan a room with a lidar and one clock",
+        lesson:
+          "Lumirion is an open-source terrestrial scanner built by Tyler of the 9nl channel around a used Hesai Pandar 40P, a 40-channel spinning lidar made for cars. Mounted on its side, each of its ten turns a second measures one vertical slice of the room; a 4015 gimbal motor turns the whole head on a thrust bearing, an AS5600 magnetic encoder reports the head angle, and a Teensy 4.0 with a SimpleFOC Mini driver streams that angle to a Raspberry Pi 5 two hundred times a second. Everything, including a 12 V battery pack, rides in the rotating head so no cable crosses the joint. A lidar on a turning platform smears, because the beams move while the head moves, so each point is later rotated back by the angle at its own timestamp. One clock is doing the work survey-grade hardware usually does. Software is MIT; the printed parts and board are CC BY-NC-SA.",
+        practice:
+          "Price the build before you consider buying it: open the repository's bill of materials, list every line, and put the used Pandar 40P in a line of its own, because it dominates the total and its price moves with the second-hand market. Then, with no lidar at all, download DeskewStudio (free) and open a point cloud you can get hold of, a public PCD, PLY, LAS or NPZ file or a scan from a phone app, and measure one doorway in it. Measure the same doorway with a tape. Done means a priced list with the lidar separate, a cloud you can rotate and measure in, and the two measurements written side by side with the difference between them.",
+        tools: [
+          { label: "Kaji: Lumirion, a scanner from a used car lidar", url: "https://vanipy.com/kaji/lumirion/", note: "web, read: what the clip shows, how the two axes and the shared clock work, the licences, and what nobody published" },
+          { label: "9nl: the scanner is now open source", url: "https://youtube.com/shorts/3qgZasuXnY8", note: "video, 0:25: the scanner on a tripod and the point clouds, no build detail" },
+          { label: "Lumirion repository", url: "https://github.com/tthom289/Lumirion", note: "free: CAD, PCB, bill of materials, build guide, firmware and the Pi software" },
+          { label: "DeskewStudio", url: "https://github.com/tthom289/deskewstudio", note: "free desktop app: deskew, calibrate, merge and measure point clouds; it opens PCD, PLY, LAS, LAZ and NPZ" },
+        ],
+        toolsNote:
+          "No lidar is needed for the exercise; the desktop app and any point cloud will do. Building the scanner itself needs a used Pandar 40P, a Raspberry Pi 5 with an NVMe drive, a Teensy 4.0, a gimbal motor, an encoder and three printed PETG parts.",
+      },
+      {
+        id: "dm17",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Dissolve the supports out of a print",
+        lesson:
+          "Some shapes cannot be printed without scaffolding, and the scaffolding is often the hard part: supports trapped inside a hollow or behind a delicate detail snap before they come out. PVA, polyvinyl alcohol, is a support material printed alongside the model that dissolves in water, and a 3Dnatives short (1:23) makes the comparison plain: it holds its shape until it meets water, like the film in a laundry pod, then goes. Print it beside the model and the temporary scaffolding can be washed out of places a tool cannot reach. The clip is honest that this is not a new material, and it names none of the costs: a second extruder or multi-material unit to print it, dry storage, price, print time, or what the dissolved surface looks like afterwards.",
+        practice:
+          "Slice one small object with an overhang you cannot reach, twice: once with the model's own material as support, once with PVA as the support interface if you have a second extruder or a multi-material unit. Print both, then dissolve the PVA one in water, following the material's own instructions for temperature and time. If you only have one extruder, print the same model split into two halves instead, and compare the support marks on the joined surfaces. Done means both parts exist, the trapped support is gone from one, the minutes in water are written down, and you can say whether the washed surface came out better or worse than snapped-off supports.",
+        tools: [
+          { label: "Kaji: PVA, the support that dissolves", url: "https://vanipy.com/kaji/pva-soluble-supports/", note: "web, read: what the short shows, how the material works, and what it leaves out" },
+          { label: "3Dnatives: Ooey gooey 3D Printing", url: "https://youtube.com/shorts/ExeSzXXyVJI", note: "video, 1:23: the dissolve in water, and the laundry-pod comparison" },
+        ],
+        toolsNote:
+          "PVA needs a printer that can feed a second material, and it wants dry storage between prints. Without a multi-material machine the split-model comparison teaches the same thing about support marks with the filament you already have.",
+      },
+      {
         id: "j5",
         sub: "3D modelling",
         kind: "practice",
