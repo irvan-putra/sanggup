@@ -39,6 +39,18 @@ research numbers live there rather than here.
   do. The replacement is three tasks taken from the path's own stages, done for real before the
   path starts and recorded against those same stages, so the end has something the learner
   actually did to compare against. The page says this where the numbers are. Nothing built.
+- **A streak, which is a different object from a quota (idea).** Learning here is a streak:
+  consecutive days, and a missed day resets the run, because a path is meant to be done a step at a
+  time and what decays is the habit. That is not a stamp card: a quota collects N within a window
+  and gaps cost nothing (six stamps in three months), while a streak counts the days in a row and
+  the cost of a gap is the run itself. The arithmetic differs and so does the reminder: a streak
+  says "today is not done yet, the run is at 12", and it carries the deadline of the day it belongs
+  to, so the time left shows in the notification itself rather than in a number he has to open the
+  app to read; a quota would say "4 of 6, window closes in March". Nothing built. Issue #31 holds
+  the open questions, and one of them decides the shape: what counts as a day (a stage ticked, a
+  step done, the app opened) and whether the streak is per path or across everything. It reads
+  kindly after a gap and is never ranked against another learner, which is the rule the year-in-review
+  item already follows.
 - **Year in review (idea).** A private, on-device recap of the learner's year as
   shareable cards, never ranked against other people. Nothing built. Issue #2.
 - **Continue-learning pill (idea).** An Android 16 Live Update while a lesson is
@@ -70,7 +82,8 @@ research numbers live there rather than here.
 
 - Accounts, an instructor dashboard across students, and syncing sign-off
   requests between devices. Both roles share one device today. Issues #29 and #30.
-- Streaks and any content for paths that do not exist yet. Issues #31 and #32.
+- Streaks (the shape is written up under "What is open") and any content for paths
+  that do not exist yet. Issues #31 and #32.
 
 ## Checks
 
