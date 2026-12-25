@@ -47,8 +47,9 @@ research numbers live there rather than here.
   says "today is not done yet, the run is at 12", and it carries the deadline of the day it belongs
   to, so the time left shows in the notification itself rather than in a number he has to open the
   app to read; a quota would say "4 of 6, window closes in March". Nothing built. Issue #31 holds
-  the open questions, and one of them decides the shape: what counts as a day (a stage ticked, a
-  step done, the app opened) and whether the streak is per path or across everything. It reads
+  the open questions, and two of them are settled (Irvan, 2026-12-25): a day counts when a stage is
+  ticked, and the streak is one run across the whole app rather than one per skill path. Where it
+  shows is still open. It reads
   kindly after a gap and is never ranked against another learner, which is the rule the year-in-review
   item already follows.
 - **Year in review (idea).** A private, on-device recap of the learner's year as
