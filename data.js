@@ -4421,6 +4421,23 @@ window.SANGGUP_TRACKS = [
         ],
       },
       {
+        id: "dm15",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Thermoform a printed sheet over a printed mould",
+        lesson:
+          "A printed part can be reshaped with heat, and the part that gets formed is the print itself. Cookiecad's 26-second update on its gift card box shows the technique: print the box half as an open mesh (35% hexagonal infill in the supplied profiles), warm it with a hairdryer until it goes slightly wavy, press it over a printed mould, then let it cool in that shape. A thin lattice softens in half a minute of hot air where a solid sheet would need an oven, which is what makes it work without a vacuum former. The V2 update answers what people hit first: four alignment pins on the base mould so the halves line up, and finger tabs on the top frame so your fingers stay further from the heated mesh. The model page asks for PETG or ABS on the mould, 5 to 6 PLA walls if you have only PLA, and 20 to 30 seconds of heat; the earlier video names the hairdryer and the few grams of PLA the box itself uses.",
+        practice:
+          "Print one mould and one mesh panel at a small size, using the model's own profile settings, in PETG or ABS for the mould if you have it. Heat the panel with a hairdryer, counting the seconds, and press it over the mould twice: once centred, once deliberately off centre. Note where the mesh thinned, tore or rolled at the edge, whether the panel was evenly wavy before you pressed, and whether warming the mould base first changed the result. Done means one formed half exists, the seconds it took are written down, and you can say which of the two presses came out better and why.",
+        tools: [
+          { label: "Kaji: thermoforming a printed mesh", url: "https://vanipy.com/kaji/thermoforming-printed-mesh/", note: "web, read: what the short shows, the two V2 fixes, what the model page adds, and what the reviewers report" },
+          { label: "Cookiecad: thermoform gift card box update (V2)", url: "https://youtube.com/shorts/NDZhunQsmo8", note: "video, 0:26: the four pins and the finger tabs, filmed on the bench" },
+          { label: "MakerWorld: Thermoformed Gift Card Box/Ornament", url: "https://makerworld.com/en/models/3742684-thermoformed-gift-card-box-ornament", note: "free model, three print profiles, the heat and material instructions, and the reviews" },
+        ],
+        toolsNote:
+          "Any FDM printer that handles PETG or ABS, a hairdryer and a pair of hands are enough; nothing here needs a vacuum former. A print service or makerspace can print the mould if you do not own a machine, and PLA is what the maker uses for the formed part, though the mould wants a plastic that holds its shape when hot.",
+      },
+      {
         id: "dm14",
         sub: "3D modelling",
         kind: "practice",
