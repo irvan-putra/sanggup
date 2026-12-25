@@ -29,8 +29,8 @@ delegation and common organizing tools), Money and FIRE (Indonesia focus),
 Writing and journalism, Swimming, Driving, Languages, Music, Math, Chess,
 Branding and creator, Client work (consulting and freelancing),
 Public speaking and presentation, Surveying people, Teaching and
-mentoring, Negotiation, Career moves and Hardware (3D modelling, printing
-and small builds). Each path lists its public sources and states its
+mentoring, Negotiation, Career moves and Craft (3D modelling, post-processing,
+hand craft, printing and small builds). Each path lists its public sources and states its
 limits.
 The home ends with a **skill map**: one node per path, its ring filling as
 stages are logged, and a line saying where you are. It is reachable from the

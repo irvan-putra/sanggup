@@ -71,7 +71,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.stage-card.done').count(),8);
  await page.locator('#back-to-tracks').click();
  // new tracks: every one has notes and sources, practice stages complete in order, state survives reload
- for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security and cyber security,/,35,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^Hardware,/,14,/not a professional CAD/]]) {
+ for (const [name,count,noteRe] of [[/^Home,/,8,/not an official KonMari course/],[/^Decisions and priorities,/,9,/does not rank tasks or make decisions/],[/^Focus and habits,/,15,/Pomodoro/],[/^Projects and business,/,13,/[Nn]ot an official course/],[/^Safety and emergencies,/,18,/does not make you a trained rescuer/],[/^Security and cyber security,/,35,/does not make you a security professional/],[/^Network and community,/,22,/does not contact anyone/],[/^Money and FIRE,/,11,/not personal financial/],[/^Writing and journalism,/,13,/does not write your book/],[/^Swimming,/,4,/No app can teach you to swim/],[/^Driving,/,4,/Reading cannot make you able to drive/],[/^Languages,/,5,/General method/],[/^Music,/,5,/Instrument-neutral/],[/^Math,/,6,/problem-solving method/],[/^Chess,/,6,/Beginner chess/],[/^Branding and creator,/,21,/does not write your profiles/],[/^Self care and calm,/,10,/not a medical service/],[/^Public speaking and presentation,/,12,/cannot listen to your talk/],[/^Surveying people,/,8,/does not run surveys/],[/^Teaching and mentoring,/,6,/does not teach for you/],[/^Negotiation,/,5,/does not negotiate for you/],[/^Coding,/,32,/does not run your code/],[/^Career,/,29,/does not apply for jobs/],[/^Craft,/,14,/not a professional CAD/]]) {
   await page.goto(url);
   await openTile(page,name);
   assert.match(await page.locator('#path-note').innerText(),noteRe);
@@ -97,7 +97,7 @@ async function openTile(page,name){
  // every stage has its own address, and the path carries the index of them
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
- await openTile(page,/^Hardware,/);
+ await openTile(page,/^Craft,/);
  {
   const cards=await page.locator('.stage-card').count();
   assert.equal(await page.locator('#path-index li').count(),cards);
@@ -110,7 +110,7 @@ async function openTile(page,name){
   // a cold load of a stage address opens the path on that stage
   await page.goto(url+'#hardware/print-a-window-that-stays-clear');
   await page.waitForTimeout(400);
-  assert.match(await page.locator('#path-title').innerText(),/Hardware/);
+  assert.match(await page.locator('#path-title').innerText(),/Craft/);
   assert.equal(await page.locator('#stage-dm9').count(),1);
   assert.ok(await page.locator('#stage-dm9').evaluate(el=>el.classList.contains('jump-target')));
   // the stage card carries the same address
@@ -133,7 +133,7 @@ async function openTile(page,name){
  assert.match(await page.locator('#stage-pr2').innerText(),/Finish the earlier slides steps/);
  assert.equal(await page.getByRole('button',{name:'Request sign-off',exact:true}).count(),1);
  // every stage card on every path renders real content, never schema gaps like "undefined"
- for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security and cyber security,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking and presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^Hardware,/]) {
+ for (const name of [/^Cooking,/,/^Home,/,/^Decisions and priorities,/,/^Focus and habits,/,/^Projects and business,/,/^Safety and emergencies,/,/^Security and cyber security,/,/^Network and community,/,/^Money and FIRE,/,/^Writing and journalism,/,/^Swimming,/,/^Driving,/,/^Languages,/,/^Music,/,/^Math,/,/^Chess,/,/^Branding and creator,/,/^Self care and calm,/,/^Public speaking and presentation,/,/^Surveying people,/,/^Teaching and mentoring,/,/^Negotiation,/,/^Coding,/,/^Career,/,/^Craft,/]) {
   await page.goto(url);
   await openTile(page,name);
   const cards=await page.locator('.stage-card').allInnerTexts();
@@ -330,7 +330,7 @@ async function openTile(page,name){
  });
  assert.equal(components.length,1,'the net has more than one component: '+JSON.stringify(components.map((c) => c.join('+'))) );
  assert.equal(components[0].length,25);
- assert.ok(components[0].includes('Math')&&components[0].includes('Hardware'));
+ assert.ok(components[0].includes('Math')&&components[0].includes('Craft'));
 
  // the landscape: every skill is placed from landscape.js, no two tiles overlap,
  // and the marker plus the nearest-three list agree with the artifact.
@@ -982,7 +982,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  // skipping is allowed, leaves one line rather than a form, and can be undone
  await page.evaluate(()=>localStorage.clear());
  await page.goto(url);
- await openTile(page,/^Hardware,/);
+ await openTile(page,/^Craft,/);
  await page.locator('#baseline-skip').click();
  assert.match(await page.locator('#baseline-card').innerText(),/No baseline for this path/);
  assert.match(await page.locator('#path-profile').innerText(),/You skipped the baseline/);
