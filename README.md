@@ -101,6 +101,14 @@ Clearance has not been done. What a clearance opinion can and cannot cover, the 
 Sign-off in this demo is not authenticated and is not proof of competency.
 Use synthetic practice notes only. No real learner records are required.
 
+## Setting up a clone
+
+Run `ci/install-hooks.sh` once after cloning. It points this clone's hooks at
+`ci/hooks`, so every push runs the same identity check `ci/push.sh` runs and
+refuses a commit that carries an address nobody here owns, whatever command is
+typed. `ci/push.sh` stays the explicit route, and patuh's identity gate is the
+backstop behind both.
+
 ## Tests
 
 Run `npm ci`, `npx playwright install chromium`, then `npm test`.
