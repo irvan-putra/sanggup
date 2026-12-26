@@ -1,6 +1,6 @@
 # Roadmap
 
-Sanggup is a prototype learning app: 25 skill paths, 408 stages, all local to the
+Sanggup is a prototype learning app: 25 skill paths, 409 stages, all local to the
 device. This file is the state of the app. The issues carry the detail, and the
 research numbers live there rather than here.
 

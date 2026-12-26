@@ -3715,6 +3715,19 @@ window.SANGGUP_TRACKS = [
           "On a lab's web target, submit a form once with the browser's developer tools open and write down the request: method, path, every parameter and cookie, and the response code. Then change one parameter by hand, send it again, and record what changed in the response. Done means both requests are written down and you have one sentence on what the server validated and what it did not.",
       },
       {
+        id: "cd91",
+        kind: "practice",
+        title: "Decompile one function and check it against the source",
+        lesson:
+          "A decompiler turns a binary back into something that reads like C, and the promo for a tool called ADA makes the case that this is now quick enough to be ordinary: its own demo opens /bin/bash, decompiles a function on a keystroke, and shows the types it inferred from the library calls. What a promo cannot show is how close the result is to the program. The C on screen is not the source: the names are the tool's guesses, comments and macros are gone, and an optimised build can fold several source lines into one expression. The honest check is comparison, and it needs a program whose source you still have.",
+        practice:
+          "Compile a small C file you wrote yourself with gcc -O2, and keep the source beside it. Open the binary in Ghidra, find one of your own functions, and read its decompiled C. Put that beside the source you wrote, then write three differences with the reason for each: a name the tool invented, a line optimisation merged, a type it had to infer from a call. Add one thing it got right that you could not have guessed from the assembly. Done means the three differences and the one right answer are written down beside both files. Ghidra's install notes ask for a 64-bit JDK 25 for the current release, and the target is your own program, never someone else's binary.",
+        tools: [
+          { label: "Kaji: Everything is open source if you try hard enough, read", url: "https://vanipy.com/kaji/everything-is-open-source/", note: "the promo this stage comes from, read frame by frame: what a decompiler recovers, what it cannot, and why its speed number measures speed and not correctness" },
+          { label: "Ghidra releases (National Security Agency)", url: "https://github.com/NationalSecurityAgency/ghidra/releases", note: "free, Apache 2.0; its install notes ask for a 64-bit JDK" },
+        ],
+      },
+      {
         id: "cd67",
         kind: "practice",
         title: "Write a write-up that teaches without spoiling",
