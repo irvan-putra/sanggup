@@ -3714,6 +3714,11 @@ window.SANGGUP_TRACKS = [
         practice:
           "On a lab's web target, submit a form once with the browser's developer tools open and write down the request: method, path, every parameter and cookie, and the response code. Then change one parameter by hand, send it again, and record what changed in the response. Done means both requests are written down and you have one sentence on what the server validated and what it did not.",
       },
+      // Placed inside Coding's cyber-security run rather than a path of its own:
+      // reading a compiled program is the next rung after Bandit, pwn.college,
+      // PortSwigger and the CyLab flags, and one stage does not justify a new
+      // path (Irvan, 26 December 2026). Not a joint: no other path teaches
+      // decompilation, so this stage shares no step with another.
       {
         id: "cd91",
         kind: "practice",
