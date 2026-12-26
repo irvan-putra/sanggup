@@ -10,6 +10,28 @@ const server = http.createServer((req,res)=>{
  try {if(fs.statSync(file).isDirectory()) file=path.join(file,'index.html');}catch{}
  try {res.setHeader('Content-Type', file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':file.endsWith('.svg')?'image/svg+xml':'text/html');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}
 });
+
+// Coverage from the run the test already does, rather than a second harness.
+async function writeCoverage(page){
+ const entries=await page.coverage.stopJSCoverage();
+ const origin=process.env.TEST_URL?new URL(process.env.TEST_URL).origin:null;
+ const files=[];
+ for(const entry of entries){
+  if(!entry.url||!entry.url.startsWith('http')) continue;
+  if(origin&&new URL(entry.url).origin!==origin) continue;
+  if(!new URL(entry.url).pathname.endsWith('.js')) continue;
+  let covered=0,total=0;
+  for(const fn of entry.functions){for(const range of fn.ranges){total++;if(range.count>0)covered++;}}
+  files.push({url:entry.url,covered,total});
+ }
+ const covered=files.reduce((n,f)=>n+f.covered,0);
+ const total=files.reduce((n,f)=>n+f.total,0);
+ const out=process.env.COVERAGE_OUT||path.join(root,'coverage-browser.json');
+ fs.writeFileSync(out,JSON.stringify({files,entries},null,1));
+ console.log(`browser coverage: ${files.length} scripts, ranges ${covered}/${total}`);
+ for(const f of files) console.log(`  ${new URL(f.url).pathname} ${f.covered}/${f.total}`);
+}
+
 async function openTile(page,name){
  const direct=page.getByRole('button',{name});
  if(await direct.count()===0){ await page.getByRole('button',{name:/^Career,/}).click(); }
@@ -20,6 +42,9 @@ async function openTile(page,name){
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true,args:['--no-sandbox']});
  try {
  const page=await browser.newPage({viewport:{width:390,height:844}});
+ // The page only runs here, so this run is also the only chance to measure it:
+ // coverage is collected from this browser and written beside the test.
+ await page.coverage.startJSCoverage({resetOnNavigation:false});
  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
  const url=process.env.TEST_URL||`http://127.0.0.1:${server.address().port}`;
  await page.goto(url);
@@ -1003,6 +1028,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  assert.equal(await page.locator('#baseline-card').count(),0);
  assert.deepEqual(errors,[]);
+ await writeCoverage(page);
  console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});
