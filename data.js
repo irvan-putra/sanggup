@@ -3432,6 +3432,22 @@ window.SANGGUP_TRACKS = [
         practice:
           "Model one service locally with synthetic numbers: a fixed number of workers, each taking a fixed time per request. Drive it twice with the same arrival pattern, once unbounded and once with a limit on active requests. Record accepted, rejected, completed, the latency of completed work and the peak queue length. Change only the limit, then only the arrival rate, and write a paragraph on which number moved and why. Do not claim to reproduce the keynote's graphs: they are illustrations.",
       },
+      // Placed in the engineering-hygiene run, after the queue stage: the condenser
+      // is a maintenance habit about files you already own, and it follows the hashing
+      // idea in cd65 without repeating it. Not a joint: no other path teaches it.
+      {
+        id: "cd92",
+        kind: "practice",
+        title: "Find the same file twice by hash, and merge one pair",
+        lesson:
+          "A file's name is a claim, not a fact: two names can hold the same bytes, and one name can hold different bytes on two machines. Joe Armstrong's answer in 2014 was to stop naming and address content by its hash, so that identity becomes something you check instead of something you maintain. The first half of that works today and git is built on it: an object's name is the hash of its content, so two paths with the same hash hold the same bytes, and anyone holding the bytes can confirm it without trusting the sender. The second half, merging files that are merely similar, he called unsolved after twenty years of thinking about it, and it still is: a hash proves identity and says nothing about similarity, so deciding that two near-copies should become one is a judgement you make and defend, not a test you run.",
+        practice:
+          "In a repository you own, list every tracked file with its SHA-256 and sort the list by hash. Two paths with the same hash are one file stored twice: remove one, and make the commit message say which hash proved it. Then take two files whose hashes differ but whose contents are close, a copy someone edited or a config with one line changed, diff them, and either merge them into one file that serves both or write one sentence saying why they must stay apart. Done means the hash list exists, one identical pair is proven by matching hashes with one copy removed, and one near-duplicate pair is merged or explained. Use SHA-256 rather than SHA-1: SHA-1 has had a published collision since 2017. Dedupe only files you own or are allowed to change, because a matching hash proves the bytes and not the permission.",
+        tools: [
+          { label: "Kaji: The mess we're in, Joe Armstrong on software that gets worse", url: "https://vanipy.com/kaji/the-mess-were-in/", note: "the talk this stage comes from: the condenser, why hashes replace names, and the similarity half its author left unsolved" },
+          { label: "git hash-object (Git documentation)", url: "https://git-scm.com/docs/git-hash-object", note: "the same idea at the heart of git: an object is named by the hash of its content" },
+        ],
+      },
       {
         id: "cd36",
         kind: "practice",
