@@ -63,6 +63,16 @@ research numbers live there rather than here.
   note](https://vanipy.com/kaji/lottie-rive-android-animation/). Nothing built.
   Issue #33.
 
+- [#34 sanggup: one sheet for the rules the inner pages share](https://github.com/irvan-putra/sanggup/issues/34)
+- [#37 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sanggup/issues/37)
+- [#38 Android unit tests fail when Robolectric cannot fetch its android-all jar](https://github.com/irvan-putra/sanggup/issues/38)
+- [#40 3D track: a build project from the $5.28 force-feedback glove finger](https://github.com/irvan-putra/sanggup/issues/40)
+- [#41 3D track: the motorised glove build as its own stage](https://github.com/irvan-putra/sanggup/issues/41)
+- [#42 3D track: a pepper ghost stage, glass at 45 degrees on a printed stand](https://github.com/irvan-putra/sanggup/issues/42)
+- [#43 Per-stage addresses, and an index of the stages on every skill page](https://github.com/irvan-putra/sanggup/issues/43)
+- [#44 Hardware tile, with 3D modelling as a tag inside it](https://github.com/irvan-putra/sanggup/issues/44)
+- [#45 Stage addresses in the stage own words, with the stage id kept as an alias](https://github.com/irvan-putra/sanggup/issues/45)
+
 ## Settled
 
 - **No layout tool beats his map.** Best of ten, d3-force retuned, still left 36
