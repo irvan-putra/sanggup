@@ -1,0 +1,479 @@
+:root {
+  --accent: #6d3fc0;
+  --accent-dark: #55309a;
+  --ink: #1c2420;
+  --muted: #66756d;
+  --paper: #f7f6f2;
+  --card: #ffffff;
+  --line: #e3e0d8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+header {
+  padding: 0.7rem 1rem 0.6rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.02em; line-height: 1.1; }
+.tagline { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin-bottom: 0.5rem; text-align: left; }
+.mascot { height: 4.2rem; width: auto; }
+
+.roles { display: flex; gap: 0.5rem; justify-content: center; }
+.role-btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.role-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+
+#track-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+/* A display rule beats the browser's own [hidden] rule, so hiding the grid for
+   the map view needs saying here or the cards stay on screen. */
+#track-list[hidden] { display: none; }
+.track-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 4.6rem;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.5rem 0.2rem;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+.track-card svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.track-card .tt { font-size: 0.74rem; font-weight: 600; line-height: 1.1; text-align: center; }
+@media (max-width: 360px) { .track-card .tt { font-size: 0.66rem; } .track-card { padding: 0.5rem 0.1rem; } }
+.track-card em { font-size: 0.62rem; font-style: normal; color: var(--muted); line-height: 1; }
+.track-card.planned { opacity: 0.6; cursor: default; }
+.track-card.planned svg { stroke: var(--muted); }
+.track-card:focus-visible, .role-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 560px) { #track-list { grid-template-columns: repeat(5, 1fr); } }
+
+.honesty-note {
+  background: #fdf3e0;
+  border: 1px solid #ecd9ac;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.stage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+}
+.stage-card.ahead { border-left: 3px dashed var(--muted); }
+.stage-card.jump-target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage-card header { display: flex; align-items: baseline; gap: 0.5rem; border: 0; padding: 0; background: none; text-align: left; }
+.stage-card h3 { margin: 0; font-size: 1.05rem; flex: 1; }
+.stage-num {
+  display: inline-block;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  line-height: 1.6rem;
+  font-size: 0.9rem;
+}
+.stage-card.ahead .stage-num { background: var(--muted); }
+.kind { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.task { background: var(--paper); border-radius: 8px; padding: 0.55rem 0.7rem; }
+.tools-line { font-size: 0.9rem; border-left: 3px solid var(--accent); padding-left: 0.6rem; }
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button.primary:hover { background: var(--accent-dark); }
+
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+
+.share-box { margin: 0.2rem 0 0.8rem; }
+.share-box summary { cursor: pointer; color: var(--accent); }
+.qr-wrap { margin: 0.5rem 0; }
+.qr-wrap svg { width: 160px; height: 160px; background: #fff; border-radius: 6px; }
+
+.code-box {
+  border: 1px dashed var(--accent);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+}
+.code-box strong { font-size: 1.3rem; letter-spacing: 0.15em; }
+
+.done-label { color: var(--accent-dark); font-weight: 600; margin: 0.3rem 0 0; }
+.muted { color: var(--muted); }
+
+.code-row { display: flex; gap: 0.5rem; margin: 0.4rem 0 1rem; flex-wrap: wrap; }
+.code-row input {
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 9rem;
+  text-transform: uppercase;
+}
+.code-row button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.code-row button.primary { border: 0; background: var(--accent); color: #fff; }
+
+.request-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.archive-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.badge {
+  background: #e9ddf8;
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+label { display: block; font-size: 0.9rem; margin: 0.6rem 0 0.2rem; }
+input {
+  font-size: 1rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 26rem;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+
+.path-note {
+  margin: 0.6rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--muted);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.path-more {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  font-size: 0.92rem;
+}
+.path-index {
+  margin: 0 0 1.2rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.path-index h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.path-index ol { margin: 0; padding-left: 1.5rem; }
+.path-index li { margin: 0.1rem 0; }
+.path-index a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.path-index a:hover { border-bottom-color: var(--accent); }
+.path-index .index-done a { color: var(--muted); }
+.path-index .index-locked a { color: var(--muted); }
+.stage-permalink {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0 0.15rem;
+}
+.stage-permalink:hover { color: var(--accent); }
+.sources { margin: 1rem 0; font-size: 0.92rem; }
+.sources summary { cursor: pointer; }
+.sources a { overflow-wrap: anywhere; }
+
+/* Study group plans */
+.plan-section { margin-top: 1.6rem; }
+.plan-card { background: var(--paper, #f5f1ea); border: 1px solid #ddd5c7; border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0.55rem 0; }
+.plan-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.plan-card h4 { margin: 0.2rem 0; font-size: 1.02rem; }
+.plan-card label { display: block; margin-top: 0.5rem; font-size: 0.9rem; }
+.plan-card input { width: 100%; max-width: 22rem; padding: 0.35rem 0.5rem; margin-top: 0.15rem; }
+.plan-week { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+
+/* sub-skill tag on a stage, and the sub-skill line on a path */
+.path-subs {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.88rem;
+  color: var(--accent-dark);
+}
+.sub-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+/* skill map at the bottom of the home */
+.skill-map { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.skill-map h2 { font-size: 1.05rem; margin: 0 0 0.3rem; }
+#map-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 0.55rem 0.4rem;
+  margin: 0.8rem 0 0.6rem;
+}
+.map-node { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-align: center; }
+.map-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--p, 0%), var(--line) 0);
+}
+.map-ring::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.map-ring svg {
+  position: relative;
+  z-index: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-node:not(.started) .map-ring svg { stroke: var(--muted); }
+.map-node.complete .map-ring { background: conic-gradient(var(--accent) 100%, var(--line) 0); }
+.map-name { font-size: 0.66rem; font-weight: 600; line-height: 1.15; }
+.map-count { font-size: 0.64rem; color: var(--muted); line-height: 1.1; }
+.map-where { font-size: 0.82rem; margin: 0.5rem 0 0; }
+.map-legend { font-size: 0.78rem; margin-top: 0.2rem; }
+
+/* The skill map is a net: paths that share a step are drawn joined, with a dot
+   where their wires meet. The net box keeps a fixed aspect ratio so the wires
+   and the tiles share one coordinate space, and its font-size scales with the
+   phone so the labels keep their proportions. */
+.map-summary { font-size: 0.9rem; font-weight: 600; margin: 0.5rem 0 0; }
+.map-net { position: relative; width: 100%; aspect-ratio: 390 / 1120; font-size: 4.1vw; margin: 0.6rem 0 0.2rem; }
+@media (min-width: 560px) { .map-net { font-size: 22px; max-width: 430px; } }
+.map-net svg.map-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-net svg.map-wires line, .map-net svg.map-wires path { stroke: var(--line); stroke-width: 2.5; fill: none; }
+.map-node-net { position: absolute; transform: translate(-50%, -50%); width: 5.2em; }
+.map-node-net .map-ring { width: 2.4em; height: 2.4em; }
+.map-node-net .map-ring svg { width: 0.95em; height: 0.95em; }
+.map-node-net .map-name { font-size: 0.62em; }
+.map-node-net .map-count { font-size: 0.6em; }
+.map-nearest { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.6rem 0.7rem; margin: 0 0 0.8rem; }
+.map-nearest .nearest-title { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 700; }
+.nearest-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 0.45rem 0; cursor: pointer; }
+.nearest-row:first-of-type { border-top: 0; }
+.nearest-row .nr-name { display: block; font-weight: 700; font-size: 0.9rem; }
+.nearest-row .nr-why { display: block; font-size: 0.76rem; color: var(--muted); }
+/* A shared step is a small muted dot where its wires meet, not a badge: the
+   wires are the thing to read, and a numbered diamond out-shouted them. The dot
+   is 9px so it does not cover the wires, with a 45px tap target around it. */
+.map-joint { position: absolute; transform: translate(-50%, -50%); width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #2f6b5b; opacity: 0.8; cursor: pointer; }
+.map-joint span { display: none; }
+.map-joint::before { content: ''; position: absolute; inset: -18px; border-radius: 50%; }
+.map-joint:hover, .map-joint:focus-visible { background: var(--accent-dark); opacity: 1; outline: 2px solid var(--accent-dark); outline-offset: 4px; }
+/* The name of the dot being pointed at, floating over the map. It sits above
+   the tiles and the wires and is allowed to cover them: nothing moves to make
+   room for it, because it takes no space in the layout. */
+.map-joint-tip { position: absolute; z-index: 6; display: none; max-width: min(236px, 66%); padding: 0.28rem 0.42rem 0.24rem; border: 1px solid var(--line); border-radius: 0.45rem; background: #fff; box-shadow: 0 3px 12px rgba(20, 30, 25, 0.2); font-size: 0.7em; line-height: 1.18; color: var(--ink, #1c2420); white-space: normal; overflow-y: auto; overflow-x: hidden; }
+.map-joint-tip[data-show="on"] { display: block; }
+
+.map-joint-tip .joint-title { font-weight: 700; margin: 0 0 0.12rem; font-size: 1em; }
+.map-joint-tip .joint-note { margin: 0 0 0.3rem; font-size: 0.9em; color: var(--muted); }
+.joint-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 0.45rem 0; cursor: pointer; color: inherit; }
+.joint-row .jr-path { display: block; font-weight: 600; font-size: 0.85rem; }
+.joint-row .jr-stage { display: block; font-size: 0.8rem; }
+.joint-row .jr-at { display: block; font-size: 0.72rem; color: var(--muted); }
+.map-joint-tip .joint-row { padding: 0.16rem 0; }
+.map-joint-tip .joint-row .jr-path { font-size: 1em; }
+.map-joint-tip .joint-row .jr-stage { font-size: 0.92em; }
+.map-joint-tip .joint-row .jr-at { font-size: 0.84em; }
+.map-sub { font-size: 0.9rem; margin: 1rem 0 0; }
+
+/* Map edit mode (?edit). Nothing here is reachable without the query
+   parameter: map-edit.js does not run at all otherwise. */
+.map-edit { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.8rem; margin: 0 0 0.8rem; font-size: 0.8rem; }
+.map-edit-title { font-weight: 700; margin: 0 0 0.2rem; }
+.map-edit-note { margin: 0 0 0.4rem; color: var(--muted); }
+.map-edit-stats { margin: 0 0 0.5rem; font-weight: 600; }
+.map-edit-stats.bad { color: #b3261e; }
+.map-edit-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0 0 0.5rem; }
+.map-edit-out { width: 100%; min-height: 8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; line-height: 1.35; border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.4rem; background: #fff; }
+.map-edit-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-edit-wires line { stroke: var(--line); stroke-width: 1; }
+/* The routed wires describe the committed layout, so they have no place on a
+   canvas being arranged. Keyed on the attribute so a redraw cannot bring them
+   back. */
+#map-net[data-edit="on"] svg.map-wires { display: none; }
+#map-net[data-edit="on"] .map-node-net, #map-net[data-edit="on"] .map-joint { cursor: pointer; }
+.map-node-net.map-clash .map-ring { box-shadow: 0 0 0 3px #b3261e; }
+/* A wire running through a tile is a different complaint from two tiles
+   overlapping, so it gets a different shape as well as a different colour: a
+   dashed amber outline, which sits outside the red ring and the purple
+   selection ring and survives both being on the same tile. */
+.map-node-net.map-through { outline: 2px dashed #b26a00; outline-offset: 3px; border-radius: 0.6rem; }
+.map-edit-label { display: block; margin: 0.5rem 0 0.2rem; font-weight: 600; }
+.map-joint { touch-action: none; }
+/* A selected object in edit mode has to be obvious at phone size, and it has to
+   survive being moved: a thick outline plus a lift, not a colour shift. */
+.map-node-net.map-selected .map-ring { box-shadow: 0 0 0 4px var(--accent-dark); }
+.map-joint.map-selected { background: var(--accent-dark); opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-dark) 35%, transparent); }
+.map-edit-picking .map-node-net, .map-edit-picking .map-joint { cursor: crosshair; }
+
+/* What you can do: the starting tasks, the optional level under a done stage,
+   the re-check, and the profile. Additive to the tick: every block here sits
+   beside an existing one and none of the counts above changes. */
+.path-measure { display: grid; gap: 0.6rem; margin: 0.8rem 0 0; }
+.measure-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+}
+.measure-card h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.measure-card p { margin: 0.2rem 0 0.5rem; font-size: 0.9rem; }
+.measure-card button {
+  font: inherit;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  margin: 0.2rem 0.35rem 0 0;
+}
+.measure-card button.primary { border: 0; background: var(--accent); color: #fff; }
+.measure-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.baseline-list { list-style: none; padding: 0; margin: 0.4rem 0 0.2rem; display: grid; gap: 0.35rem; }
+.baseline-list li { display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; font-size: 0.9rem; overflow-wrap: anywhere; }
+.baseline-list li span { flex: 1; min-width: 0; }
+.baseline-list select {
+  flex: 0 0 auto;
+  max-width: 58%;
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.recheck-list { list-style: none; padding: 0; margin: 0.3rem 0 0; display: grid; gap: 0.4rem; }
+.recheck-list li { display: flex; gap: 0.5rem; justify-content: space-between; align-items: center; font-size: 0.9rem; overflow-wrap: anywhere; }
+.recheck-list li > span:first-child { min-width: 0; }
+.recheck-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
+.level-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.45rem; }
+.level-q { font-size: 0.85rem; color: var(--muted); }
+.level-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  cursor: pointer;
+}
+.level-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.level-hint, .level-now { font-size: 0.8rem; color: var(--muted); flex-basis: 100%; }
+.path-profile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  margin: 0.6rem 0 0.8rem;
+}
+.path-profile h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.path-profile h3 .muted { font-weight: 400; font-size: 0.85rem; }
+.path-profile p { margin: 0.2rem 0 0.5rem; font-size: 0.9rem; }
+.profile-list { margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.9rem; }
+.profile-list li { margin: 0.15rem 0; }

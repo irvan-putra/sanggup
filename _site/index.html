@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sanggup — learn by doing</title>
+<meta name="description" content="sanggup: short lessons for real-life skills. Progress means doing the thing, not finishing a quiz.">
+<link rel="stylesheet" href="styles.css?v=0.2.6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img class="mascot" src="mascot.svg" alt="Sang the gecko, the sanggup mascot">
+    <div><h1>sanggup</h1><p class="tagline">learn by doing</p></div>
+  </div>
+  <nav class="roles" aria-label="Choose your role">
+    <button id="role-learner" class="role-btn">I'm learning</button>
+    <button id="role-teacher" class="role-btn">I'm teaching</button>
+    <button id="map-btn" class="role-btn" aria-controls="skill-map">Map</button>
+  </nav>
+</header>
+
+<main>
+  <section id="learner-view" hidden>
+    <div id="track-list"></div>
+    <section id="skill-map" class="skill-map" hidden aria-label="Skill map">
+      <div id="map-nearest" class="map-nearest" hidden></div>
+      <div id="map-net" class="map-net" aria-label="Skill landscape"></div>
+    </section>
+    <div id="path-view" hidden>
+      <button id="back-to-tracks" class="link-btn">&larr; all skills</button>
+      <h2 id="path-title"></h2>
+      <p id="path-tagline" class="muted"></p>
+      <p id="path-subs" class="path-subs" hidden></p>
+      <div class="honesty-note">
+        Lessons show you the steps. They don't prove you can do them on
+        your own. Milestones record a mentor review, not a certificate. This demo does not verify who signs off.
+      </div>
+      <p id="path-note" class="path-note" hidden></p>
+      <p id="path-more" class="path-more" hidden></p>
+      <div id="path-measure" class="path-measure" hidden></div>
+      <p id="measure-status" class="muted" role="status" hidden></p>
+      <nav id="path-index-wrap" class="path-index" aria-label="Stages in this path" hidden>
+        <h3 id="path-index-title">Stages in this path</h3>
+        <ol id="path-index"></ol>
+      </nav>
+      <section id="path-profile" class="path-profile" hidden aria-label="What you can do in this path"></section>
+      <div id="stage-list"></div>
+      <section id="plan-section" class="plan-section">
+        <h3>Study group plan</h3>
+        <p class="muted">Make a weekly rhythm for this path and share it as a
+        link. The plan travels inside the link; each member imports it on their
+        own device and reports for themselves in the group's own chat. No
+        member list, no chat inside sanggup, no comparing.</p>
+        <div id="plan-list"></div>
+        <div id="plan-maker"></div>
+      </section>
+      <details id="path-sources-wrap" class="sources" hidden>
+        <summary>Sources for this path</summary>
+        <ul id="path-sources"></ul>
+      </details>
+      <h3>Done</h3>
+      <div id="archive-list"></div>
+    </div>
+  </section>
+
+  <section id="teacher-view" hidden>
+    <h2>Instructor sign-off</h2>
+    <p class="honesty-note">Same-device demo only. Switch roles here to try a review.
+    Codes are not shared across devices. There is no identity verification:
+    these records are not proof of competency or a qualification.</p>
+    <p class="muted">
+      Learners ask you to sign off practical milestones: things they have to
+      actually do, not quiz questions. Watch or check the result, then decide.
+    </p>
+    <label for="code-input">Sign-off code from the learner</label>
+    <div class="code-row">
+      <input id="code-input" inputmode="latin" maxlength="6" placeholder="e.g. K7M2QP" autocomplete="off">
+      <button id="code-lookup">Find request</button>
+    </div>
+    <div id="request-detail"></div>
+    <h3>Pending on this device</h3>
+    <div id="pending-list"></div>
+    <h3>Signed off</h3>
+    <div id="signed-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>sanggup prototype 0.2.5 · demo data stays on this device, nothing is sent anywhere.</p>
+  <p><a href="https://github.com/irvan-putra/sanggup">Source code</a> · AGPL-3.0</p>
+  <p>Android: <a href="https://github.com/irvan-putra/sanggup/releases/download/v0.2.4/sanggup-v0.2.4.apk">test build v0.2.4 (APK)</a>. The APK bundles the lessons at build time; this web version carries the latest.</p>
+</footer>
+
+<script src="data.js?v=0.2.5"></script>
+    <script src="landscape.js?v=0.2.5"></script>
+    <script src="landscape-edges.js?v=0.2.5"></script>
+    <script src="map-edit.js?v=0.2.5" defer></script>
+<script src="vendor/qrcode.js?v=0.2.5"></script>
+<script src="app.js?v=0.2.5"></script>
+<p class="ai-note" style="text-align:center;font:12px/1.4 system-ui,sans-serif;opacity:.7;margin:24px 12px">Built with AI assistance (Instinct and others). Not everything has been reviewed by Irvan.</p>
+</body>
+</html>
