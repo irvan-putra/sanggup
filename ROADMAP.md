@@ -72,6 +72,7 @@ research numbers live there rather than here.
 - [#43 Per-stage addresses, and an index of the stages on every skill page](https://github.com/irvan-putra/sanggup/issues/43)
 - [#44 Hardware tile, with 3D modelling as a tag inside it](https://github.com/irvan-putra/sanggup/issues/44)
 - [#45 Stage addresses in the stage own words, with the stage id kept as an alias](https://github.com/irvan-putra/sanggup/issues/45)
+- [#46 Collect coverage from the browser run that already exists](https://github.com/irvan-putra/sanggup/issues/46)
 
 ## Settled
 
