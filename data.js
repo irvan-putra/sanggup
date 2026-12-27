@@ -4483,6 +4483,7 @@ window.SANGGUP_TRACKS = [
       { label: "MuJoCo Menagerie: models of arms, quadrupeds and humanoids, each with its own licence", url: "https://github.com/google-deepmind/mujoco_menagerie" },
       { label: "MuJoCo Playground: environments, tasks and sim-to-hardware workflows", url: "https://github.com/google-deepmind/mujoco_playground" },
       { label: "Kaji: DeepMind's robotics stack, the ten links checked (read 27 Dec 2026)", url: "https://vanipy.com/kaji/deepmind-robotics-stack/" },
+      { label: "Yamin Aghayev: She Turns Ordinary Plastic Mesh Into Luxury Handbags (a repost; its description credits solange.desiign)", url: "https://youtube.com/shorts/YcHT7nv94xs" },
     ],
     stages: [
       {
@@ -4833,6 +4834,21 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "PVC fittings, two check valves and two buckets from a hardware shop; Clemson's $150 to $200 is a 2019 US materials figure for a 3/4-inch build, and a smaller bench model costs less. No printer, no electronics, no mains water, and nothing here connects to a house's plumbing.",
+      },
+      {
+        id: "dm23",
+        sub: "hand craft",
+        kind: "practice",
+        title: "Stitch a stiff panel out of plastic canvas",
+        lesson:
+          "Plastic canvas is a sheet of stiff plastic grid, and it does two jobs at once: it holds the shape, and it gives every stitch a hole to go through. The short opens on a plain white sheet, a ball of twisted cord and a finished panel, and the panels are what make the bags: a flat piece stays flat, a fold keeps its crease, and a bag built from them stands up on a table with no frame inside. The cord is worked through the holes in rows until the grid is covered, each stitch looping through the row below, so the surface reads as knitted and the white grid shows through as short dashes where two rows do not quite meet. The cut edge is worked over too: a line of stitches along the border and, on the pieces in the clip, a row of scalloped loops over the edge. The panels are then joined edge to edge with the same cord, and the metal parts go through the grid: a turn-lock plate on the flap, a zip along the top edge, D-rings at the sides for a chain, with a bought handle and a tied ribbon on top. The clip never names the stitch, never shows the tip of the tool, and never says how many holes to the inch the sheet has.",
+        practice:
+          "Cover one panel and finish one edge. Cut a piece of plastic canvas about the size of a postcard, count the holes along one edge and write that number down, then work rows of twisted cord or yarn through the holes until no white grid shows in the middle. Finish one cut edge with a line of stitches, corner included, and time the panel. Then put it beside the panels in the clip and write three differences: how even the rows are, what happens at the corner, and whether your surface has the same fine ribbing or reads flatter. Done means the panel exists, the hole count and the time are written down, and the three differences are named with what you would change next time.",
+        tools: [
+          { label: "Yamin Aghayev: She Turns Ordinary Plastic Mesh Into Luxury Handbags", url: "https://youtube.com/shorts/YcHT7nv94xs", note: "video, 0:23: the sheet and the cord, the stitched panels and their scalloped edges, then the zip, the hardware and the finished bags" },
+        ],
+        toolsNote:
+          "A sheet of plastic canvas, a ball of twisted cord and a needle or a hook are the whole kit; the clip never shows the tool's tip, so which of the two you use is left open. The hardware, the chain, the handle and the ribbon are bought, and the clip does not say where or which. No printer and no machine are needed.",
       },
     ],
   },
