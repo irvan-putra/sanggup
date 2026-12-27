@@ -1071,6 +1071,14 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  assert.equal(await page.evaluate(()=>{
   try { JSON.parse(localStorage.getItem('sanggup-demo-v1')); return true; } catch (e) { return false; }
  }),true,'the next write replaces the unreadable save');
+ // A hash that names no path falls back to the list rather than an empty screen, and the
+ // "I'm teaching" role opens the teacher's own view.
+ await page.goto(url+'#nosuchpath');
+ await page.locator('.track-card').first().waitFor();
+ assert.equal(await page.locator('.track-card:not(:disabled)').count(),25,'a hash that names nothing falls back to the list');
+ await page.locator('#role-teacher').click();
+ await page.locator('#teacher-view:not([hidden])').waitFor();
+ assert.ok((await page.locator('#teacher-view').innerText()).trim().length>0,'the teaching view says something');
  await writeCoverage(page);
  console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
