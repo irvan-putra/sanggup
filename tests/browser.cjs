@@ -1047,6 +1047,30 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  assert.equal(await page.locator('#baseline-card').count(),0);
  assert.deepEqual(errors,[]);
+ // A plan someone sent arrives as one stored value, and the page files it without asking:
+ // that is how a link from another person becomes a plan here.
+ await page.evaluate(()=>{
+  localStorage.setItem('sanggup-incoming-plan',JSON.stringify({
+   v:1,id:'plan-imported-1',pathId:'cooking',name:'From a friend',stages:[{id:'c1'},{id:'c2'}],perWeek:2,
+  }));
+ });
+ await page.reload();
+ const imported=await page.evaluate(()=>{
+  const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1')||'{}');
+  return (raw.plans||[]).map((p)=>p.id);
+ });
+ assert.deepEqual(imported,['plan-imported-1'],'a plan that arrives in storage is filed once');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('sanggup-incoming-plan')),null,'the incoming plan is consumed');
+ // A saved state that cannot be read falls back to a fresh one rather than a blank page.
+ await page.evaluate(()=>localStorage.setItem('sanggup-demo-v1','{not json'));
+ await page.reload();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.ok(await page.locator('.stage-card').count()>0,'a corrupt save still opens the page it was on');
+ // The corrupt value is only replaced when the page next writes: one tap does it.
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ assert.equal(await page.evaluate(()=>{
+  try { JSON.parse(localStorage.getItem('sanggup-demo-v1')); return true; } catch (e) { return false; }
+ }),true,'the next write replaces the unreadable save');
  await writeCoverage(page);
  console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
