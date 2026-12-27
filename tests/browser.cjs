@@ -15,11 +15,29 @@ const server = http.createServer((req,res)=>{
 async function writeCoverage(page){
  const entries=await page.coverage.stopJSCoverage();
  const origin=process.env.TEST_URL?new URL(process.env.TEST_URL).origin:null;
- const files=[];
+ // The run loads the page many times, and each load reports its own functions for the same script
+ // URL. Counting those as separate files inflates the total and hides the merge: a range is
+ // covered when any load ran it, so merge by URL and take the highest count per range.
+ const byUrl=new Map();
  for(const entry of entries){
   if(!entry.url||!entry.url.startsWith('http')) continue;
   if(origin&&new URL(entry.url).origin!==origin) continue;
   if(!new URL(entry.url).pathname.endsWith('.js')) continue;
+  let merged=byUrl.get(entry.url);
+  if(!merged){ merged={url:entry.url,functions:[]}; byUrl.set(entry.url,merged); }
+  for(const fn of entry.functions){
+   const key=(f)=>`${f.functionName}@${f.ranges.length?f.ranges[0].startOffset:-1}`;
+   let target=merged.functions.find((f)=>key(f)===key(fn));
+   if(!target){ target={functionName:fn.functionName,isBlockCoverage:fn.isBlockCoverage,ranges:[]}; merged.functions.push(target); }
+   for(const range of fn.ranges){
+    const seen=target.ranges.find((r)=>r.startOffset===range.startOffset&&r.endOffset===range.endOffset);
+    if(seen) seen.count=Math.max(seen.count,range.count);
+    else target.ranges.push({startOffset:range.startOffset,endOffset:range.endOffset,count:range.count});
+   }
+  }
+ }
+ const files=[];
+ for(const entry of byUrl.values()){
   let covered=0,total=0;
   for(const fn of entry.functions){for(const range of fn.ranges){total++;if(range.count>0)covered++;}}
   files.push({url:entry.url,covered,total});
@@ -27,7 +45,7 @@ async function writeCoverage(page){
  const covered=files.reduce((n,f)=>n+f.covered,0);
  const total=files.reduce((n,f)=>n+f.total,0);
  const out=process.env.COVERAGE_OUT||path.join(root,'coverage-browser.json');
- fs.writeFileSync(out,JSON.stringify({files,entries},null,1));
+ fs.writeFileSync(out,JSON.stringify({files,entries:[...byUrl.values()]},null,1));
  console.log(`browser coverage: ${files.length} scripts, ranges ${covered}/${total}`);
  for(const f of files) console.log(`  ${new URL(f.url).pathname} ${f.covered}/${f.total}`);
 }
