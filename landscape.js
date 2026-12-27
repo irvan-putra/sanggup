@@ -17,7 +17,7 @@ window.SANGGUP_LANDSCAPE = {
   "skills": 25,
   "pairs": 300,
   "tiedPairs": 49,
-  "aboveThreshold": 5,
+  "aboveThreshold": 6,
   "meanTiedPx": 208,
   "meanUntiedPx": 490
  },

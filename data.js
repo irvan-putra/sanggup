@@ -3109,6 +3109,10 @@ window.SANGGUP_TRACKS = [
       { label: "CS Unplugged: computer science without a computer", url: "https://www.csunplugged.org/en/" },
       { label: "CS Unplugged: Plugging It In, the same activities in Python, Scratch and block-based challenges", url: "https://www.csunplugged.org/en/plugging-it-in/" },
       { label: "Kaji: Haskell Indonesia, the CIS 194 translation read, with what its licence allows", url: "https://vanipy.com/kaji/haskell-indonesia/" },
+      { label: "Kaji: DeepMind's robotics stack, the ten links checked (read 27 Dec 2026)", url: "https://vanipy.com/kaji/deepmind-robotics-stack/" },
+      { label: "Gemini API: Gemini Robotics ER, capabilities and pricing (read 27 Dec 2026)", url: "https://ai.google.dev/gemini-api/docs/robotics-overview" },
+      { label: "github: google-deepmind/gemini-robotics-sdk (README: not an officially supported Google product; Trusted Tester Program)", url: "https://github.com/google-deepmind/gemini-robotics-sdk" },
+      { label: "github: google-deepmind/mujoco (Apache-2.0, public since August 2021)", url: "https://github.com/google-deepmind/mujoco" },
     ],
     stages: [
       {
@@ -3872,6 +3876,32 @@ window.SANGGUP_TRACKS = [
           "Do the first four steps for one PAN task. Read its page and write down what it asks for and what a submission must contain. Register at CLEF and on TIRA when that edition opens, and note the date it opens for 2027, which is still TBA. Download the training data, since a past edition's data is public on its task page, and run the task's baseline unchanged on your own machine, recording the number it scores. Done means the baseline ran and you have its score, not that you entered the competition. After that, the season is a decision you make with the plan from the previous stage in hand.",
       },
       {
+        id: "cd93",
+        kind: "practice",
+        title: "Separate the code from the weights",
+        lesson:
+          "A repository being open says nothing about the model inside it. A post can list ten links and call it a stack; the useful question is what each link actually gives you. Three different things get called open: code you can clone (MuJoCo, Apache-2.0, public since August 2021), data you can download (Open X-Embodiment, robot episodes in one format), and a model you can only call (Gemini Robotics 2.5 sits behind a trusted-tester waitlist, and the ER model is a preview endpoint with a price list). The SDK is the clearest case: Apache-2.0 code whose own README says it is not an officially supported Google product and that most of what it does needs the tester program. A stack can be open at every layer except the one that thinks. The check costs a minute: the licence file, the archive banner, the README's access sentence, and the price page.",
+        practice:
+          "Take one claim of the form 'X is open source', from a post, a README or your own project. Write four lines: the licence; whether the repository is archived or says it is no longer maintained; what the README says you need before you can use it (an account, a waitlist, a GPU); and what it costs per million tokens or per hour, if anything. Then one sentence: what part of it you could use tonight. Done means the four lines are written and one of them surprised you.",
+        tools: [
+          { label: "Kaji: DeepMind's robotics stack, the ten links checked", url: "https://vanipy.com/kaji/deepmind-robotics-stack/", note: "web, read: each link against its own page, and which of the ten are archived" },
+          { label: "google-deepmind/gemini-robotics-sdk", url: "https://github.com/google-deepmind/gemini-robotics-sdk", note: "the SDK, Apache-2.0, with the 'not an officially supported Google product' line in its README" },
+        ],
+      },
+      {
+        id: "cd94",
+        kind: "practice",
+        title: "Trace one robot command from camera to motor",
+        lesson:
+          "A robot that follows 'put the apple in the bowl' runs a chain, and every link in it can be open, rented or missing. A camera frame and the sentence go to an embodied-reasoning model, which finds the apple and plans the steps; a vision-language-action model turns the plan into joint targets; an SDK sends those targets to the hardware; a simulator lets you test the whole chain before anything moves. Writing the chain down, with the boundary of each piece marked, is what separates 'I read about a stack' from 'I know where it breaks'. The failures live at the seams you did not check: a plan in normalised image coordinates that your robot API cannot use, a model that needs a GPU you do not have, a simulator model whose licence is not the repository's licence.",
+        practice:
+          "Draw the chain for one task, 'pick up the cup', as five boxes: sense, plan, act, transmit, simulate. Under each box write what you would use and whether it is code you run, an API you call, or hardware. Mark the two seams you cannot test at home, and for each write the smallest substitute that keeps you moving: a recorded video instead of a camera, a scripted joint sequence instead of the policy, a Menagerie model instead of your own robot.",
+        tools: [
+          { label: "Gemini API: Gemini Robotics ER", url: "https://ai.google.dev/gemini-api/docs/robotics-overview", note: "the plan step: endpoints, limits and the price table" },
+          { label: "MuJoCo Playground", url: "https://github.com/google-deepmind/mujoco_playground", note: "the simulate step: environments and tasks, with hardware workflows" },
+        ],
+      },
+      {
         id: "cd77",
         kind: "practice",
         title: "Write the type before the function",
@@ -4403,6 +4433,9 @@ window.SANGGUP_TRACKS = [
       { label: "MinikPide: Feeling an Object That Doesn't Exist ($5 VR Glove)", url: "https://youtu.be/eax7zgx3JAM" },
       { label: "Kaji: a force-feedback glove finger for $5.28", url: "https://vanipy.com/kaji/force-feedback-glove-finger/" },
       { label: "Kaji: Pepper's Ghost, a floating image you can build at home", url: "https://vanipy.com/kaji/pepper-ghost/" },
+      { label: "MuJoCo Menagerie: models of arms, quadrupeds and humanoids, each with its own licence", url: "https://github.com/google-deepmind/mujoco_menagerie" },
+      { label: "MuJoCo Playground: environments, tasks and sim-to-hardware workflows", url: "https://github.com/google-deepmind/mujoco_playground" },
+      { label: "Kaji: DeepMind's robotics stack, the ten links checked (read 27 Dec 2026)", url: "https://vanipy.com/kaji/deepmind-robotics-stack/" },
     ],
     stages: [
       {
@@ -4553,6 +4586,21 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "An ESP32 board, an N20 geared motor, a DRV8833 driver, two potentiometers and a 6 V supply are the parts. The driver and the motor leads need soldering; the rest works on a breadboard.",
+      },
+      {
+        id: "dm21",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Simulate the mechanism before you print it",
+        lesson:
+          "A printed linkage that fights itself costs a night of printing to find out. MuJoCo is a physics engine you install with pip, and MuJoCo Menagerie carries ready models of industrial arms, quadrupeds and humanoids, each with its own licence file; MuJoCo Playground adds tasks and hardware workflows on top. Loading an arm, moving its joints and watching what the geometry does answers in minutes what a slicer cannot: where the linkage binds, how far the finger really travels, and how much torque the joint is asked for. The model is not your print: tolerances, flex and the weight of your filament are not in it, so a simulation rules designs out, it does not sign one off.",
+        practice:
+          "Load one arm or gripper from Menagerie in MuJoCo and move it through the range your printed linkage would use. Write down three numbers: the joint angle where your linkage would bind, the travel at the tip, and the torque the joint is asked for at the heaviest point. Then compare with the printed part: which of the three did the print change, and by how much. Done means the three numbers are written down and you can say which one the simulation could not have told you.",
+        tools: [
+          { label: "MuJoCo", url: "https://github.com/google-deepmind/mujoco", note: "free, Apache-2.0; pip install mujoco, or the prebuilt binaries" },
+          { label: "MuJoCo Menagerie", url: "https://github.com/google-deepmind/mujoco_menagerie", note: "the models; each model directory carries its own licence" },
+          { label: "Kaji: DeepMind's robotics stack", url: "https://vanipy.com/kaji/deepmind-robotics-stack/", note: "web, read: which parts are open, and what a laptop can run" },
+        ],
       },
       {
         id: "dm13",
