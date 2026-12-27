@@ -218,6 +218,21 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Tidy, organize and clean one room or one corner using the approach you prefer, following the product labels. Someone you live with or a mentor looks at the result and signs off.",
       },
+      {
+        id: "hm5",
+        kind: "practice",
+        title: "Measure the water before you buy a pump",
+        lesson:
+          "Choosing how water gets up to a tank is three measurements and one multiplication. Lift is the vertical height from the water's surface at the source to where the water has to arrive, taken with a tape or a hose filled with water, not paced along the pipe. Flow is how much the source gives in a minute, measured by timing a bucket. Fall is the drop the source offers over the run you could give it, and it only matters if you are considering a ram. The three answers point at different machines. Carrying costs time and nothing else. An electric pump lifts whatever you ask, and adds a power bill and a dependence on power. A ram needs a fall of at least about a metre, spends most of the water it uses, and delivers source flow times the fall divided by the lift, times an efficiency of about 0.6: at a lift thirty times the fall, one litre in fifty. This stage is measuring and arithmetic only. It does not touch a pipe, and plumbing that holds pressure in a house is a plumber's job.",
+        practice:
+          "Measure your own water. Write the vertical lift from the surface of your source, a ground tank, a well or the mains inlet, to the tank or tap it has to reach, in metres, and say how you measured it. Time a bucket at the source and write the flow in litres a minute. If you have a fall to work with, measure that too. Then compute what a ram would deliver: source flow times 0.6, times the fall divided by the lift, in the same units, turned into litres a day. Compare that with what you use in a day, from a meter reading or a count of buckets. Done means the lift, the flow and the fall are written with their units, the ram's daily delivery is computed, and the choice, carry, electric or ram, is written down with the number that decided it.",
+        tools: [
+          { label: "Kaji: a ram pump, lifting water with the fall you already have", url: "https://vanipy.com/kaji/ram-pump/", note: "web, read: the cycle, the 60% figure, and what the clip leaves out" },
+          { label: "NC State Extension: Hydraulic Ram Pumps", url: "https://content.ces.ncsu.edu/hydraulic-ram-pumps", note: "the design equation, the 3 ft minimum fall and the 0.6 efficiency it assumes" },
+        ],
+        toolsNote:
+          "A tape measure or a clear hose for the lift, a bucket and a phone timer for the flow, and a water meter or a bill for the daily use. Nothing to buy.",
+      },
     ],
   },
   {
@@ -4769,6 +4784,23 @@ window.SANGGUP_TRACKS = [
           "Houseplants have different needs from outdoor plants, and each species has its own requirements for light, water and soil. Two habits prevent most trouble. The RHS watering guidance: do not water on a routine; check first, and water when the surface of the compost is dry. And use a pot with drainage holes, because roots sitting in water rot. Many popular houseplants tolerate shade and irregular watering because they evolved as understory plants or succulents. Match the plant to the room, not the other way around.",
         practice:
           "Pick one spot in a home, real or imagined, and note its light: bright window, indirect, or dim corner. Choose one plant type suited to that light, write its watering rule of thumb and its drainage setup, and add one sign that would tell you it is being overwatered.",
+      },
+      {
+        id: "dm22",
+        sub: "hand craft",
+        kind: "practice",
+        title: "Build a ram pump and measure what it delivers",
+        lesson:
+          "A ram pump is a drive pipe, two check valves, an air chamber and the water's own momentum. The waste valve hangs open until the flow is fast enough to lift it and slam it shut; the column behind it cannot stop at once, so the pressure jumps, the delivery valve opens and a little water goes up the delivery pipe; the pulse runs back up the drive pipe and reopens the waste valve, and the cycle repeats twenty to a hundred times a minute. Most of the water leaves through the waste valve. The share that arrives is the fall divided by the lift, times an efficiency of about 0.6, which is why the clip's 5 ft fall lifting 150 ft keeps one gallon in fifty. Two things decide whether a build works and the clip does not say them: the drive pipe wants to be three to seven times longer than the fall, of one diameter, as straight as possible, and the air chamber slowly gives up its air to the water, so it needs a snifting valve or an inner tube. Build it as a bench model with buckets, not as plumbing: anything that holds pressure in a house belongs to a plumber.",
+        practice:
+          "Build a small ram and measure it. Clemson's extension guide gives a parts list for a 3/4-inch PVC build: a drive pipe, two check valves, a tee for the air chamber, and a waste valve you can weight or spring. Run it from a bucket with about a metre of fall, and lift the water into a second bucket a metre or two above the pump. Measure the flow going in, the flow arriving over ten minutes, and the height you actually reached. Compute the efficiency as delivered times lift, over spent times fall, and compare the volume ratio with the clip's 50 to 1. Then change one thing, the weight on the waste valve or the air charge, and write what it did to the beat and to the delivered flow. Done means the measurements and the efficiency are written down, the comparison with the clip is made, and one adjustment is recorded with its effect.",
+        tools: [
+          { label: "Kaji: a ram pump, lifting water with the fall you already have", url: "https://vanipy.com/kaji/ram-pump/", note: "web, read: the cycle, the 60% figure, and what the clip leaves out" },
+          { label: "The Universe Disagrees: pumping water without electricity", url: "https://youtube.com/shorts/RETLDEI6YOM", note: "video, 2:59: the build step by step, and the 50 to 1 it ends on" },
+          { label: "Clemson Land-Grant Press: Homemade Hydraulic Ram Pump for Livestock Water", url: "https://lgpress.clemson.edu/journal/homemade-hydraulic-ram-pump-for-livestock-water/", note: "the parts list, the operation drawn step by step, and the $150 to $200 materials figure" },
+        ],
+        toolsNote:
+          "PVC fittings, two check valves and two buckets from a hardware shop; Clemson's $150 to $200 is a 2019 US materials figure for a 3/4-inch build, and a smaller bench model costs less. No printer, no electronics, no mains water, and nothing here connects to a house's plumbing.",
       },
     ],
   },
