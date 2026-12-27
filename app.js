@@ -264,21 +264,6 @@ function trackOfStageId(id) {
 // Distinct steps versus places to do them: a shared step is one step that sits
 // in two or three paths, so the map cannot say "N of 305" any more without
 // saying which one it means.
-function stepCounts() {
-  const seen = new Set();
-  const doneSeen = new Set();
-  let places = 0;
-  for (const track of window.SANGGUP_TRACKS) {
-    if (track.parent) continue;
-    for (const s of track.stages) {
-      places += 1;
-      const key = sharedGroupOf[s.id] ? 'g:' + sharedGroupOf[s.id].id : s.id;
-      seen.add(key);
-      if (isDone(s.id)) doneSeen.add(key);
-    }
-  }
-  return { places: places, steps: seen.size, done: doneSeen.size };
-}
 
 
 function landscapeAt(short) {
@@ -509,14 +494,6 @@ function showJoint(j, btn) {
 function renderMap() {
   const net = $('map-net');
   if (!net) return;
-  const where = $('map-where');
-  const summary = $('map-summary');
-  const counts = stepCounts();
-  if (summary) {
-    summary.textContent =
-      counts.done + ' of ' + counts.steps + ' steps logged, in ' +
-      counts.places + ' places to do them.';
-  }
   const joints = SHARED_STEPS.map((group, i) => {
     const tracks = [];
     for (const id of group.stages) {
@@ -526,23 +503,6 @@ function renderMap() {
     return { number: i + 1, group: group, tracks: tracks, at: LANDSCAPE.joints[group.id] || null };
   }).filter((j) => j.tracks.length > 1);
   renderLandscape(joints);
-  const started = [];
-  for (const track of window.SANGGUP_TRACKS) {
-    if (track.parent) continue;
-    const total = track.stages.length;
-    const done = track.stages.filter((s) => isDone(s.id)).length;
-    if (!done) continue;
-    const next = track.stages.find((s) => !isDone(s.id));
-    started.push(
-      escapeText(track.title) + ': ' + done + ' of ' + total +
-        (next ? ', next ' + escapeText(next.title) : ', all stages done')
-    );
-  }
-  if (where) {
-    where.textContent = started.length
-      ? 'You are here. ' + started.join('. ') + '.'
-      : 'Nothing started yet, so the marker sits in the middle of the map. Any tile opens a path, and the ring fills as you log stages.';
-  }
   const nextBox = $('map-nearest');
   if (nextBox) {
     const next = landscapeNext();
@@ -567,15 +527,6 @@ function renderMap() {
         window.scrollTo(0, 0);
       });
     });
-  }
-  const stats = $('map-stats');
-  if (stats && LANDSCAPE) {
-    const s = LANDSCAPE.stats;
-    stats.textContent =
-      'Of ' + s.pairs + ' pairs of skills, ' + s.tiedPairs +
-      ' share a step, so most of the space between tiles means nothing: ' +
-      'a pair that shares a step is drawn about ' + s.meanTiedPx +
-      'px apart, a pair that shares none about ' + s.meanUntiedPx + 'px.';
   }
 }
 
