@@ -505,6 +505,16 @@ async function openTile(page,name){
  const outText = await page.locator('#me-out').inputValue();
  assert.equal(outText.split('\n').length,25,'the FIXED table should have one line per skill');
  assert.match(outText,/^  '[^']+': \[\d+, \d+\],$/m);
+ // The two copy buttons put the arrangement on the clipboard, and Reset puts every tile back where
+ // the committed map has it. Both are the editor's own furniture and nothing clicked them.
+ await page.context().grantPermissions(['clipboard-write','clipboard-read']);
+ await page.locator('#me-copy-dots').click();
+ assert.match(await page.locator('#me-dots').inputValue(),/^[^:]+: \[\d+, \d+\]/,'the dots table is filled before it is copied');
+ await page.locator('#me-copy').click();
+ const clip = await page.evaluate(()=>navigator.clipboard.readText());
+ assert.match(clip,/'/,'the clipboard holds the FIXED table after Copy');
+ await page.locator('#me-reset').click();
+ assert.match(await page.locator('#me-stats').innerText(),/Overlaps \d+ · straight-line crossings \d+ · wires through a tile \d+/,'the panel still reports after a reset');
  // tap to select, tap the canvas to place, tap again to let go
  const tapAt = async (x, y) => page.evaluate(([x, y]) => {
   const net = document.getElementById('map-net');
@@ -1111,6 +1121,23 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#recheck-card button[data-recheck="no"][data-recheck-id="c1"]').click();
  assert.equal(await page.locator('#stage-c1 button[data-level][aria-pressed="true"]').count(),0,'a stage with no level loses the level rather than a step');
  assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'the tick stays either way');
+ // A save written by an older version: it has done, archive and requests and none of the maps added
+ // since. It has to load with its ticks intact rather than being thrown away, and a value that is
+ // not a save at all has to start fresh rather than half-loading.
+ await page.evaluate(()=>localStorage.setItem('sanggup-demo-v1',JSON.stringify({done:{c1:true},archive:[],requests:[]})));
+ await page.reload();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'an older save keeps its ticks');
+ await page.evaluate(()=>localStorage.setItem('sanggup-demo-v1',JSON.stringify({hello:'there'})));
+ await page.reload();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.equal(await page.locator('.stage-card.done').count(),0,'a value that is not a save starts fresh');
+ // An incoming plan from another version is ignored rather than half-filed.
+ await page.evaluate(()=>localStorage.setItem('sanggup-incoming-plan',JSON.stringify({v:2,id:'from-the-future',pathId:'cooking',stages:[{id:'c1'}]})));
+ await page.reload();
+ await page.locator('#path-view:not([hidden])').waitFor();
+ assert.equal(await page.evaluate(()=>localStorage.getItem('sanggup-incoming-plan')),null,'an unreadable import is consumed rather than retried forever');
+ assert.deepEqual(await page.evaluate(()=>((JSON.parse(localStorage.getItem('sanggup-demo-v1')||'{}').plans)||[]).map((p)=>p.id)),[],'a plan from another version is not filed');
  await writeCoverage(page);
  console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
