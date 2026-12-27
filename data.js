@@ -4503,7 +4503,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Model it, print it, make it by hand",
     status: "prototype",
     note:
-      "Tool-neutral builds written for sanggup, in three sub-skills: 3D modelling, post-processing and hand craft. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup, in four sub-skills: 3D modelling, post-processing, hand craft and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4893,6 +4893,37 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "A sheet of plastic canvas, a ball of twisted cord and a needle or a hook are the whole kit; the clip never shows the tool's tip, so which of the two you use is left open. The hardware, the chain, the handle and the ribbon are bought, and the clip does not say where or which. No printer and no machine are needed.",
+      },
+      {
+        id: "dm24",
+        sub: "computer input",
+        kind: "practice",
+        title: "Drive a screen with one finger",
+        lesson:
+          "A screen you cannot reach is still usable if the pointer comes to you. A trackball or a touchpad stays where it is put, so one finger moves a cursor and the arm never lifts, and a tablet or a phone shows that pointer as soon as a mouse is paired to it. The habit to build is small: the hand rests, the finger rolls, the screen answers. The other half is the keyboard, and the rule is the same one the positioning stages use, that it goes where the fingers already fall, on a cushion on the chest or in two halves at the sides. A keyboard you have to reach for is one you stop using within a minute.",
+        practice:
+          "Put a pointer that stays where it is put beside your hip, and do five fixed tasks without lifting your forearm: open an app, scroll a page, follow a link, type a sentence, close it. Write the five tasks down and time them on the first attempt. Repeat the same five after three sittings and write that time too. Then move the keyboard to where your fingers already fall and type one sentence with your elbows resting. Done means the five tasks are written, both timings exist, and the sentence was typed with the elbows down.",
+        tools: [
+          { label: "Kaji: working from bed, input with your arms down", url: "https://vanipy.com/kaji/working-from-bed/#input", note: "web, read: the pointer that stays put, the keyboard placements, and why the elbows carry the arms" },
+        ],
+        toolsNote:
+          "A pointer that stays put and a keyboard small enough to rest on you. Nothing has to be bought first: a phone or tablet with an on-screen keyboard and any mouse that pairs will do for the first attempt, and the second timing is what tells you whether a better pointer is worth it.",
+      },
+      {
+        id: "dm25",
+        sub: "computer input",
+        kind: "practice",
+        title: "Type with two keys",
+        lesson:
+          "Two keys are enough for a whole alphabet. The dot and dash layout on an on-screen keyboard turns typing into short patterns tapped with one finger, and through the system's switch access it also takes an external button, so a hand that can press one spot can write. What it costs is speed, and speed is the thing to measure rather than assume: the same paragraph typed three times shows whether the habit is forming or the layout is the wrong one for you. One limit is not the learner's to fix and belongs in the record: Google documents the layout for English (United States) only, so what it does with Indonesian is the learner's own finding, and the practice asks for it in writing rather than leaving it as a guess.",
+        practice:
+          "Switch the on-screen keyboard to its two-key dot and dash layout and type a fixed twenty-word paragraph once a day for three days, writing the minutes and the errors each time. Then type the same paragraph with one-finger glide typing and compare. Done means three timings, three error counts, the glide typing comparison, and one line saying what the two-key layout did with Indonesian.",
+        tools: [
+          { label: "Kaji: working from bed, on-screen input when a keyboard is too much", url: "https://vanipy.com/kaji/working-from-bed/#input", note: "web, read: the two-key layout, its switch support and its language limit" },
+          { label: "Google: write in Morse code with Gboard", url: "https://support.google.com/gboard/answer/9011881?co=GENIE.Platform%3DAndroid&hl=en", note: "the setup steps, the switch access route, and the English (United States) note on the page" },
+        ],
+        toolsNote:
+          "Nothing to buy: the layout is built into the keyboard app. If your language is not the one the page documents, the line you write about it is the useful part, and it is the same line that would make the limit worth reporting upstream.",
       },
     ],
   },
