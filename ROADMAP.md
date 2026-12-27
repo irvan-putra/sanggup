@@ -73,6 +73,7 @@ research numbers live there rather than here.
 - [#44 Hardware tile, with 3D modelling as a tag inside it](https://github.com/irvan-putra/sanggup/issues/44)
 - [#45 Stage addresses in the stage own words, with the stage id kept as an alias](https://github.com/irvan-putra/sanggup/issues/45)
 - [#46 Collect coverage from the browser run that already exists](https://github.com/irvan-putra/sanggup/issues/46)
+- **Mutation testing.** The app's JVM unit tests get a PIT gate, and the web side a Stryker one. Issue [#48](https://github.com/irvan-putra/sanggup/issues/48).
 
 ## Settled
 
