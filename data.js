@@ -4484,6 +4484,7 @@ window.SANGGUP_TRACKS = [
       { label: "MuJoCo Playground: environments, tasks and sim-to-hardware workflows", url: "https://github.com/google-deepmind/mujoco_playground" },
       { label: "Kaji: DeepMind's robotics stack, the ten links checked (read 27 Dec 2026)", url: "https://vanipy.com/kaji/deepmind-robotics-stack/" },
       { label: "Yamin Aghayev: She Turns Ordinary Plastic Mesh Into Luxury Handbags (a repost; its description credits solange.desiign)", url: "https://youtube.com/shorts/YcHT7nv94xs" },
+      { label: "Kaji: plastic canvas bags, stitched panels and the edge", url: "https://vanipy.com/kaji/plastic-canvas-bags/" },
     ],
     stages: [
       {
@@ -4846,6 +4847,7 @@ window.SANGGUP_TRACKS = [
           "Cover one panel and finish one edge. Cut a piece of plastic canvas about the size of a postcard, count the holes along one edge and write that number down, then work rows of twisted cord or yarn through the holes until no white grid shows in the middle. Finish one cut edge with a line of stitches, corner included, and time the panel. Then put it beside the panels in the clip and write three differences: how even the rows are, what happens at the corner, and whether your surface has the same fine ribbing or reads flatter. Done means the panel exists, the hole count and the time are written down, and the three differences are named with what you would change next time.",
         tools: [
           { label: "Yamin Aghayev: She Turns Ordinary Plastic Mesh Into Luxury Handbags", url: "https://youtube.com/shorts/YcHT7nv94xs", note: "video, 0:23: the sheet and the cord, the stitched panels and their scalloped edges, then the zip, the hardware and the finished bags" },
+          { label: "Kaji: plastic canvas bags, the stitch and what the clip does not settle", url: "https://vanipy.com/kaji/plastic-canvas-bags/", note: "web, read: the material, the rows, the edge and the assembly as the frames show them, and the hole count, yardage, time and tool the clip never gives" },
         ],
         toolsNote:
           "A sheet of plastic canvas, a ball of twisted cord and a needle or a hook are the whole kit; the clip never shows the tool's tip, so which of the two you use is left open. The hardware, the chain, the handle and the ribbon are bought, and the clip does not say where or which. No printer and no machine are needed.",
