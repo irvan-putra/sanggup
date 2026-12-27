@@ -144,7 +144,8 @@ async function openTile(page,name){
  }
  await page.goto(url);
  await page.getByRole('button',{name:/^Home,/}).click();
- { const n = await page.locator('.stage-card.done').count(); console.log('DBG home done', n, 'hash', await page.evaluate(() => location.hash), 'title', await page.locator('#path-title').innerText().catch(() => 'none')); // Home keeps 7 stages: the three making stages moved to Craft
+ // Home keeps 7 stages: the three making stages moved to Craft
+ { const n = await page.locator('.stage-card.done').count();
   assert.ok(n>=7); }
  // every stage has its own address, and the path carries the index of them
  await page.evaluate(()=>localStorage.clear());
