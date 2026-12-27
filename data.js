@@ -141,7 +141,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Clean, mend, repair and care for plants",
     status: "prototype",
     note:
-      "Independent practice exercises written for sanggup. This is not an official KonMari course and is not endorsed by Marie Kondo or KonMari Media. Cleaning removes dirt; tidying means deciding what to keep. They are different jobs and this path treats them separately. The mending, repair and plant stages teach basic hand skills only; they do not cover electrical, plumbing, gas or structural work, which belongs to building maintenance or a licensed professional.",
+      "Independent practice exercises written for sanggup. This is not an official KonMari course and is not endorsed by Marie Kondo or KonMari Media. Cleaning removes dirt; tidying means deciding what to keep. They are different jobs and this path treats them separately. The mending, repair and plant stages teach basic hand skills only; they do not cover electrical, plumbing, gas or structural work, which belongs to building maintenance or a licensed professional. Mounting a screen above a bed is clamping or fixing to furniture: an arm's rated weight is a listing's claim until it has been loaded, and nothing hangs over a face that has not been tested over the mattress first.",
     sources: [
       { label: "CDC: Cleaning and disinfecting", url: "https://www.cdc.gov/hygiene/cleaning-disinfecting/" },
       { label: "CDC: Cleaning and disinfecting with bleach", url: "https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html" },
@@ -240,6 +240,48 @@ window.SANGGUP_TRACKS = [
           "Most household mistakes are measurement mistakes: the shelf that does not fit, the curtain that is ten centimetres short, the replacement part that is close but not the part. Measure the thing it has to fit, not the thing you are replacing, and write the number with its unit and the slack it can take. If it has to fit something else, measure both and note the gap. A number you did not write down is a number you will misremember in the shop.",
         practice:
           "Pick one thing you would buy or fix that has to fit something: a shelf, a curtain, a hinge, a filter, a replacement knob. Measure the space it has to fit, write the number with its unit and how much slack it can take, then write the exact size you would order.",
+      },
+      {
+        id: "hm8",
+        kind: "practice",
+        title: "Measure the place a screen would hang",
+        lesson:
+          "A screen above a bed hangs from something the room already has: the lip of a bed frame, the edge of a nightstand, or the floor. Which one it is decides the whole purchase, and three numbers decide which one it can be. The thickness the clamp has to grip, the height from the mattress to where the screen's centre would sit, and the horizontal distance the arm has to cover. A holder states the range its jaw opens to and how far its arm reaches; a room that fails both numbers is not a shopping problem, and no picture of somebody else's setup answers it. Measure the place, not the photograph.",
+        practice:
+          "Pick the two or three places in your room that could hold a screen. For each, measure the thickness it would clamp to, the height from the mattress to where the screen's centre would sit, and the horizontal distance the arm has to cover, and write each number with its unit. Then choose one place and write the number that ruled the others out. Done means three sets of numbers, one chosen place, and one sentence saying which measurement decided it.",
+        tools: [
+          { label: "Kaji: working from bed, the five mounts and what each asks of the room", url: "https://vanipy.com/kaji/working-from-bed/#mounting", note: "web, read: the clamp, the nightstand, the floor stand and the wall, and the two specs that pick between them" },
+        ],
+        toolsNote:
+          "A tape measure and a ruler. Nothing to buy: these numbers decide what, if anything, is worth buying, and the price list on the page is only useful once you have them.",
+      },
+      {
+        id: "hm9",
+        kind: "practice",
+        title: "Test the clamp before you trust it",
+        lesson:
+          "An arm's weight rating is a claim on a listing until it has been loaded. A clamp that lets go when the arm is extended, or a holder that sags under a device tapped every minute, ends with a screen on a face. Two habits make the difference: margin between the rated weight and what actually hangs, which is the device plus its holder, and a tether, so a slip is a fright rather than an injury. This is also where the household decision gets made. Clamping is reversible and fixing to a wall is not, so the two tests are the ones the repair stages use (<a href='#decisions/d6'>Decisions and priorities</a>, <a href='#hardware/hm2'>Craft</a>): is it safe for you to touch, and can your attempt be undone. Anything that carries weight over your head and cannot be undone belongs to someone with a drill and a trade.",
+        practice:
+          "Weigh the device and its holder, and write both numbers next to the arm's rated weight. Set the arm up, load it with the real device over the mattress and never over your face, and tie the device to the arm. Leave it loaded for a day, then write what moved, sagged or slipped. Finish with the decision written down, clamp or fix to the wall or call someone, and the margin between the rating and the load that decided it.",
+        tools: [
+          { label: "Kaji: working from bed, before you clamp anything above your face", url: "https://vanipy.com/kaji/working-from-bed/#mounting", note: "web, read: the rated weight, the tether, and the holder that is for viewing rather than tapping" },
+        ],
+        toolsNote:
+          "A kitchen scale, a cable tie and one day. If the margin is thin, or the arm came second-hand, the answer is a lighter screen or a stronger arm, not a tighter clamp.",
+      },
+      {
+        id: "hm10",
+        kind: "practice",
+        title: "Set the height and the angle with the person under it",
+        lesson:
+          "A screen that suits one task is wrong for the next, because the body moves. Three settings decide whether a setup gets used: the height of the screen's centre above the mattress, the distance from the eyes, and the tilt, which should point the screen down towards a face looking up rather than sit flat overhead where the gaze is fixed. The elbow is the fourth: if the arms have to be held up to reach the keys, the setup is abandoned inside a few minutes, so the keyboard goes where the forearms already rest. Written down, the numbers let the arm be moved out of the way and put back, which is what makes it a setup rather than a lucky position.",
+        practice:
+          "Lie in the position you will actually work in, and have someone adjust the arm, or adjust it yourself if you can reach it. Set the height of the screen's centre above the mattress, the distance from your eyes and the tilt, and write all three with their units. Then move the arm away, put it back to those numbers, and check that a line of text reads without moving your head and the keys are reachable with your elbows resting. Done means the three numbers are written down, the rebuild matched them, and one thing you would change next is named.",
+        tools: [
+          { label: "Kaji: working from bed, what it costs your body", url: "https://vanipy.com/kaji/working-from-bed/#ergonomics", note: "web, read: the neck, the elbows, the eyes and the 15 to 20 minute rule" },
+        ],
+        toolsNote:
+          "A tape measure, and a second person if there is one. The numbers are the deliverable: a setup nobody wrote down is rebuilt wrong the first time the bed is made.",
       },
       {
         id: "t6",
@@ -4885,5 +4927,5 @@ window.SANGGUP_SHARED_STEPS = [
   { id: "evacuation-drive", name: "Rehearse the evacuation route", stages: ["v_6", "s3"] },
   { id: "energy-log", name: "Keep a three-day log", stages: ["h13", "sc2"] },
   { id: "unit-price", name: "Compare two offers by unit price", stages: ["a_8", "b9"] },
-  { id: "measure-to-fit", name: "Measure the thing it has to fit", stages: ["hm4", "dm2"] },
+  { id: "measure-to-fit", name: "Measure the thing it has to fit", stages: ["hm4", "dm2", "hm8"] },
 ];
