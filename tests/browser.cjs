@@ -1079,6 +1079,38 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#role-teacher').click();
  await page.locator('#teacher-view:not([hidden])').waitFor();
  assert.ok((await page.locator('#teacher-view').innerText()).trim().length>0,'the teaching view says something');
+ // A path nobody has touched has no profile to show: the block stays hidden rather than saying
+ // zero of eight, and the first level given to a stage makes a row appear.
+ await page.evaluate(()=>localStorage.clear());
+ await page.goto(url);
+ await openTile(page,/^Cooking,/);
+ assert.equal(await page.locator('#path-profile').isVisible(),false,'an untouched path has no profile');
+ await page.getByRole('button',{name:'I did it',exact:true}).first().click();
+ await page.locator('#stage-c1 button[data-level="teach"]').click();
+ assert.match(await page.locator('#path-profile').innerText(),/1 stage you said you could show someone else/);
+ // A re-check on a stage you said you could show someone else drops to "without the recipe", and
+ // one on a stage with no level at all clears the level rather than lowering it. Both are the
+ // answer "not any more" arriving on a different starting level.
+ await page.evaluate(()=>{
+  const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1'));
+  raw.levels={c1:{level:'teach',at:new Date(Date.now()-40*86400000).toISOString()}};
+  raw.rechecks={c1:{dueAt:new Date(Date.now()-86400000).toISOString()}};
+  localStorage.setItem('sanggup-demo-v1',JSON.stringify(raw));
+ });
+ await page.reload();
+ await page.locator('#recheck-card button[data-recheck="no"][data-recheck-id="c1"]').click();
+ assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true','a teaching level drops one step, not to nothing');
+ assert.match(await page.locator('#measure-status').innerText(),/Dropped to without the recipe/);
+ await page.evaluate(()=>{
+  const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1'));
+  raw.levels={};
+  raw.rechecks={c1:{dueAt:new Date(Date.now()-86400000).toISOString()}};
+  localStorage.setItem('sanggup-demo-v1',JSON.stringify(raw));
+ });
+ await page.reload();
+ await page.locator('#recheck-card button[data-recheck="no"][data-recheck-id="c1"]').click();
+ assert.equal(await page.locator('#stage-c1 button[data-level][aria-pressed="true"]').count(),0,'a stage with no level loses the level rather than a step');
+ assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'the tick stays either way');
  await writeCoverage(page);
  console.log('PASS: planned tracks, recommended order (nothing locked), code lookup, retry, safe notes, immediate refresh, full path, persistence, 320/390/1280 overflow, no runtime errors');
  } finally {await browser.close();server.close();}
