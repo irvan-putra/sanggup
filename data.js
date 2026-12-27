@@ -183,6 +183,38 @@ window.SANGGUP_TRACKS = [
           "Do clothes only. Gather every piece you own into one pile, pick each one up, and keep what sparks joy. Decide where the rest goes (donate, pass on, recycle) and give the kept clothes a place.",
       },
       {
+        id: "hm6",
+        kind: "practice",
+        title: "Sort one rail by what the fabric can take",
+        lesson:
+          "A hanging rail is for what gravity does not ruin. Knits stretch on a hanger: UNIQLO tells customers to refrain from hanging knits because it distorts the fabric, and to store them folded in a drawer, and the American Cleaning Institute says it in one line, that hanging a sweater can stretch it out of shape. Woolmark gives the reason from the drying side, that a heavy knit pulls itself out of shape when it hangs. So the first pass over a rail is a fabric sort, not a space sort: jumpers, cardigans and anything with a loose knit go on a shelf folded, and woven shirts, coats and trousers stay hanging. If a knit has to hang, the published way is to fold it and loop the body through the hanger, not to thread the sleeves and leave the body hanging from the shoulder line. Space is the second question, and the honest answer is that capacity depends on the bulk of the garments and the thickness of the hangers, not on which way round they face: a claim that a change doubled a rail needs the same clothes, the same rail and a before and after. The care label on the garment outranks all of this.",
+        practice:
+          "Pick one rail. Measure its length and write the number. Count the garments hanging on it now. Move every knit to a shelf, folded, and count what is left on the rail. Then test the rail: with the same garments, take one out from the middle without pushing its neighbours aside. Done means the rail length, the count before, the count after and the number of knits moved are written down, the pull-out test is recorded as passed or failed, and the first thing you would change, a hanger, a garment or the rail, is named.",
+        tools: [
+          { label: "Kaji: eight clothes-hanging tricks, checked against the care labels", url: "https://vanipy.com/kaji/clothes-hanging/", note: "web, read: which of the eight hold up and which are contradicted by the care guidance" },
+          { label: "UNIQLO: Knitwear/Sweater Care Guide", url: "https://faq-us.uniqlo.com/articles/en_US/Knowledge/Knit-Sweater-Care-Guide/", note: "do not hang knits; store them folded" },
+          { label: "American Cleaning Institute: Sweater Care", url: "https://www.cleaninginstitute.org/cleaning-tips/clothes/fabric-care/sweater-care", note: "one line on hanging, and what to store sweaters in" },
+        ],
+        toolsNote:
+          "A tape measure, and a shelf or drawer with room for the knits. Nothing to buy: if the rail fails the pull-out test, the next thing to try is one hanger type for the whole rail, which is the change the published space advice actually makes.",
+      },
+      {
+        id: "hm7",
+        kind: "practice",
+        title: "Hang a long garment short without creasing it",
+        lesson:
+          "A coat or a dress that reaches the floor takes the tall half of a wardrobe for itself. Both published closet methods shorten it by folding. Between Carpools lays the garment flat, folds in the two sides, slides the hanger up about a third of the way, brings it to the top and hangs it as usual. House Digest folds the garment at the waist over the bar of a hanger with a full triangle. The fold is what buys the height, and it costs a crease where the fabric turns, which is the part the videos leave out: a wool coat is the worst thing in a wardrobe to store with a fold set into it, and a fold-over can slide on a slippery lining. The video that prompted this stage said the fold keeps the garment's shape, and no care source says that.",
+        practice:
+          "Take the longest garment you own. Measure it from shoulder to hem and measure the height of the rail, and write both numbers. Hang it folded, by sliding the hanger up inside it or by folding it over the bar, then measure the drop again. Write the centimetres saved and where the fold line falls: at the hem, at the waist or in the lining. Leave it hanging for a week and note whether a crease set at the fold and whether the garment slipped. Done means the two measurements, the centimetres saved, the fold line's position and the week's observation are all written down.",
+        tools: [
+          { label: "Kaji: eight clothes-hanging tricks, checked against the care labels", url: "https://vanipy.com/kaji/clothes-hanging/", note: "web, read: the long-garment method, and what the clip claims for it that no source supports" },
+          { label: "Between Carpools: our solution for hanging long dresses", url: "https://betweencarpools.com/hanging-long-dresses/", note: "the fold-the-sides, slide-the-hanger-up steps, and where the method slips" },
+          { label: "House Digest: hanging and storing long dresses", url: "https://www.housedigest.com/1401425/best-method-hang-store-long-dress-organized-closet/", note: "folding over the bar of a full-triangle hanger" },
+        ],
+        toolsNote:
+          "A tape measure and one hanger with a full triangle. Nothing to buy. If the fold sets a crease you cannot hang out, the garment belongs on a shelf or on a padded hanger in a taller space, not folded harder.",
+      },
+      {
         id: "t4",
         kind: "practice",
         title: "Approach: Swedish death cleaning",
