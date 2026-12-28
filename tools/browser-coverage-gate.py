@@ -12,6 +12,11 @@ rather than "not measured yet".
 A report names its files as `file` (the page's own paths) or `url` (what the browser asked for);
 either is read, because the flows that collect from playwright write the URL and the ones that
 drive Chrome over CDP write the path.
+
+Vendor code is kept out of the gated figure and reported beside it. A file we did not write cannot
+be held to our standard - qrcode.js alone is 295 ranges, and a gate that refuses it is measuring the
+vendor's completeness, not ours - but the figure stays in the output so a vendored file that stops
+being used is still visible.
 """
 import json
 import pathlib
@@ -20,6 +25,10 @@ import sys
 
 def name_of(entry):
     return entry.get("file") or entry.get("url") or "(unnamed)"
+
+
+def is_vendor(entry):
+    return "/vendor/" in name_of(entry)
 
 
 def main(paths):
@@ -41,12 +50,24 @@ def main(paths):
             print(f"browser coverage gate: {path} names no files, so it measured nothing")
             failures += 1
             continue
-        total_files += len(files)
+        own = [entry for entry in files if not is_vendor(entry)]
+        vendor = [entry for entry in files if is_vendor(entry)]
+        if not own:
+            print(f"browser coverage gate: {path} names no file of ours, so it measured nothing")
+            failures += 1
+            continue
+        total_files += len(own)
         print(f"{path}:")
-        for entry in files:
+        for entry in own:
             print(f"  {name_of(entry)} {entry['covered']}/{entry['total']}")
             if entry["covered"] != entry["total"]:
                 failures += 1
+        if vendor:
+            covered = sum(entry["covered"] for entry in vendor)
+            total = sum(entry["total"] for entry in vendor)
+            print(f"vendor, reported separately and not gated: {covered}/{total} ranges")
+            for entry in vendor:
+                print(f"  {name_of(entry)} {entry['covered']}/{entry['total']}")
 
     if failures:
         print(f"browser coverage gate: {failures} gap(s); every range has to be covered")
