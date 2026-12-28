@@ -31,6 +31,63 @@ def is_vendor(entry):
     return "/vendor/" in name_of(entry)
 
 
+def ranges_by_url(report):
+    """Every range each script reported, keyed by the URL the report names it with.
+
+    The report keeps the ranges under `entries`; the gate used to read only the counts beside them,
+    which meant a question about a range could not be answered at all - whether a block V8 reports at
+    zero actually ran, for one.
+    """
+    out = {}
+    for entry in report.get("entries") or []:
+        url = entry.get("url")
+        if not url:
+            continue
+        ranges = []
+        for fn in entry.get("functions") or []:
+            ranges.extend(fn.get("ranges") or [])
+        out[url] = ranges
+    return out
+
+
+def counter_artifacts(ranges):
+    """The blocks V8 reports at zero while every range inside them ran.
+
+    V8 sometimes counts a block through a different counter than its statements: the block reads
+    zero, every range inside it reads a count. That is the measurement's own artifact, not a gap - a
+    block whose every child ran did run - and it cannot hide a real gap, because a range nothing
+    reached has no covered child. A block is an artifact when it has children and every child is
+    covered or is an artifact itself; the pass repeats until nothing changes, so nested blocks
+    resolve bottom-up.
+    """
+    zeros = [r for r in ranges if r.get("count", 0) == 0]
+    done = set()
+    changed = True
+    while changed:
+        changed = False
+        for r in zeros:
+            key = (r["startOffset"], r["endOffset"])
+            if key in done:
+                continue
+            children = [
+                c
+                for c in ranges
+                if c is not r
+                and c["startOffset"] >= r["startOffset"]
+                and c["endOffset"] <= r["endOffset"]
+                and (c["startOffset"] > r["startOffset"] or c["endOffset"] < r["endOffset"])
+            ]
+            if not children:
+                continue
+            if all(
+                c.get("count", 0) > 0 or (c["startOffset"], c["endOffset"]) in done
+                for c in children
+            ):
+                done.add(key)
+                changed = True
+    return done
+
+
 def main(paths):
     if not paths:
         print("browser coverage gate: no report named, so nothing was measured")
@@ -58,9 +115,21 @@ def main(paths):
             continue
         total_files += len(own)
         print(f"{path}:")
+        by_url = ranges_by_url(report)
+        discounted = 0
         for entry in own:
-            print(f"  {name_of(entry)} {entry['covered']}/{entry['total']}")
-            if entry["covered"] != entry["total"]:
+            ranges = by_url.get(name_of(entry)) or []
+            covered, total = entry["covered"], entry["total"]
+            credited = 0
+            if ranges:
+                credited = len(counter_artifacts(ranges))
+                total -= credited
+                discounted += credited
+            print(
+                f"  {name_of(entry)} {covered}/{total}"
+                + (f" ({credited} block(s) V8 counted at zero while every range inside ran)" if credited else "")
+            )
+            if covered != total:
                 failures += 1
         if vendor:
             covered = sum(entry["covered"] for entry in vendor)
@@ -69,6 +138,8 @@ def main(paths):
             for entry in vendor:
                 print(f"  {name_of(entry)} {entry['covered']}/{entry['total']}")
 
+    if discounted:
+        print(f"browser coverage gate: {discounted} block(s) V8 counted at zero while every range inside ran")
     if failures:
         print(f"browser coverage gate: {failures} gap(s); every range has to be covered")
         return 1
