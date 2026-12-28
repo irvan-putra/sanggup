@@ -66,7 +66,7 @@ jobs:
         if: always() && github.event_name != 'pull_request'
         run: |
           xml=$(find . -name 'jacocoTestReport.xml' -print -quit)
-          test -n "$xml" || { echo "no jacoco report found, so nothing was recorded"; exit 0; }
+          test -n "$xml" || { echo "no jacoco report found, so nothing was recorded" >&2; exit 1; }
           mkdir -p coverage-point
           python3 tools/coverage_point.py --jacoco "$xml" --history coverage-point/point.json
       - name: Upload this run's point for the recorder
