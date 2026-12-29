@@ -64,6 +64,7 @@ research numbers live there rather than here.
   Issue #33.
 - **A stage on pay, a raise and a promotion conversation (idea).** The Career path prepares a person for a job or a move, and has nothing on asking for more in the job they already have: no stage on pay, a raise or a promotion conversation, and managing up is about visibility, not about asking. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#be-a-little-selfish-about-work) page. Nothing built. Issue #53.
 - **An exercise that sorts what you control from what you influence and what you do not (idea).** A list of what is on the person's mind, each item placed in one of three columns, with the smallest next action for what they control and something to stop doing for what they do not. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#know-how-much-is-inside-our-control) page. Nothing built. Issue #54.
+- **A practice record that is not a done-means (idea).** A music stage can carry a line about a session that was bad and was still worth doing, stored on the device and not ticked, so the path's progress figure does not move. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#keep-a-hobby-we-are-bad-at) page. Nothing built. Issue #55.
 
 - [#34 sanggup: one sheet for the rules the inner pages share](https://github.com/irvan-putra/sanggup/issues/34)
 - [#37 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sanggup/issues/37)
@@ -78,6 +79,7 @@ research numbers live there rather than here.
 - **Mutation testing.** The app's JVM unit tests get a PIT gate, and the web side a Stryker one. Issue [#48](https://github.com/irvan-putra/sanggup/issues/48).
 - [#53 Career: a stage on pay, a raise and a promotion conversation](https://github.com/irvan-putra/sanggup/issues/53)
 - [#54 Decisions: sort what you control from what you influence and what you do not](https://github.com/irvan-putra/sanggup/issues/54)
+- [#55 A practice record that is not a done-means: did it, was bad, enjoyed it](https://github.com/irvan-putra/sanggup/issues/55)
 
 ## Settled
 
