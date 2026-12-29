@@ -63,6 +63,7 @@ research numbers live there rather than here.
   note](https://vanipy.com/kaji/lottie-rive-android-animation/). Nothing built.
   Issue #33.
 - **A stage on pay, a raise and a promotion conversation (idea).** The Career path prepares a person for a job or a move, and has nothing on asking for more in the job they already have: no stage on pay, a raise or a promotion conversation, and managing up is about visibility, not about asking. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#be-a-little-selfish-about-work) page. Nothing built. Issue #53.
+- **An exercise that sorts what you control from what you influence and what you do not (idea).** A list of what is on the person's mind, each item placed in one of three columns, with the smallest next action for what they control and something to stop doing for what they do not. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#know-how-much-is-inside-our-control) page. Nothing built. Issue #54.
 
 - [#34 sanggup: one sheet for the rules the inner pages share](https://github.com/irvan-putra/sanggup/issues/34)
 - [#37 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sanggup/issues/37)
@@ -76,6 +77,7 @@ research numbers live there rather than here.
 - [#46 Collect coverage from the browser run that already exists](https://github.com/irvan-putra/sanggup/issues/46)
 - **Mutation testing.** The app's JVM unit tests get a PIT gate, and the web side a Stryker one. Issue [#48](https://github.com/irvan-putra/sanggup/issues/48).
 - [#53 Career: a stage on pay, a raise and a promotion conversation](https://github.com/irvan-putra/sanggup/issues/53)
+- [#54 Decisions: sort what you control from what you influence and what you do not](https://github.com/irvan-putra/sanggup/issues/54)
 
 ## Settled
 
