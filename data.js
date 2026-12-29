@@ -3990,6 +3990,47 @@ window.SANGGUP_TRACKS = [
           { label: "MuJoCo Playground", url: "https://github.com/google-deepmind/mujoco_playground", note: "the simulate step: environments and tasks, with hardware workflows" },
         ],
       },
+      // The three questions from Yoga's argument (Kaji: ai-subset-software-engineering),
+      // at the end of Coding's AI run: whether to automate at all, what reliable and
+      // safe mean in numbers, and who in the work is better or worse off. Not a joint:
+      // no other path teaches deciding whether a task should be automated at all.
+      {
+        id: "cd95",
+        kind: "practice",
+        title: "Decide whether the work should be automated at all",
+        lesson:
+          "The first question is not whether a model can do the task. It is whether the task should be handed to a machine, and that question has an owner. Automation is cheap to try and expensive to un-adopt: someone has to watch the exceptions, answer for the wrong answers, and keep the old way alive until the new one is trusted. Computer science answers whether the work can be automated; the decision to automate is a different question, and it is usually made by whoever pays rather than by whoever will handle the failures. Write the case for and the case against before either side gets a demonstration, because a working demo settles the argument in the wrong direction.",
+        practice:
+          "Pick one task you do regularly, or one from a job you know. Write the case for automating it and the case against, five lines each: what the machine would do, what a person keeps doing, what happens when the answer is wrong, who notices, and what you would stop doing to check it. Then state the number the decision turns on: if the machine is right 90 times in 100, is the other 10 acceptable here, and who accepts them? Done means both cases are written, the number is stated with what it counts, and the name of the person who accepts the wrong answers is on the page.",
+        tools: [
+          { label: "Kaji: AI is a subset of software engineering", url: "https://vanipy.com/kaji/ai-subset-software-engineering/", note: "Yoga's argument and the three questions, with the SWEBOK pages read and the licensing premise checked" },
+        ],
+      },
+      {
+        id: "cd96",
+        kind: "practice",
+        title: "Say what reliable, safe and controllable means, in numbers",
+        lesson:
+          "Reliable, safe and controllable sound like things a system either has or lacks. Each one is a threshold someone can test, and a system whose threshold nobody wrote down is a system that cannot fail. Reliable is a proportion of what, measured how, over what period. Safe is the failure that must never happen plus the gate that stops it reaching a person. Controllable is who can stop it, how fast, and what state it is left in when they do. SWEBOK treats testing as a limited set of cases chosen from executions that are usually unbounded, so every number here is an estimate with a method attached, not a property the model carries.",
+        practice:
+          "For the task from the previous stage, write four lines: the reliability number with its denominator; the one failure that must never happen and the gate that blocks it; who holds the stop and how long the stop takes; and the evidence you would accept for each line, named as a test you could run or a log you could read. Then mark the one line you cannot test today. Done means four lines with numbers, a named owner for the stop, and one named gap.",
+        tools: [
+          { label: "Kaji: AI is a subset of software engineering", url: "https://vanipy.com/kaji/ai-subset-software-engineering/", note: "where each question comes from, and what SWEBOK says about AI in testing and in security" },
+        ],
+      },
+      {
+        id: "cd97",
+        kind: "practice",
+        title: "Check whether the people in it are better or worse off",
+        lesson:
+          "A component can pass its own tests and still leave the work worse. The usual shape: the machine is right most of the time, so the person who used to do the task now handles only the exceptions, with no authority to fix the cause. Their day becomes the machine's leftovers and they cannot make it better. A perfectly functioning AI component can be part of a profoundly dysfunctional system, and the people in it are how you find out. Draw the work before and after for each role and see who gained the judgement and who lost it.",
+        practice:
+          "Take the same task and draw the work twice, before and after automation. For each role write what they decide, what they check, what they do when it is wrong, and what they learn. Then name the one role whose work got worse and the smallest change that would fix it: an authority to overrule the machine, a route to report a wrong answer that someone actually reads, or a review of the errors on a schedule. Done means both drawings exist, one role is named, and the fix is specific enough that the person could accept or refuse it.",
+        tools: [
+          { label: "Kaji: AI is a subset of software engineering", url: "https://vanipy.com/kaji/ai-subset-software-engineering/", note: "the three questions and the dysfunctional-system case this exercise uses" },
+          { label: "Kaji: Regulation by liability, who funds the audit seat", url: "https://vanipy.com/kaji/agent-regulation-audit/", note: "what happens when nobody outside is funded to check the system" },
+        ],
+      },
       {
         id: "cd77",
         kind: "practice",
