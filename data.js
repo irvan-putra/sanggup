@@ -2959,6 +2959,18 @@ window.SANGGUP_TRACKS = [
           "Pick one gentle option, real or imagined: a ten-minute beginner tai chi follow-along, or a short set of NHS sitting exercises. Write which one fits you or someone you know, when in the day it would happen, and one thing that would tell you it is working after two weeks.",
       },
       {
+        id: "sc-wish",
+        kind: "practice",
+        title: "Make a wish come true, in five steps",
+        lesson:
+          "A wish is something you want rather than something you owe, so nobody is waiting for it and no deadline arrives on its own. What closes the gap between wanting and doing is not wanting harder: it is five lines written down, each small enough to do in an evening, and each one checkable by someone else. They are the wish in one sentence with a date, the one thing most likely to stop you, the next action tied to a time and a place, the restart for the day you miss, and a weekly look where you decide to keep going, change it or let it go. Wanting is where a wish starts and it is not one of the five. The research behind each step, with its numbers and where it is thin, is on the Kaji page linked below; this stage is the doing.",
+        practice:
+          "Take one real wish, something you want and nobody is waiting for, and write the five lines. 1. The wish in one sentence, with a date someone else could check: \"by the end of March I can play one song from start to finish\", not \"learn guitar\". 2. The one thing most likely to stop you, named as it would meet you tomorrow. 3. The next action as an if-then with a time and a place: \"if it is Tuesday 20:00, then I sit down with it for 15 minutes\". 4. The restart: \"if I miss a day, then the next day I do five minutes\". 5. A weekly slot, same day and time, where you read the five lines and decide: keep going, change it, or let it go. Done means all five are written, the date is one you could check, and the weekly slot is somewhere you will see it. If a weekly look ends with you letting the wish go, that is the step working: a wish you will not pay for is competing with the ones you will.",
+        tools: [
+          { label: "Kaji: what it takes to make a wish come true", url: "https://vanipy.com/kaji/make-a-wish-come-true/", note: "the five steps, the studies behind each, and where the evidence is thinner than the advice sounds" },
+        ],
+      },
+      {
         id: "sc-real",
         kind: "practice",
         title: "No credential for self care, and none should exist",
