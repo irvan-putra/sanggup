@@ -133,6 +133,19 @@ window.SANGGUP_TRACKS = [
         toolsNote:
           "The plate is one worked example of this milestone, not the only one: any staple, protein and vegetable you can land together counts.",
       },
+      {
+        id: "c-real",
+        kind: "practice",
+        title: "Cook for the certificate, then cook against other cooks",
+        lesson:
+          "Two real things wait at the end of this path, and they are different tests. The certificate is the BNSP competency certificate for the Cook occupation, assessed by a licensed LSP against the national work standard: the entry route is a year working as a cook, a competency-based course, or a tourism diploma that covered the units. Nothing in Indonesian law requires it to cook at home or to sell from your own kitchen; commercial kitchens, hotels and tenders ask for it, and it is what turns cooking into a job title. The competition is Chef Expo, the Indonesian Chef Association's annual event. The 2026 edition ran 6 to 9 May at NICE PIK 2 in North Jakarta with a cooking competition, a plated dessert competition, a cake decoration contest and the Indonesian Culinary Black Box Challenge.",
+        practice:
+          "Do two things. Find one BNSP Cook assessment near you on BNSP's own schedule list and write down its date, its testing place and the documents it asks for, plus which entry route you would use. Then pick one Chef Expo category you could enter and write the dish you would cook for it, in one paragraph, with the time you would need. Done means both are written with a date on them, and you have said which comes first for you, the certificate or the competition.",
+        tools: [
+          { label: "BNSP: a Cook assessment schedule, with the entry requirements", url: "https://bnsp.go.id/jadwal-sertifikasi/a2a9ae88-d20c-47b1-889d-48728f057f67", note: "read 29 Dec 2026: LSP Rajawali Hospitality Nusantara, Bandung" },
+          { label: "Indonesian Chef Association: Chef Expo 2026", url: "https://indonesianchefassociation.com/event/content/chef-expo-2026", note: "read 29 Dec 2026: 6-9 May 2026, NICE PIK 2, and the competition list" },
+        ],
+      },
     ],
   },
   {
@@ -307,6 +320,18 @@ window.SANGGUP_TRACKS = [
         toolsNote:
           "A tape measure or a clear hose for the lift, a bucket and a phone timer for the flow, and a water meter or a bill for the daily use. Nothing to buy.",
       },
+      {
+        id: "h-real",
+        kind: "practice",
+        title: "No certificate to sit, and no contest to enter",
+        lesson:
+          "Home organising in Indonesia has businesses but no credential. Professional organisers work as companies, and there is no licensing body, no national work standard for the occupation and no assessment to sit, so nothing exists to put at the end of this path. There is no competition either: no organiser association runs a judged contest, and the work is published as a before-and-after portfolio rather than as entries. The certificates you will find on offer are course brands selling their own method, which is a different thing from a credential and should be read as training. The honest end of this path is your own house, judged by whether it is still tidy a month later.",
+        practice:
+          "Write the paragraph that would be your portfolio entry if a client asked: the room you fixed, what left, what stayed and how you decided. Photograph the room today and again in thirty days. Done means the paragraph and both photographs exist, and the second is taken on the date it says. Then search once for a professional organiser certificate in Indonesia and write one line on who issues it; if it is a course brand rather than a BNSP-licensed body, say so in the line.",
+        tools: [
+          { label: "Professional Organizer Indonesia: the business, since 2017", url: "https://professionalorganizerindonesia.com/story/", note: "read 29 Dec 2026: a company with a founder story, no certification scheme" },
+        ],
+      },
     ],
   },
   {
@@ -415,6 +440,18 @@ window.SANGGUP_TRACKS = [
           "Most household problems are not decisions about repair, they are decisions about who does it. Two questions sort them: is it safe for you to touch, and can your attempt be undone? Gas, mains wiring and anything structural are call-someone every time, because the cost of being wrong is not a repair bill. A loose hinge, a nail hole or a wobbly leg are yours if you can undo your attempt. Everything else can wait, and waiting is a decision too as long as you write down what would make you act. The same two questions decide whether a work task is yours to fix or someone else's to own.",
         practice:
           "Take one real thing in your home that is broken or wearing out. Write the two tests for it: is it safe for you to touch, and can your attempt be undone. Then pick one of three: fix it yourself, call someone with a name and a number, or leave it and write the condition that would change your mind.",
+      },
+      {
+        id: "d-real",
+        kind: "practice",
+        title: "What exists for decisions, and what does not",
+        lesson:
+          "There is no credential for deciding well and no competition in it. What Indonesia certifies is a job that is mostly decisions: the public policy analyst, at three levels of the national framework, assessed by a licensed body against a work standard. That certificate says someone can analyse a policy problem to a standard, and it is a government and consulting credential, not a licence to make your own choices. It is worth knowing because it is the nearest thing that exists, and reading its units is the clearest picture of what a trained decision looks like: define the problem, gather evidence, weigh options, write the reasoning. Nothing in law requires it, and no contest judges decisions.",
+        practice:
+          "Take one decision you are actually facing and write it in the shape that scheme's units describe: the problem in one sentence, the evidence you have and the evidence you are missing, three options with what each costs, and the reasoning that picks one. Then read the level-5 scheme's unit list and mark the two units you did badly. Done means the page exists with all four parts and two units are marked.",
+        tools: [
+          { label: "LSP Administrasi Publik Indonesia: the public policy analyst schemes, levels 5 to 7", url: "https://www.iapa.or.id/lspapi/skema-sertifikasi/", note: "read 29 Dec 2026: the nearest credential that exists, and it is for a job" },
+        ],
       },
     ],
   },
@@ -597,6 +634,18 @@ window.SANGGUP_TRACKS = [
         practice:
           "Read part one and part two, and after each write the seven sub-problems from memory before checking. Then take one sub-problem you did not believe at first and write what evidence would change your mind. Use the flashcards if they help: the point is recall, not reading twice. Done means both parts read, the seven written from memory with the gaps marked, and that one belief written down. The project's repository states no standard licence, so this stage links to the site and copies none of its text.",
       },
+      {
+        id: "f-real",
+        kind: "practice",
+        title: "Focus has no credential, and the nearest one is for trainers",
+        lesson:
+          "No credential exists for focus, attention or habits in Indonesia, and no competition judges them. The nearest scheme is productivity: a licensed body certifies productivity promoters, people who run productivity programmes inside organisations, against units such as socialising productivity, planning an improvement programme and presenting it. That is a trainer's certificate, not a certificate that you concentrate, and the difference matters: one is awarded for running a course, the other would be a claim about your own behaviour that no assessment can make. Nothing in law requires either. What is left is the measurement this path already asks for, which is the only honest evidence.",
+        practice:
+          "Run a two-week record instead of looking for a certificate. For ten working days write down the one thing you did first each morning and how long you held it before switching, and count the switches. Done means ten days are recorded, the switches are counted rather than estimated, and you can name the hour of the day your attention is worst. Then read the productivity promoter's unit list once and note in a line why it would not answer this.",
+        tools: [
+          { label: "LSP Produktivitas Nasional: the productivity schemes", url: "https://lspproduktivitas.or.id/skema-sertifikasi/", note: "read 29 Dec 2026: schemes for productivity promoters, not for personal focus" },
+        ],
+      },
     ],
   },
   {
@@ -738,6 +787,19 @@ window.SANGGUP_TRACKS = [
           "Continuity planning is the business version of preparedness: identify the functions that must keep running, plan backups for people, places and systems, mitigate what you can ahead of time, and practice the plan. Ready.gov publishes the standard outline. Shared skill: household-scale preparedness is the <a href='#disaster/s3'>Safety and emergencies</a> path.",
         milestone:
           "Draft a one-page continuity plan for a real activity you are responsible for: critical functions, one backup each, and a date to rehearse it. Someone who would have to execute it reviews the plan and signs off.",
+      },
+      {
+        id: "p-real",
+        kind: "practice",
+        title: "Sit the project management assessment, then enter the challenge",
+        lesson:
+          "Project management has a real certificate in Indonesia and a real competition. The certificate is the BNSP occupation scheme for project management, at junior and middle expert level, assessed by LSP Manajemen Proyek IAMPI, which is licensed by BNSP; the international ones, PMP and IPMA, are the other route and are not required by law. The competition is the Project Management Challenge run by the PMI Indonesia Chapter: a bootcamp and case competition for university teams, with the 2026 final in Bandung on 5 to 7 June and 51 teams registered from three countries. Note the limit honestly: the challenge is built for students, so an adult entering it is going around the student route rather than through a professional one.",
+        practice:
+          "Pick one real project you ran, past or current, and write the five documents the assessment asks about: the scope statement, the schedule with dependencies, the cost estimate, the risk list with two mitigations, and the closing report with what actually happened. Done means all five exist for the same project and the closing report names one thing you would do differently. Then read the challenge's rules page and write whether you are eligible and what your team would be.",
+        tools: [
+          { label: "BNSP: LSP Manajemen Proyek IAMPI, three schemes", url: "https://bnsp.go.id/lsp/manajemen-proyek-iampi", note: "read 29 Dec 2026: Ahli Muda, Ahli Madya, and the licence number" },
+          { label: "Project Management Challenge 2026, PMI Indonesia Chapter", url: "https://pmc.pmi-indonesia-chapter.org/", note: "read 29 Dec 2026: Bandung, final 5-7 June 2026, university teams" },
+        ],
       },
     ],
   },
@@ -945,6 +1007,19 @@ window.SANGGUP_TRACKS = [
           "The Red Cross offers blended and in-person courses where an instructor watches you practice, and PMI runs first aid, CPR and AED training in Indonesia. A course is where theory becomes a skill someone qualified has actually watched you perform.",
         milestone:
           "Attend a hands-on first aid or CPR course, for example through PMI, and practice the skills on training equipment. The course instructor confirms you took part and signs off. This records attendance and practice only; it is not a certificate or qualification.",
+      },
+      {
+        id: "s-real",
+        kind: "practice",
+        title: "Get the first aid certificate, then compete at first aid",
+        lesson:
+          "The credential here is a training certificate, not a licence. Palang Merah Indonesia runs volunteer training with a certificate at the end: first aid is 40 hours and covers casualty assessment, CPR and the AED, fractures and bleeding, evacuation, and triage in a disaster; disaster response is 60 hours; psychosocial support is another 40. Disaster volunteers are also registered with BNPB under its regulation on disaster volunteers. None of that makes you a rescuer with authority at a scene, and this path's own note says so. The competition is real: the First Aid Invitation Tingkat Nasional, hosted in 2026 by the KSR unit at Universitas Jenderal Soedirman, is a national first aid contest between volunteer corps, and PMI Jakarta Barat took the overall title.",
+        practice:
+          "Book or plan one PMI first aid course, the 40-hour one, and write its date, its cost and what it certifies. Then write the two skills you would be tested on if you entered a first aid contest: the primary survey in order, and one scenario, bleeding or a fracture, with every step. Done means the course is booked or dated with its cost written down, and both skills are written out from memory and then corrected against the course material.",
+        tools: [
+          { label: "PMI: volunteer training, first aid 40 hours, certified", url: "https://pmipusat.org/pelatihan-relawan/", note: "read 29 Dec 2026" },
+          { label: "PMI DKI: the 2026 national First Aid Invitation result", url: "https://pmidkijakarta.or.id/berita/ksr-pmi-kota-jakarta-barat-raih-juara-umum-first-aid-invitation-tingkat-nasional-2026", note: "read 29 Dec 2026" },
+        ],
       },
     ],
   },
@@ -1428,6 +1503,19 @@ window.SANGGUP_TRACKS = [
         toolsNote:
           "The reading is optional; the list you write and the review are the exercise.",
       },
+      {
+        id: "se-real",
+        kind: "practice",
+        title: "The licence is for guarding, the contest is for hacking",
+        lesson:
+          "Security splits into two ends here, and only one of them is licensed. Guarding is a regulated job: under the Police regulation on self-help security, a satpam is recruited, trained and inaugurated, and the training comes in three levels, Gada Pratama for basic duties, Gada Madya for middle, Gada Utama for managerial, so working as a satpam without the basic course is not allowed. That is a legal requirement for that job, not for protecting your own home, and it is run through police-approved training and security companies. The competition is Cyber Jawara, run by CSIRT.ID since 2012: a national capture-the-flag with an online jeopardy elimination round, six categories from web exploitation to cryptography, teams of up to three, an Indonesian identity card and a maximum age of 30.",
+        practice:
+          "Choose which end you are actually preparing for and do that one. For guarding: find one Gada Pratama training provider and write its requirements, duration and price. For cyber: register a Cyber Jawara account or write the date the next edition opens, and solve two beginner challenges on a lab you are authorised to use, writing the flag and the step that produced it. Done means one of the two is written down with a date, and you can say in one line which requirement is legal and which is only competitive.",
+        tools: [
+          { label: "Perpol 4/2020 on self-help security, the satpam articles", url: "https://peraturan.bpk.go.id/Download/223914/Perpol%20No%204%20Tahun%202020.pdf", note: "read 29 Dec 2026: recruitment, training and inauguration; Gada Pratama, Madya, Utama" },
+          { label: "Cyber Jawara: participant requirements and rules", url: "https://cyberjawara.id/2025/national", note: "read 29 Dec 2026" },
+        ],
+      },
     ],
   },
   {
@@ -1688,6 +1776,18 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Step back from one full cycle: the community plans, runs and wraps an event or project without you organizing it. The new organizer confirms how it went and signs off.",
       },
+      {
+        id: "n-real",
+        kind: "practice",
+        title: "Community building has a certificate, and no competition",
+        lesson:
+          "Community work does have a credential in Indonesia, and it is more specific than it sounds: a BNSP scheme for the designer and facilitator of community development, built on the national work standard, covering community problem analysis, consultation on an intervention programme, and facilitation. It is assessed by a licensed body and it is optional, so nobody needs it to start a community, and it will not make a community work. It is what you show when a funder, a company's social programme or a government office asks what your qualification is. No competition exists for this: no organiser runs a judged contest between communities, and the honest measure is whether the community is still meeting a year after you stopped pushing it.",
+        practice:
+          "Write the two documents the scheme's units imply, for a community you are in or want to start: a one-page problem analysis naming who is affected and what they already do about it, and a one-page programme design with who does what, when it meets and how it continues without you. Done means both pages exist, the second names at least three other people by role, and you have written one line on what happens if you leave.",
+        tools: [
+          { label: "SKKNI scheme: Perancang dan Fasilitator Pengembangan Komunitas", url: "https://lsppsi.co.id/wp-content/uploads/2019/05/04-Skema-Perancang-dan-Fasilitator-Komunitas-Ver.-1.0-.pdf", note: "read 29 Dec 2026: the units and the scope of the scheme" },
+        ],
+      },
     ],
   },
   {
@@ -1816,6 +1916,19 @@ window.SANGGUP_TRACKS = [
           "A price is not a cost until you divide it by what you get and by how long you keep it. A big upfront discount, a bundle that includes data you never use, a yearly bill that looks small: the comparable number is the cost per month, or per use, over the period you would actually keep it. Do the division, add the one-off fees, then decide, and write down the assumption about how long you will keep it, because that assumption is doing most of the work.",
         practice:
           "Take two real offers you are choosing between, such as two phone plans or two subscriptions. Write the cost per month over the period you would actually keep each one, including any one-off fee, then pick one and write the assumption that would flip your choice.",
+      },
+      {
+        id: "m-real",
+        kind: "practice",
+        title: "The licence is for selling securities, and the contest is virtual trading",
+        lesson:
+          "Money has one real licence and it is narrow: an individual who works at a securities company and deals in securities must hold an OJK individual licence as a broker-dealer representative, a WPPE, and the licence needs a competency certificate from a capital market assessment body first. That is required by law for that job, and it is not a licence to invest, advise friends or manage your own money, all of which need nothing. The competition is the Virtual Trading Competition, run for the 49th anniversary of the capital market by the exchange, the clearing house and the central custodian with OJK's support, using virtual trades on IDX Mobile; it is built for university students, so check eligibility before planning around it.",
+        practice:
+          "Do the two things that make this real. First, sit one mock WPPE paper: find a question set from a capital market training provider, do 40 questions closed book, and score it, then list the three topics you failed. Second, open a virtual trading account or register for the next competition and write the rules it imposes on position size. Done means the score, the three topics and the competition's position rule are written down. Neither step means you may manage anyone else's money.",
+        tools: [
+          { label: "OJK: individual licences at a securities company, WPE and WPPE", url: "https://sikapiuangmu.ojk.go.id/FrontEnd/CMS/Article/35", note: "read 29 Dec 2026: the requirement to hold an individual licence" },
+          { label: "Virtual Trading Competition 2026, BEI, KPEI and KSEI with OJK", url: "https://rdis.idx.co.id/id/events/virtual-trading-competition-vtc-2026", note: "read 29 Dec 2026" },
+        ],
       },
     ],
   },
@@ -1964,6 +2077,19 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Write and share one short report, 300 to 500 words, answering a real question, with sources named. An editor, mentor or informed reader checks the facts and signs off.",
       },
+      {
+        id: "w-real",
+        kind: "practice",
+        title: "The press card test, and a journalism prize to enter",
+        lesson:
+          "Writing has no licence, and journalism has a competency test that the industry treats as its standard: the Uji Kompetensi Wartawan, run by the Press Council with licensed testing bodies, in three levels from Muda to Utama. The requirements are working conditions, not a course: an active press card, at least a year as a journalist, a letter from your editor, and published work from the last three months, which means you cannot sit it before you are already doing the job. It is not required by law to write, and it does not cover books or fiction. The competition is open to anyone with a published piece: the Ministry of Human Rights ran a journalism competition in 2026 on the theme of rights for all, in text, video and photo, with a 5 December deadline and prizes from five to ten million rupiah.",
+        practice:
+          "Enter one competition with a piece you have already published, or write the pitch for one. Take the 2026 human rights competition's three categories and choose one, then either submit a published work that fits or write a 200-word pitch, the outlet you would place it in, and the two people you would interview. Done means the submission is in, or the pitch exists with the outlet and the two names, plus one line on which UKW level your current work would already qualify for.",
+        tools: [
+          { label: "Dewan Pers: the requirements for the journalist competency test", url: "https://dewanpers.or.id/read/page/11-11-2023-langkah-sertifikasi", note: "read 29 Dec 2026" },
+          { label: "Kompetisi Karya Jurnalistik HAM 2026, Kementerian HAM", url: "https://hamdans.kemenham.go.id/kegiatan/kompetisi-karya-jurnalistik-ham-2026-persembahan-kementerian-ham-ri-dalam-rangka-hari-ham-sedunia-ke-78", note: "read 29 Dec 2026: three categories, 5 December deadline" },
+        ],
+      },
     ],
   },
   {
@@ -2023,6 +2149,19 @@ window.SANGGUP_TRACKS = [
           "The CDC says formal swimming lessons can reduce drowning risk, while stressing they are one of several layers of protection, not a guarantee. A qualified instructor can correct your breathing, floating and kicking in the water in a way no text can.",
         milestone:
           "Book and complete a beginner swimming session with a qualified instructor at a supervised pool. The instructor confirms you attended and practiced, and signs off. This records attendance, not swimming ability or safety in water.",
+      },
+      {
+        id: "sw-real",
+        kind: "practice",
+        title: "No licence to swim, a coaching licence to teach it, and a national championship",
+        lesson:
+          "Nobody needs a credential to swim, and none exists for swimming well. What exists is a coaching licence: the national federation, PRSI, now Akuatik Indonesia, runs coach courses at levels C, B and A, and a course ends with a certificate, which is what a club asks for before you teach. That is a certificate to coach, not to swim, and it is optional. The competition is the national championship: the Kejuaraan Nasional Akuatik 2026 ran from 28 April to 1 May and its results are published by the federation, which is also the selection route towards the SEA Age Group meet and the Asian Games. Entry is through a club and a provincial federation, so the practical step is joining one.",
+        practice:
+          "Write your two numbers first: the longest continuous swim you have done, with the stroke and the pool length, and your time for 100 metres. Then find the club nearest you that is affiliated to the provincial federation and write its training schedule and what it asks of a new member. Done means both numbers are written with the date they were swum, and the club's schedule and entry requirement are written down.",
+        tools: [
+          { label: "Akuatik Indonesia: national championship results, 28 April to 1 May 2026", url: "https://akuatikindonesia.id/hasil-kejuaraan", note: "read 29 Dec 2026" },
+          { label: "PRSI coach licensing: a national C and B course, reported", url: "https://kuasakata.com/read/berita/72450-peserta-pelatihan-pelatih-renang-lisensi-c-dan-b-nasional-di-brebes-apresiasi-kerja-panitia", note: "read 29 Dec 2026: participants received coaching certification" },
+        ],
       },
     ],
   },
@@ -2090,6 +2229,20 @@ window.SANGGUP_TRACKS = [
           "Korlantas describes practical exam elements such as braking and balance, the U-turn, the S-track and emergency braking, and offers a coaching clinic at Satpas. Supervised practice with a licensed instructor is how vehicle control is actually built.",
         milestone:
           "Complete a supervised driving practice session with a licensed instructor or driving school. The instructor confirms what you practiced and signs off. This records practice, not driving competence or licence readiness.",
+      },
+      {
+        id: "dr-real",
+        kind: "practice",
+        title: "End at the SIM: the classes, the tests, the fee",
+        lesson:
+          "Driving ends at the SIM, and the SIM is required by law to drive on a public road. The classes are set by police regulation: A for a private four-wheeler up to 3,500 kg and A umum for public passenger and goods vehicles of the same weight; B1 for private vehicles over 3,500 kg, B1 umum for public buses and trucks; B2 for heavy equipment, prime movers and trailers over 1,000 kg, with a B2 umum version; C for a motorcycle up to 250 cc, C1 for 250 to 500 cc and C2 above 500 cc; D and D1 for drivers with disabilities, equivalent to C and A. The minimum ages are 17 for A and C, 18 for C1 and 19 for C2. The health requirement is two documents: a physical certificate from a doctor appointed by the police or through the e-Rikkes app, and a psychological certificate through e-Ppsi, plus an active national health insurance membership. The tests are a computerised theory test on road rules and safe driving, then a practical test with braking and balance, a U-turn, a figure S and an emergency stop. The fee is set by regulation, PNBP under PP 76/2020: Rp120,000 for A, Rp100,000 for C, C1 or C2, Rp50,000 for D or D1, with the health and psychological tests billed separately at roughly Rp75,000 to Rp100,000 together.",
+        practice:
+          "Write the class you actually need and the one you would want next, with what each lets you drive in your own words, then the five documents and both tests in order, with the fee for your class and the date you will book. Done means the page names the class, what it covers, every requirement, the fee, and a booking date. Then find one IMI-sanctioned event in the discipline closest to your car and write whether you would need a competition licence for it.",
+        tools: [
+          { label: "Korlantas: requirements, costs and the test sequence for a new SIM", url: "https://korlantas.polri.go.id/panduan-sim/", note: "read 29 Dec 2026: e-Rikkes, e-Ppsi, JKN, AVIS theory test, practical test, PNBP fees" },
+          { label: "The SIM classes and what each one covers, under Perpol 2/2023", url: "https://otomotif.antaranews.com/berita/4438841/jenis-sim-di-indonesia-berdasarkan-golongan-kendaraan", note: "read 29 Dec 2026: A, A umum, B1, B1 umum, B2, B2 umum, C, C1, C2, D, D1" },
+          { label: "IMI: the 2026 motorsport regulations, rally, slalom, karting and the rest", url: "https://imi.id/regulasi-olahraga-mobil/", note: "read 29 Dec 2026: the competition route, which needs a licence, unlike road driving" },
+        ],
       },
     ],
   },
@@ -2159,6 +2312,19 @@ window.SANGGUP_TRACKS = [
           "A real conversation shows you more than a quiz. It is a check of your own progress, not an official level.",
         milestone:
           "Have a five-minute conversation in your target language on a topic you chose. A fluent speaker or teacher who listened signs off.",
+      },
+      {
+        id: "l-real",
+        kind: "practice",
+        title: "Take the Indonesian proficiency test, then debate",
+        lesson:
+          "There is no licence for speaking a language, and Indonesia does have a national test of its own: the UKBI, run by the language agency at the education ministry, an adaptive test of Indonesian reading, listening, writing and speaking that returns a score and a rank. It is optional but recognised, and some civil service, university and journalism routes ask for it. For a foreign language the recognised tests are the international ones, and they are not Indonesian credentials. The competition is university debating: the National University Debating Championship, run by the ministry's talent body, is the national English-language debate championship, entered through your university, and it is the clearest competitive test of using a language under pressure.",
+        practice:
+          "Sit one UKBI section, or one full practice paper if a sitting is not available, and record the score and rank. Then do one debate round at whatever level you can reach: a university selection, a club round, or a recorded round judged against the championship's format, with a motion you have not prepared. Done means the score is written with its date, and one round is done with the motion, your side and one thing you would say differently.",
+        tools: [
+          { label: "Badan Bahasa: the participant guide to the UKBI adaptive test", url: "https://badanbahasa.kemendikdasmen.go.id/post/download_doc/273", note: "read 29 Dec 2026: sections, scoring and how the ranks work" },
+          { label: "BPTI: the talent events it runs, including the NUDC", url: "https://bpti.kemdikbud.go.id/ajang-talenta/", note: "read 29 Dec 2026" },
+        ],
       },
     ],
   },
@@ -2233,6 +2399,19 @@ window.SANGGUP_TRACKS = [
           "Playing for another person is a different skill from practicing alone. It is okay to make mistakes; keep going.",
         milestone:
           "Play your piece from start to finish for a friend or teacher, who signs off.",
+      },
+      {
+        id: "mu-real",
+        kind: "practice",
+        title: "The musician's certificate, and a song competition to enter",
+        lesson:
+          "Music has a real assessment route in Indonesia: a BNSP-licensed body for music certifies twenty schemes, among them singer at three levels, instrumentalist, songwriter, arranger, composer, conductor, music teacher and artist manager, each against a national work standard. It is optional, and nothing in law requires a musician to hold it; it is what a school, a studio or a formal engagement may ask for, and it is the closest thing this field has to a qualification. The competition is a song contest, and there are several a year: the 2026 children's song competition run through the culture ministry's programme was open to all ages, required a score and lyrics with a song of at most three minutes, and took entries through its own site.",
+        practice:
+          "Choose one and finish it. For the certificate: pick the scheme that matches what you already do, download its unit list, and mark the units you could evidence today and the ones you could not. For the competition: write one song to a stated theme, with lyrics and a lead sheet, and record a demo of at most three minutes. Done means either the marked unit list exists or the song and its demo exist, and in both cases one line says what you would have to fix before an assessor or a jury heard it.",
+        tools: [
+          { label: "BNSP: LSP Musik Indonesia, twenty schemes", url: "https://bnsp.go.id/lsp/musik-indonesia", note: "read 29 Dec 2026: the scheme list, from Penyanyi Pratama to Komponis" },
+          { label: "KILA 2026: the song competition rules", url: "https://kilaindonesia.id/wp-content/uploads/2026/06/Ketentuan-Lomba-Cipta-Lagu-KILA-2026.pdf", note: "read 29 Dec 2026: all ages, score and lyrics, three minutes" },
+        ],
       },
     ],
   },
@@ -2320,6 +2499,18 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Solve a mixed set of problems across different topics, with no hint about which method to use. Review every error with a teacher or mentor, who signs off on the review.",
       },
+      {
+        id: "ma-real",
+        kind: "practice",
+        title: "No maths certificate, and a national olympiad that exists",
+        lesson:
+          "Indonesia does not certify mathematicians, and there is no credential to sit at the end of this path. The competition does exist: ONMIPA-PT, the national olympiad in mathematics and natural sciences for university students, run by the higher education ministry since 2009, with a written round and a final, and mathematics as one of its fields. It is entered through your university, which selects and registers its team, so the honest requirement is being enrolled. For anyone not at a university the route is the school olympiad system, and both are competitive exams in proof and problem solving rather than certificates.",
+        practice:
+          "Do one past ONMIPA paper under the clock: pick a year, sit the mathematics round in the time it allows, with no notes, then mark it against the published solutions. Write the score, and for each problem you missed, whether the gap was the idea, the technique or the proof. Done means the paper is sat under time, the score is written, and each miss is labelled with one of those three.",
+        tools: [
+          { label: "ONMIPA-PT, Kemdiktisaintek: the competition and its 2026 information", url: "https://kompetisicerdas.kemdiktisaintek.go.id/onmipa-pt/", note: "read 29 Dec 2026: mathematics among the fields, entry through the university" },
+        ],
+      },
     ],
   },
   {
@@ -2389,6 +2580,19 @@ window.SANGGUP_TRACKS = [
           "Play whole games, then review the moment it went wrong. Even a quick look at where you lost a piece teaches more than another game right away.",
         practice:
           "Play three games. For each, write down the move where the game turned and what you would do differently.",
+      },
+      {
+        id: "ch-real",
+        kind: "practice",
+        title: "No chess licence: a national rating and the national championship",
+        lesson:
+          "Chess has no credential to hold. What it has is a rating, and in Indonesia the record is the national rating list kept by PERCASI, the federation, alongside FIDE ratings and titles for those who play internationally. A rating is not a certificate: it is a number that moves when you play rated games, which means the way to have one is to enter rated tournaments rather than to study for an assessment. The competition is the national championship: the 51st Kejurnas, in 2026, drew the country's titled players, and it is the event that decides the national title. Entry runs through provincial federations and the qualifying events they run, so the first practical step is a rated open near you.",
+        practice:
+          "Play one rated tournament, or if none is near, one long game with a clock and a written score. Write your result, your new rating or your estimated one from the results, and the two positions you lost that you could have saved. Done means the games are recorded move by move, the result is written with the date, and two positions are analysed with the move you should have played.",
+        tools: [
+          { label: "PERCASI: the national rating list", url: "https://www.pb-percasi.com/p/blog-page_22.html", note: "read 29 Dec 2026" },
+          { label: "Kejurnas Catur ke-51, 2026: the tournament record", url: "https://s1.chess-results.com/tnr1523768.aspx", note: "read 29 Dec 2026: last updated 23 October 2026" },
+        ],
       },
     ],
   },
@@ -2628,6 +2832,19 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Complete four weeks of scheduled publishing plus a written review of what worked. A fellow creator or mentor checks your log and signs off.",
       },
+      {
+        id: "mk-real",
+        kind: "practice",
+        title: "The marketing certificate, and a logo competition to enter",
+        lesson:
+          "Branding has a work-competency certificate in Indonesia: a BNSP-licensed body for digital marketing certifies six schemes, including search engine optimisation as a cluster, assessed against the national standard. It is optional and it is narrower than branding, covering the channels and the measurement rather than the identity work. Nothing in law requires it. The competition is a sayembara, an open design call, and they are real and frequent: Kadin Indonesia, the chamber of commerce, ran one in August 2026 for its 58th anniversary logo, open to the public and free to enter, and ministries and associations run the same kind of call. A sayembara is judged on a brief and a deadline, which is exactly the shape of client work.",
+        practice:
+          "Enter one open sayembara, or build the entry as if it were open. Take a real brief, write the one-sentence idea, produce three logo directions, and choose one with a written reason tied to the brief. Then register for the next sayembara you can find and note its deadline. Done means three directions exist, one is chosen with its reason, and either an entry is submitted or a deadline is written down.",
+        tools: [
+          { label: "BNSP: LSP Digital Marketing Indonesia, six schemes", url: "https://bnsp.go.id/index.php/lsp/digital-marketing-indonesia", note: "read 29 Dec 2026" },
+          { label: "Kadin Indonesia: the 58th anniversary logo competition, August 2026", url: "https://kadin.id/acara/sayembara-desain-logo-hut-kadin-indonesia-ke-58-dan-fotografi-umkm/", note: "read 29 Dec 2026: open to the public, free" },
+        ],
+      },
     ],
   },
   {
@@ -2740,6 +2957,18 @@ window.SANGGUP_TRACKS = [
           "Not all exercise needs sweat or a gym. Tai chi is slow, controlled movement that NHS guidance links to better balance and flexibility, and it suits beginners because it is low impact. Chair-based exercise goes further: the NHS sitting exercises are done seated on a stable chair without wheels, for people who are less mobile or returning after a long break, with a GP check advised if unsure. The ads promising transformation oversell them; the real value is gentle, repeatable movement almost anyone can start.",
         practice:
           "Pick one gentle option, real or imagined: a ten-minute beginner tai chi follow-along, or a short set of NHS sitting exercises. Write which one fits you or someone you know, when in the day it would happen, and one thing that would tell you it is working after two weeks.",
+      },
+      {
+        id: "sc-real",
+        kind: "practice",
+        title: "No credential for self care, and none should exist",
+        lesson:
+          "There is no credential for self care and no competition in it, and that is the correct state of things. The credentials in this field belong to clinicians, and they are not a self-care qualification: a clinical psychologist needs a psychology degree, a professional programme and a registration with the health council before treating anyone, and the practice licence that follows is issued for practising on other people. A self-care path cannot hand out any of that, and a certificate claiming to would be selling something. This path's own note already says it is not a medical service. What is left to measure is the thing the stages ask for: whether the practice happened, on the days it was supposed to.",
+        practice:
+          "Write the two practices you actually keep, the ones that survive a bad week, and the trigger for each: after what, at what time, for how long. Then keep them for fourteen days and mark each day. Done means fourteen days are marked, the two practices are named with their triggers, and you have written one line on which day failed and what was different about it. If the reason you are here is a symptom rather than a habit, the honest step is a clinician, not this path.",
+        tools: [
+          { label: "What a clinical psychologist is, and what a practice licence is for", url: "https://www.ipkindonesia.or.id/siapa-yang-dapat-disebut-psikolog-klinis/", note: "read 29 Dec 2026: the degree, the registration and the licence, all for treating others" },
+        ],
       },
     ],
   },
@@ -2878,6 +3107,18 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Rehearse once aloud with your slides, then present to a real audience and take questions. An attendee confirms the takeaway landed and signs off.",
       },
+      {
+        id: "sp-real",
+        kind: "practice",
+        title: "No speaking certificate: a contest ladder instead",
+        lesson:
+          "Public speaking has no credential in Indonesia, and the thing people mistake for one is a Toastmasters award. The Distinguished Toastmaster title is real and it is earned by completing a programme inside a club, but it is a recognition from an organisation, not a credential that a regulator or an employer has to accept, and nobody needs it to speak. The competition is real and it is a ladder: Toastmasters runs speech contests from club to area to division to district, and District 87 covers Indonesia along with Brunei, East Malaysia and Timor-Leste, with an annual conference where the district final is held. The other route is an open contest, and either way the entry is a five to seven minute speech that has been rehearsed and judged.",
+        practice:
+          "Enter one contest at the lowest rung you can reach: your club, your campus, or an open competition. Write the speech to the format's time limit, rehearse it three times on camera, and enter. Done means the speech is written to length, three recordings exist, and either an entry is submitted or you have written the date of the next club contest and asked to be on the list.",
+        tools: [
+          { label: "Toastmasters District 87: Brunei, East Malaysia, Indonesia and Timor-Leste", url: "https://d87toastmasters.org/", note: "read 29 Dec 2026: the district and its conference" },
+        ],
+      },
     ],
   },
   {
@@ -2975,6 +3216,18 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Run your survey with a real group, collect at least ten responses, and write a short summary: what you asked, who answered, what you learned, and the limits. Someone from the surveyed group reads it and signs off that it represents the answers fairly.",
       },
+      {
+        id: "sv-real",
+        kind: "practice",
+        title: "Survey work has a certificate, and no contest",
+        lesson:
+          "Survey and market research work has a work-competency certificate in Indonesia: the scheme for managing market research, assessed against the national standard by a licensed body, covering the design of a study, the collection, the analysis and the report. It is optional and nothing in law requires it; it is what an agency or a procurement process may ask for, and it is the closest thing this field has to a qualification. No competition exists for it: no organiser runs a judged contest between surveys, and the honest test is the one this path already uses, whether a real study produced a result that changed a decision. Sanggup runs no surveys and collects nothing, which this path states.",
+        practice:
+          "Run one small real study end to end and keep the four artefacts: the question and who it is for, the sampling you actually did with the number of people, the raw responses, and the one-page result with the decision it changed. Done means all four exist, the sample size is real rather than planned, and the result says plainly what it cannot support.",
+        tools: [
+          { label: "The market research management scheme, in use at an LSP", url: "https://news.bsi.ac.id/berita/mahasiswa-program-studi-manajemen-universitas-bsi-ikuti-uji-kompetensi-bnsp-dengan-skema-pengelolaan-riset-pasar/", note: "read 29 Dec 2026: BNSP and LSP Bina Sarana Informatika" },
+        ],
+      },
     ],
   },
   {
@@ -3052,6 +3305,19 @@ window.SANGGUP_TRACKS = [
         milestone:
           "Teach one real skill to a real person until they can do it unaided. The learner demonstrates the skill without your help and signs off.",
       },
+      {
+        id: "tm-real",
+        kind: "practice",
+        title: "The teaching certificate, which the law requires, and the national award",
+        lesson:
+          "Teaching is one of the fields where the credential is required by law: a teacher in a formal school must hold a teaching certificate, and the route to it is the professional teacher education programme, PPG, which takes two semesters, includes teaching practice, a leadership project and mentoring, and ends with the certificate and a registration number. Entry needs a bachelor's degree, in education or not, and the programme runs separate routes for new teachers and for serving ones. The competition is the ministry's teacher award, Apresiasi GTK, which selects teachers and education staff nationally each year on documented practice, with categories including transformative work; it is judged on what a teacher did in a school, not on a performance.",
+        practice:
+          "If you teach in a formal school without the certificate, write the PPG route you are eligible for, its entry requirements and the next intake date. If you teach outside formal schooling, write what you would submit instead: one practice you changed, the evidence it worked, and the students it affected. Done means the page names the route or the practice, with a date or a number attached, and one line says which of the two the law actually requires of you.",
+        tools: [
+          { label: "PPG for new teachers, Kemendikdasmen: route, duration and certificate", url: "https://ppg.kemendikdasmen.go.id/ppg-calon-guru-2026", note: "read 29 Dec 2026" },
+          { label: "Apresiasi GTK 2026, Kemendikdasmen: the national teacher award", url: "https://penghargaan.gtk.kemendikdasmen.go.id/apresiasi", note: "read 29 Dec 2026" },
+        ],
+      },
     ],
   },
   {
@@ -3120,6 +3386,18 @@ window.SANGGUP_TRACKS = [
           "The skill is the whole arc: preparation, conversation, written agreement. A negotiation you both keep is a success even when you got less than your opening ask.",
         milestone:
           "Complete one real negotiation, from preparation to a written agreement both sides accept: a price, terms, a split of work or a commitment. Your counterpart or a mentor confirms the agreement and signs off.",
+      },
+      {
+        id: "ng-real",
+        kind: "practice",
+        title: "No negotiation credential, and a national negotiation competition",
+        lesson:
+          "Negotiation has no credential in Indonesia and no assessment to sit, and the competition is specific: the ALSA Indonesia Negotiation Competition, run by the law students' association, is a national contest in Bahasa Indonesia in which teams take the roles of professional negotiators on a fictional dispute, in three stages, pre-negotiation, negotiation and closing statement. It is built for law students and entered through a chapter, so an outsider enters by the student route or not at all. There is also an international negotiation competition whose national round is hosted by a law faculty, which is the same shape one level up. Both test the same thing this path teaches: the preparation before the room, and the words in it.",
+        practice:
+          "Write the file for one real negotiation you are about to have, in the competition's three stages: what you want and what you will settle for, what the other side wants and what they will settle for, and the opening you will say word for word. Then run it once with someone playing the other side and record what you conceded. Done means the file exists with all three stages written out, one rehearsal happened, and you can name the concession you made that you had not planned.",
+        tools: [
+          { label: "ALSA Indonesia Negotiation Competition: format and stages", url: "https://www.alsa-indonesia.org/ainc", note: "read 29 Dec 2026" },
+        ],
       },
     ],
   },
@@ -4199,6 +4477,19 @@ window.SANGGUP_TRACKS = [
         toolsNote:
           "Optional reading, in Indonesian. It comes last because a monad is strictly more powerful than an applicative, and the chapter says why.",
       },
+      {
+        id: "cd-real",
+        kind: "practice",
+        title: "The programmer's certificate, and the national student contest",
+        lesson:
+          "This path already ends at real competitions: an accepted HackerRank submission, a finished TryHackMe room, and a PAN entry judged blind. What it does not yet name is the Indonesian credential and the national contest. The credential is the BNSP scheme for a junior programmer, assessed against the software development work standard by a licensed body, ten competency units, optional and not required by law, and the thing a vocational school or a government procurement may ask to see. The contest is GEMASTIK, the national student information technology event run by the higher education ministry, with eleven divisions including programming; universities register their teams, and the 2026 edition opened registration on 23 July.",
+        practice:
+          "Do one of the two. For the certificate: pick the junior programmer scheme, download its ten units and write, for each, the file or repository of yours that would evidence it, marking the ones you cannot evidence yet. For the contest: find your university's or campus's GEMASTIK selection and write its date and what the programming division asks. Done means either ten units are mapped to real artefacts with the gaps named, or the selection date and its requirement are written down.",
+        tools: [
+          { label: "BNSP scheme: Pemrogram Junior (Junior Coder), ten units", url: "https://lspmi.co.id/skema-sertifikasi/15", note: "read 29 Dec 2026: SKKNI software development, assessment fee stated" },
+          { label: "GEMASTIK 2026: the national guide, eleven divisions", url: "https://kompetisicerdas.kemdiktisaintek.go.id/wp-content/uploads/2026/07/Panduan-GEMASTIK-2026.pdf", note: "read 29 Dec 2026: registration opened 23 July" },
+        ],
+      },
     ],
   },
   {
@@ -4535,6 +4826,18 @@ window.SANGGUP_TRACKS = [
           "Preparation counts when it meets a real process: an application, a pitch or an interview for an actual opportunity, finished with a follow-up and your own notes on what to improve.",
         milestone:
           "Complete one real application, proposal or interview loop end to end. A mentor or trusted reviewer looks at your materials and debriefs the outcome with you, then signs off.",
+      },
+      {
+        id: "ca-real",
+        kind: "practice",
+        title: "No career certificate and no career contest, and why",
+        lesson:
+          "Career has neither a credential nor a competition of its own, and pretending otherwise would be the worst kind of filler. Indonesia certifies occupations, not careers: the national work-competency certificate is issued per job, against that job's own standard, by a licensed body, which is why the other paths here can each name one and this one cannot. A career is the sequence of those jobs, and nothing assesses the sequence. There is no contest that judges a career either; the closest things are job interviews, performance reviews and promotions, which are decisions made by other people about one role at a time. The useful step at the end of this path is therefore to name which occupation's certificate you are actually accumulating towards.",
+        practice:
+          "Write the two roles you would take after this one, and for each: the certificate or licence that field asks for, where it is assessed, and whether it is required by law or only preferred. Then take your current role and write the one artefact from the last year that would survive a hiring manager reading it. Done means both future roles have a named credential with its issuer, and the artefact is named and findable, not described.",
+        tools: [
+          { label: "BNSP: the national certification body, and the licensed bodies it lists", url: "https://bnsp.go.id/lsp", note: "read 29 Dec 2026: certificates are issued per occupation, not per career" },
+        ],
       },
     ],
   },
@@ -4965,6 +5268,19 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Nothing to buy: the layout is built into the keyboard app. If your language is not the one the page documents, the line you write about it is the useful part, and it is the same line that would make the limit worth reporting upstream.",
+      },
+      {
+        id: "dm-real",
+        kind: "practice",
+        title: "The CAD certificate, and a CAD competition",
+        lesson:
+          "Craft has a real certificate and a real competition. The certificate is Autodesk's own: Certified User at entry level and Certified Professional above it, for AutoCAD, Fusion, Revit, Inventor, Maya and 3ds Max, sat at an authorised test centre, and there are centres in Indonesia that run it. It is an international vendor credential, optional, and nothing in law requires it; it is what a design office or a fabrication shop may ask for as evidence that you can drive the tool. The competition is IDCAD, an Indonesian CAD competition open to students, professionals and enthusiasts, run in the independence month with engineering design briefs, and there are furniture and product design contests alongside it.",
+        practice:
+          "Sit one practice paper for the Autodesk Certified User exam in the tool you use, closed book, and mark it. Then enter or prepare one competition entry: take a brief, model it, and produce the drawing set the brief asks for. Done means the practice score is written with the sections you failed, and one model exists with its drawings exported, ready to submit or already submitted.",
+        tools: [
+          { label: "Autodesk Certified User, sat at a test centre in Indonesia", url: "https://itc-indonesia.com/autodesk-certified-user-acu/", note: "read 29 Dec 2026: the exam and the fields it covers" },
+          { label: "IDCAD Competition 2026: who may enter", url: "https://www.indonesiacad.com/competition", note: "read 29 Dec 2026: students, professionals and CAD enthusiasts" },
+        ],
       },
     ],
   },

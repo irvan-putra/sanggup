@@ -4,6 +4,45 @@ Rulings that change how the app behaves, with what they replaced and why. If a
 future change assumes the opposite, the reason it is wrong is here rather than in
 a commit message.
 
+## 2026-12-29: every path ends at the real credential and the real competition
+
+**Asked by Irvan**, in the app: Indonesia licenses professions, so each path should
+send the learner to the credential and the competition that actually exist for its
+field, not only Coding. Driving was named as the model case and must end at the SIM.
+
+Each of the 25 paths gained one closing stage, at the end of its stages, naming the
+credential (who issues it, what it takes, how to register), the competition (who runs
+it, how to enter), and whether the credential is required by law or optional but
+recognised. Every claim was read from a live page on 29 December 2026 and the source
+sits in the stage's own links with that date. Where a field has neither, the stage
+says so and names the nearest thing that does exist; no certificate is invented and
+no foreign credential is used where only an Indonesian one applies.
+
+### What this replaces
+
+Nothing. These are additions: no stage, note or source was removed, which is why this
+went in without a review round (his standing rule for additions).
+
+### Why the shape is one stage and not two
+
+A credential and a competition are different acts, and Coding already ends at three
+competitions (HackerRank, TryHackMe, PAN). But a second stage per path would have
+doubled the tail of every path for a half that many fields do not have. One stage
+carrying both, with the practice asking for the registration and the entry, keeps the
+path's end at one decision.
+
+### The counts
+
+16 paths name a credential, 18 name a competition, 5 name neither (Home, Decisions,
+Focus, Self care, Career) and 4 name a competition only (Math, Chess, Speaking,
+Negotiation). Home, Decisions, Focus and Self care have no credential for their
+subject at all; Career has none because Indonesia certifies occupations, not careers.
+Network and Surveying have a credential and no competition.
+
+The map's numbers were regenerated with the new stage text: the position table did not
+move, one pair dropped below the description threshold, and the wires are unchanged
+apart from their input hash.
+
 ## 2026-12-25: nothing is locked; the order recommends instead of gating
 
 **Decided by Irvan**, in the app, after the option was put to him: "i do like the

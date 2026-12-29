@@ -69,7 +69,7 @@ async function openTile(page,name){
  assert.equal(await page.locator('.track-card:disabled').count(),0);
  assert.equal(await page.locator('.track-card:not(:disabled)').count(),25);
  await page.getByRole('button',{name:/^Cooking,/}).click();
- assert.equal(await page.locator('.stage-card.ahead').count(),7);
+ assert.equal(await page.locator('.stage-card.ahead').count(),8);
  // nothing is locked, so every stage carries its own button: always act on the first
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
@@ -86,7 +86,7 @@ async function openTile(page,name){
  await page.getByRole('button',{name:'Ask for more practice'}).click();
  await page.getByRole('button',{name:"I'm learning"}).click();
  assert.ok(await page.getByRole('button',{name:'Request sign-off',exact:true}).count()>=1);
- assert.equal(await page.locator('.stage-card.ahead').count(),5);
+ assert.equal(await page.locator('.stage-card.ahead').count(),6);
  await page.getByRole('button',{name:'Request sign-off',exact:true}).first().click();
  await page.getByRole('button',{name:"I'm teaching"}).click();
  await page.locator('.request-row').click();
@@ -873,13 +873,13 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  const cookingTile = page.locator('.map-node-net[aria-label^="Cooking:"]');
  assert.equal(await cookingTile.count(),1);
  assert.match(await cookingTile.innerText(),/Cooking/);
- assert.match(await cookingTile.innerText(),/0\/8/);
+ assert.match(await cookingTile.innerText(),/0\/9/);
  assert.equal(await page.locator('#map-nodes').count(),0);
  // a joint lists the paths that share the step, and each row opens its path
  await page.locator('.map-joint').first().click();
  assert.match(await page.locator('.map-joint-tip').innerText(),/Conflict modes/);
  assert.equal(await page.locator('.map-joint-tip .joint-row').count(),3);
- assert.match(await page.locator('.map-joint-tip').innerText(),/8 of 10/);
+ assert.match(await page.locator('.map-joint-tip').innerText(),/8 of 11/);
  await page.locator('.map-joint-tip .joint-row').first().click();
  assert.match(await page.locator('#path-title').innerText(),/Decisions and priorities/);
  await page.locator('#back-to-tracks').click();
@@ -888,9 +888,9 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.getByRole('button',{name:'I did it',exact:true}).first().click();
  await page.locator('#map-btn').click();
  await page.locator('#skill-map:not([hidden])').waitFor();
- assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/8/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').innerText(),/1\/9/);
  assert.equal(await page.locator('.map-node-net.started').count(),1);
- assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').getAttribute('aria-label'),/1 of 8 stages done/);
+ assert.match(await page.locator('.map-node-net[aria-label^="Cooking:"]').getAttribute('aria-label'),/1 of 9 stages done/);
  for(const width of [320,390,1280]){
  await page.setViewportSize({width,height:900});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -918,7 +918,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#plan-view:not([hidden])').waitFor();
  assert.match(await page.locator('#plan-name').innerText(),/Tuesday cooking group/);
  assert.match(await page.locator('#plan-meta').innerText(),/2 stages per week/);
- assert.equal(await page.locator('.week').count(),4);
+ assert.equal(await page.locator('.week').count(),5);
  // week dates are local dates: the first week starts on the chosen start date, never the UTC day before
  const expectedFirst=await page.evaluate(()=>{const d=new Date();return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});});
  assert.match(await page.locator('.week h3').first().innerText(),new RegExp(expectedFirst.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
@@ -993,8 +993,8 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#baseline-save').click();
  assert.equal(await page.locator('.stage-card.done').count(),0,'a baseline answer must not tick a stage');
  assert.equal(await page.locator('#baseline-card').count(),0,'the baseline is asked once');
- assert.match(await page.locator('#path-profile').innerText(),/0 of 8 stages ticked/);
- assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 6 practice stages: 1 without the recipe/);
+ assert.match(await page.locator('#path-profile').innerText(),/0 of 9 stages ticked/);
+ assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 7 practice stages: 1 without the recipe/);
  assert.match(await page.locator('#path-profile').innerText(),/The baseline is a self-report for now/);
  assert.match(await page.locator('#path-profile').innerText(),/three tasks taken from this path's own stages/);
  // the tick is still one tap, and the level is optional detail under it
@@ -1005,7 +1005,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.locator('#stage-c1 button[data-level="unaided"]').click();
  assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#stage-c1.stage-card.done').count(),1,'a level must not un-tick the stage');
- assert.match(await page.locator('#path-profile').innerText(),/1 of 8 stages ticked/);
+ assert.match(await page.locator('#path-profile').innerText(),/1 of 9 stages ticked/);
  assert.match(await page.locator('#path-profile').innerText(),/1 stage you said you can do without the recipe/);
  // the same answer again clears the level, and the stage stays done
  await page.locator('#stage-c1 button[data-level="unaided"]').click();
@@ -1016,7 +1016,7 @@ assert.equal(await page.locator('.map-joint-tip').isVisible(), false, 'the card 
  await page.reload();
  await page.locator('#path-view:not([hidden])').waitFor();
  assert.equal(await page.locator('#stage-c1 button[data-level="unaided"]').getAttribute('aria-pressed'),'true');
- assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 6 practice stages/);
+ assert.match(await page.locator('#path-profile').innerText(),/you said you could already do 1 of these 7 practice stages/);
  // a re-check that has come due asks once: "not any more" drops one step and keeps the tick
  await page.evaluate(()=>{
   const raw=JSON.parse(localStorage.getItem('sanggup-demo-v1'));
