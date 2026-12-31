@@ -4894,7 +4894,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Model it, print it, make it by hand",
     status: "prototype",
     note:
-      "Tool-neutral builds written for sanggup, in five sub-skills: 3D modelling, digital facades, post-processing, hand craft and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup, in six sub-skills: 3D modelling, digital facades, post-processing, hand craft, drawing and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics, drawing or sculpting course, and it does not certify anyone. The drawing stages cover colour choice in a painting program, from a video made in Photoshop, with Krita named as the free program: they do not teach line, form or perspective. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4925,6 +4925,12 @@ window.SANGGUP_TRACKS = [
       { label: "Aaron Rau: I Turned an AirPod Into a 3D Controller (an earbud as a 3D mouse, 26 Dec 2026)", url: "https://youtu.be/KT8e_IUYDF0" },
       { label: "Kaji: an AirPod as a 3D mouse, and what it does for the standup ball", url: "https://vanipy.com/kaji/airpod-3d-mouse/" },
       { label: "phyphox: phone sensors recorded and exported, free and open source", url: "https://phyphox.org/" },
+      { label: "Visign: You've Been Picking Colors the Hard Way (LAB sliders against HSB, 6:03, 20 Dec 2026)", url: "https://youtu.be/HST75IVkXP4" },
+      { label: "Kaji: LAB colour sliders, hue without moving the value", url: "https://vanipy.com/kaji/lab-color-sliders/" },
+      { label: "Wikipedia: CIELAB color space (L*, a* and b*, and the perceptual-uniformity claim)", url: "https://en.wikipedia.org/wiki/CIELAB_color_space" },
+      { label: "Wikipedia: HSL and HSV (HSB is HSV, and both are criticized for not separating colour attributes)", url: "https://en.wikipedia.org/wiki/HSL_and_HSV" },
+      { label: "Adobe: LabColor values, L 0 to 100, a and b -128 to 127", url: "https://developer.adobe.com/photoshop/uxp/2022/ps-reference/colors/labcolor" },
+      { label: "Krita manual: the specific colour selector, whose sliders follow the chosen colour space", url: "https://docs.krita.org/en/reference_manual/dockers/specific_color_selector.html" },
     ],
     stages: [
       {
@@ -5422,6 +5428,58 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Two people, one part and any 3D viewer are the whole kit. The part can come from the holder stage or a print service, and nothing is recorded, printed or thrown for this test.",
+      },
+      {
+        id: "dw1",
+        sub: "drawing",
+        kind: "practice",
+        title: "Change the hue without changing the value",
+        lesson:
+          "The picker in most painting programs is HSB, hue, saturation and brightness, and the video opens on what that costs: change the hue and the value of the colour moves with it, so the brightness and saturation have to be set again for every new colour. LAB separates those. Wikipedia gives the axes: L* is perceptual lightness, 0 for black and 100 for white, a* runs from green to red, and b* from blue to yellow, which is why the presenter calls a and b warm and cool spectrums. The same article says CIELAB was intended as a perceptually uniform space, where a given numerical change corresponds to a similar perceived change in colour, and that it is not truly uniform but is useful for small differences. HSB makes no such claim: the article on HSL and HSV says both are criticized for not adequately separating colour-making attributes and for their lack of perceptual uniformity. The demonstration in the video is a row of blues. Lightened in LAB the hue drifts toward cyan as the colour gets lighter, and lightened in HSB the hue stays where it was and the swatch only goes pale, which is the flatness the presenter names.",
+        practice:
+          "Paint one simple subject twice, a rock, a mushroom or a tree, at about a thousand pixels, in a program whose picker can be switched between HSB and LAB. Write three values before either painting, a dark, a mid and a light, and keep the drawing and the brush work the same in both: one hard round brush, and one brush with colour dynamics on if your program has it. Do the first with the HSB picker only, the second with LAB only. Then put the two side by side, convert both to greyscale, and look at whether the three values still separate. Done means both paintings exist, the three-value plan is written, the two greyscale versions sit side by side, and one line says what happened to the hue as the LAB version lightened and whether the values survived the greyscale.",
+        tools: [
+          { label: "Visign: You've Been Picking Colors the Hard Way", url: "https://youtu.be/HST75IVkXP4", note: "video, 6:03: the two pickers side by side, the row of blues, and the colour-dynamics brushes" },
+          { label: "Kaji: LAB colour sliders, hue without moving the value", url: "https://vanipy.com/kaji/lab-color-sliders/", note: "web, read: what the video teaches, what a first sitting looks like, and what it does not cover" },
+          { label: "Krita", url: "https://krita.org/", note: "free, Windows, macOS and Linux; its specific colour selector can be set to a Lab colour space" },
+          { label: "Adobe Photoshop", url: "https://www.adobe.com/products/photoshop.html", note: "paid, and the program the video uses; its picker is the one shown on screen" },
+        ],
+        toolsNote:
+          "Krita is free and its specific colour selector lets you choose the colour space, with the sliders following it, so a Lab space gives L, a and b (Krita manual). Photoshop is what the video uses and it is paid. Whichever you use, write down the scale its Lab numbers are on: Adobe's own reference gives L from 0 to 100 and a and b from -128 to 127, and a picker showing percentages or 0 to 1 is the same axes counted differently. A mouse is enough here, because the shapes are simple and the point is the colour, not the line.",
+      },
+      {
+        id: "dw2",
+        sub: "drawing",
+        kind: "practice",
+        title: "Paint a scene in colours you did not plan",
+        lesson:
+          "The video's stress test is a landscape with trees, laid out from the ground and sky forward, with no colour plan at all: the presenter says they are not planning any colours, only the foundation for the ground and sky. Then the same scene returns in palettes that would normally read as a mistake, a crimson sky against a bony white tree, and saturated blue with orange where the cool colours are in the light and the warm colours are in the dark. The finding is stated twice: it works as long as the values are balanced, and when the painting is turned to greyscale the colour variation disappears while the picture still reads. The second line is the one a learner can check, because it says the palette is free and the values are not. What the video does not give is a value plan, a palette size or a colour count: the balancing is done by eye and never measured, so the comparison at the end of the practice is the only evidence there is.",
+        practice:
+          "Paint one landscape with trees at whatever size you already work, then paint the same scene again in a palette you would not have chosen: a red or crimson sky, a bone white trunk, saturated blue in the light and orange in the dark. Keep the drawing and the values the same in both. Then put your second painting beside the video's own published scenes in its stress test chapter, at 2:56, and compare three things: how far apart the values are in greyscale, how much of the frame is saturated, and whether the light side is cool or warm. Done means two paintings exist, each palette is written with the value it sits at, the greyscale versions are side by side, and three lines say where your second painting differs from the video's published ones.",
+        tools: [
+          { label: "Visign: You've Been Picking Colors the Hard Way", url: "https://youtu.be/HST75IVkXP4", note: "video, 6:03: the stress test chapter starts at 2:56, and its finished scenes are the comparison" },
+          { label: "Kaji: LAB colour sliders, hue without moving the value", url: "https://vanipy.com/kaji/lab-color-sliders/", note: "web, read: the four palettes the video paints, and the greyscale check it uses to defend them" },
+          { label: "Krita", url: "https://krita.org/", note: "free, and enough for both paintings; no paid software is needed" },
+        ],
+        toolsNote:
+          "The two paintings are the same drawing twice, so the second one costs the time of a recolour rather than a second painting. If that is too much for one sitting, paint the second version as a colour study over the first, keeping the layers, and say so in the note. The greyscale check is the part not to skip: it is the only thing standing between an unusual palette and a muddy one.",
+      },
+      {
+        id: "dw3",
+        sub: "drawing",
+        kind: "practice",
+        title: "Choose the palette before you open the picker",
+        lesson:
+          "The video ends on its own costs, and the one that matters for practice is not about software: a hyper-reliance on LAB can dull your senses for planning colours, because the setup does a lot of the work, and the presenter adds that not every piece needs a lot of colour variation. The other two costs are worth knowing here: LAB is not as intuitive for beginners as HSB, and colour experiments can eat a session. A claim about a habit is tested by doing the opposite once, and five colours chosen before the file opens, each with its value and its place, is the smallest version of a planned palette. Anything added after the first stroke becomes an exception you have to write down, which is where the habit either holds or does not.",
+        practice:
+          "Take one new piece and choose five colours before you open the file, from something off the screen: a photograph you took, a fabric, a plant, a painted wall. Write each colour with the value it sits at, dark, mid or light, and where in the picture it goes, and date the list. Then paint the piece with only those five. If you add a sixth, write what it was for and what the five could not do. Done means the five-colour list exists and is dated before the first stroke, the painting exists, and one line says which colour you wanted to add and what the rule cost you.",
+        tools: [
+          { label: "Visign: You've Been Picking Colors the Hard Way", url: "https://youtu.be/HST75IVkXP4", note: "video, 6:03: the pros and cons summary at 4:20 is where the planning cost is stated" },
+          { label: "Kaji: LAB colour sliders, hue without moving the value", url: "https://vanipy.com/kaji/lab-color-sliders/", note: "web, read: the three costs the presenter names, in its own section" },
+          { label: "Krita", url: "https://krita.org/", note: "free; the picker can stay on LAB while the palette stays closed" },
+        ],
+        toolsNote:
+          "Nothing is bought for this one: the palette comes from something you already own, and a phone photo of it is enough to sample from. The list is the exercise, so keep it in the same file as the painting, dated, rather than in your head.",
       },
       {
         id: "dm-real",

@@ -1,39 +1,39 @@
 {
  "files": [
   {
-   "url": "http://127.0.0.1:34043/data.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/data.js?v=0.2.5",
    "covered": 1,
    "total": 1
   },
   {
-   "url": "http://127.0.0.1:34043/landscape.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/landscape.js?v=0.2.5",
    "covered": 1,
    "total": 1
   },
   {
-   "url": "http://127.0.0.1:34043/landscape-edges.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/landscape-edges.js?v=0.2.5",
    "covered": 1,
    "total": 1
   },
   {
-   "url": "http://127.0.0.1:34043/vendor/qrcode.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/vendor/qrcode.js?v=0.2.5",
    "covered": 237,
    "total": 295
   },
   {
-   "url": "http://127.0.0.1:34043/app.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/app.js?v=0.2.5",
    "covered": 360,
    "total": 526
   },
   {
-   "url": "http://127.0.0.1:34043/map-edit.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/map-edit.js?v=0.2.5",
    "covered": 90,
    "total": 129
   }
  ],
  "entries": [
   {
-   "url": "http://127.0.0.1:34043/data.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/data.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",
@@ -41,7 +41,7 @@
      "ranges": [
       {
        "startOffset": 0,
-       "endOffset": 562397,
+       "endOffset": 572291,
        "count": 1
       }
      ]
@@ -49,7 +49,7 @@
    ]
   },
   {
-   "url": "http://127.0.0.1:34043/landscape.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/landscape.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",
@@ -65,7 +65,7 @@
    ]
   },
   {
-   "url": "http://127.0.0.1:34043/landscape-edges.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/landscape-edges.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "url": "http://127.0.0.1:34043/vendor/qrcode.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/vendor/qrcode.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",
@@ -556,7 +556,7 @@
       {
        "startOffset": 6186,
        "endOffset": 6233,
-       "count": 105364
+       "count": 105016
       },
       {
        "startOffset": 6344,
@@ -602,7 +602,7 @@
       {
        "startOffset": 7735,
        "endOffset": 7738,
-       "count": 2
+       "count": 1
       },
       {
        "startOffset": 7840,
@@ -637,7 +637,7 @@
       {
        "startOffset": 7709,
        "endOffset": 7734,
-       "count": 336
+       "count": 337
       }
      ]
     },
@@ -740,7 +740,7 @@
       {
        "startOffset": 10398,
        "endOffset": 10574,
-       "count": 3902936
+       "count": 3902743
       },
       {
        "startOffset": 10495,
@@ -869,7 +869,7 @@
       {
        "startOffset": 14817,
        "endOffset": 14915,
-       "count": 13726
+       "count": 13786
       }
      ]
     },
@@ -1058,7 +1058,7 @@
       {
        "startOffset": 25564,
        "endOffset": 25649,
-       "count": 4
+       "count": 5
       },
       {
        "startOffset": 25656,
@@ -1083,7 +1083,7 @@
       {
        "startOffset": 26116,
        "endOffset": 26228,
-       "count": 4
+       "count": 5
       },
       {
        "startOffset": 26236,
@@ -1121,7 +1121,7 @@
       {
        "startOffset": 25611,
        "endOffset": 25648,
-       "count": 25274
+       "count": 30647
       }
      ]
     },
@@ -1132,7 +1132,7 @@
       {
        "startOffset": 25703,
        "endOffset": 25746,
-       "count": 31797
+       "count": 33957
       }
      ]
     },
@@ -1176,7 +1176,7 @@
       {
        "startOffset": 26163,
        "endOffset": 26227,
-       "count": 33957
+       "count": 31797
       }
      ]
     },
@@ -1339,12 +1339,12 @@
       {
        "startOffset": 28421,
        "endOffset": 28470,
-       "count": 868390
+       "count": 869010
       },
       {
        "startOffset": 28527,
        "endOffset": 28586,
-       "count": 30547
+       "count": 30650
       },
       {
        "startOffset": 28681,
@@ -1359,32 +1359,32 @@
       {
        "startOffset": 28809,
        "endOffset": 28820,
-       "count": 108843
+       "count": 108877
       },
       {
        "startOffset": 28865,
        "endOffset": 28876,
-       "count": 108845
+       "count": 108877
       },
       {
        "startOffset": 28921,
        "endOffset": 28932,
-       "count": 108943
+       "count": 108983
       },
       {
        "startOffset": 28981,
        "endOffset": 28992,
-       "count": 108940
+       "count": 108978
       },
       {
        "startOffset": 29018,
        "endOffset": 29031,
-       "count": 202755
+       "count": 202713
       },
       {
        "startOffset": 29033,
        "endOffset": 29074,
-       "count": 28011
+       "count": 28065
       },
       {
        "startOffset": 29164,
@@ -1399,37 +1399,37 @@
       {
        "startOffset": 29279,
        "endOffset": 29310,
-       "count": 104378
+       "count": 104412
       },
       {
        "startOffset": 29325,
        "endOffset": 29356,
-       "count": 51372
+       "count": 51290
       },
       {
        "startOffset": 29371,
        "endOffset": 29402,
-       "count": 25942
+       "count": 25832
       },
       {
        "startOffset": 29417,
        "endOffset": 29448,
-       "count": 12437
+       "count": 12405
       },
       {
        "startOffset": 29463,
        "endOffset": 29494,
-       "count": 6679
+       "count": 6649
       },
       {
        "startOffset": 29509,
        "endOffset": 29540,
-       "count": 3334
+       "count": 3297
       },
       {
        "startOffset": 29543,
        "endOffset": 29585,
-       "count": 1802
+       "count": 1780
       },
       {
        "startOffset": 29658,
@@ -1444,37 +1444,37 @@
       {
        "startOffset": 29773,
        "endOffset": 29804,
-       "count": 104240
+       "count": 104242
       },
       {
        "startOffset": 29819,
        "endOffset": 29850,
-       "count": 51176
+       "count": 51166
       },
       {
        "startOffset": 29865,
        "endOffset": 29896,
-       "count": 25953
+       "count": 25890
       },
       {
        "startOffset": 29911,
        "endOffset": 29942,
-       "count": 12369
+       "count": 12404
       },
       {
        "startOffset": 29957,
        "endOffset": 29988,
-       "count": 6829
+       "count": 6916
       },
       {
        "startOffset": 30003,
        "endOffset": 30034,
-       "count": 3496
+       "count": 3509
       },
       {
        "startOffset": 30037,
        "endOffset": 30079,
-       "count": 1910
+       "count": 1907
       },
       {
        "startOffset": 30195,
@@ -1489,7 +1489,7 @@
       {
        "startOffset": 30294,
        "endOffset": 30335,
-       "count": 111384
+       "count": 111424
       }
      ]
     },
@@ -1552,7 +1552,7 @@
       {
        "startOffset": 31387,
        "endOffset": 31414,
-       "count": 29765
+       "count": 29773
       }
      ]
     },
@@ -1594,7 +1594,7 @@
       {
        "startOffset": 32019,
        "endOffset": 32063,
-       "count": 118153
+       "count": 118164
       }
      ]
     },
@@ -1605,7 +1605,7 @@
       {
        "startOffset": 32132,
        "endOffset": 32181,
-       "count": 225655
+       "count": 225666
       }
      ]
     },
@@ -1616,7 +1616,7 @@
       {
        "startOffset": 32206,
        "endOffset": 32250,
-       "count": 235269
+       "count": 235280
       }
      ]
     },
@@ -1663,7 +1663,7 @@
       {
        "startOffset": 32910,
        "endOffset": 32952,
-       "count": 97525
+       "count": 97536
       },
       {
        "startOffset": 32952,
@@ -1838,7 +1838,7 @@
       {
        "startOffset": 41004,
        "endOffset": 41069,
-       "count": 146966
+       "count": 146945
       }
      ]
     },
@@ -2041,7 +2041,7 @@
    ]
   },
   {
-   "url": "http://127.0.0.1:34043/app.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/app.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",
@@ -2996,7 +2996,7 @@
       {
        "startOffset": 22864,
        "endOffset": 22934,
-       "count": 1435
+       "count": 1520
       },
       {
        "startOffset": 22934,
@@ -3006,7 +3006,7 @@
       {
        "startOffset": 22951,
        "endOffset": 22998,
-       "count": 185
+       "count": 240
       }
      ]
     },
@@ -3017,7 +3017,7 @@
       {
        "startOffset": 22893,
        "endOffset": 22916,
-       "count": 2747
+       "count": 3400
       }
      ]
     },
@@ -3058,7 +3058,7 @@
       {
        "startOffset": 23897,
        "endOffset": 23905,
-       "count": 387
+       "count": 472
       },
       {
        "startOffset": 23906,
@@ -3203,7 +3203,7 @@
       {
        "startOffset": 24499,
        "endOffset": 24542,
-       "count": 185
+       "count": 240
       }
      ]
     },
@@ -3256,7 +3256,7 @@
       {
        "startOffset": 27151,
        "endOffset": 27208,
-       "count": 1435
+       "count": 1520
       },
       {
        "startOffset": 27622,
@@ -3783,7 +3783,7 @@
       {
        "startOffset": 40246,
        "endOffset": 40252,
-       "count": 35
+       "count": 38
       }
      ]
     },
@@ -3970,7 +3970,7 @@
       {
        "startOffset": 42421,
        "endOffset": 42449,
-       "count": 360
+       "count": 390
       }
      ]
     },
@@ -4002,7 +4002,7 @@
       {
        "startOffset": 42558,
        "endOffset": 42577,
-       "count": 180
+       "count": 195
       }
      ]
     },
@@ -4082,7 +4082,7 @@
       {
        "startOffset": 44492,
        "endOffset": 44742,
-       "count": 170
+       "count": 185
       }
      ]
     },
@@ -4192,7 +4192,7 @@
       {
        "startOffset": 46715,
        "endOffset": 46734,
-       "count": 36
+       "count": 39
       }
      ]
     },
@@ -5208,7 +5208,7 @@
       {
        "startOffset": 10534,
        "endOffset": 10553,
-       "count": 2260
+       "count": 2275
       }
      ]
     },
@@ -5252,7 +5252,7 @@
       {
        "startOffset": 11241,
        "endOffset": 11260,
-       "count": 2260
+       "count": 2275
       }
      ]
     },
@@ -5285,7 +5285,7 @@
       {
        "startOffset": 11543,
        "endOffset": 11562,
-       "count": 2300
+       "count": 2315
       }
      ]
     },
@@ -5684,7 +5684,7 @@
    ]
   },
   {
-   "url": "http://127.0.0.1:34043/map-edit.js?v=0.2.5",
+   "url": "http://127.0.0.1:44923/map-edit.js?v=0.2.5",
    "functions": [
     {
      "functionName": "",

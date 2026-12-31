@@ -4,6 +4,54 @@ Rulings that change how the app behaves, with what they replaced and why. If a
 future change assumes the opposite, the reason it is wrong is here rather than in
 a commit message.
 
+## 2026-12-31: Drawing becomes the sixth sub-skill in Craft
+
+**Asked by Irvan**, with a video: "Kaji this and add Sanggup Drawing (part of
+Craft) skill". Craft already carried five tags, 3D modelling, digital facades,
+post-processing, hand craft and computer input, and the question was whether
+colour work belongs inside one of them or in a tag of its own.
+
+### Why a tag of its own, and not inside digital facades
+
+Digital facades is the painting tag already in Craft, so it was the nearest
+home. It is the wrong one: those three stages are about a specific trick,
+painting only the face of a thing that one camera sees, and their subject is
+where the geometry stops rather than how a colour is chosen. Colour choice is
+the opposite kind of thing, a foundation that sits under any painting, so
+putting it inside the facade run would have stretched that tag until it meant
+"anything painted". The same argument rules out 3D modelling, where the subject
+is the shape. Sub-skill tags run their own order, so a tag with one subject and
+three stages is also honest about its size, which a mixed tag would not be.
+
+### What went in
+
+Three stages, from a 6:03 Visign video on LAB colour sliders against HSB in
+Photoshop: a comparison test on a simple subject with a greyscale check, a
+stress test in a palette the learner would not have planned, and the reverse of
+the video's own warning, a five-colour palette chosen before the picker opens.
+The reading is the Kaji note at
+<https://vanipy.com/kaji/lab-color-sliders/>, linked both ways.
+
+### What this replaces
+
+Nothing. No stage, source or note was removed, which is why it went in without a
+review round: additions are Irvan's standing rule.
+
+### What it does not do
+
+Drawing here means colour choice in a painting program. The three stages do not
+teach line, form, perspective or anatomy, and the track note says so. Photoshop
+is named because the video uses it, and Krita is named as the free program that
+does the same job.
+
+### The counts
+
+Craft goes from 36 stages to 39, and the app from 460 to 463. The README and
+ROADMAP had been reading 457 before this change, three behind data.js, and they
+are corrected to 463 here rather than moved by three. The 22 shared steps and 49
+tied pairs do not change: none of the three stages is the same act as an
+existing one, so no joint was invented.
+
 ## 2026-12-29: every path ends at the real credential and the real competition
 
 **Asked by Irvan**, in the app: Indonesia licenses professions, so each path should
