@@ -4922,6 +4922,9 @@ window.SANGGUP_TRACKS = [
       { label: "Kaji: digital facades, the shark in Ocarina of Time and the matte painting behind it", url: "https://vanipy.com/kaji/digital-facades/" },
       { label: "Wikipedia: Matte painting", url: "https://en.wikipedia.org/wiki/Matte_painting" },
       { label: "Verve Painter: Taron's fluid dynamics painter, free version for Windows", url: "http://www.taron.de/verve/verve_download.html" },
+      { label: "Aaron Rau: I Turned an AirPod Into a 3D Controller (an earbud as a 3D mouse, 26 Dec 2026)", url: "https://youtu.be/KT8e_IUYDF0" },
+      { label: "Kaji: an AirPod as a 3D mouse, and what it does for the standup ball", url: "https://vanipy.com/kaji/airpod-3d-mouse/" },
+      { label: "phyphox: phone sensors recorded and exported, free and open source", url: "https://phyphox.org/" },
     ],
     stages: [
       {
@@ -5371,6 +5374,54 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "The same two programs as the earlier stages, and photographs you take yourself. Nothing is printed and nothing leaves the computer: this is a render, so the only cost is the afternoon.",
+      },
+      {
+        id: "dm29",
+        sub: "3D modelling",
+        kind: "practice",
+        title: "Model a holder that puts a thing back the same way",
+        lesson:
+          "The ball in the video is a holder, not a device: the earbud inside it does the sensing, so the print's whole job is to capture the object so it cannot move relative to the shell, and to seat it at the same angle every time it goes back in. His version is two parts, a bottom half with a socket for the stem and a top half that screws on, and a base that takes the ball in any orientation. A socket is measured from the object, inside dimensions first, and an earbud is not symmetric, so it also needs a key, a flat or a notch that lets it sit only one way. The video shows the finished ball and never shows the inside, so how much play is too much is yours to find: mark the shell, seat the object five times, and look at where the mark lands.",
+        practice:
+          "Measure an object you own that has to sit in a socket, with calipers: the three dimensions the socket has to hold, plus the one feature that stops it turning. An earbud stem, a phone's edge, a battery or a marker all work. Model the two halves in Blender at those numbers, a bottom with the socket and a top that closes over it with a printed thread, a bayonet or a snap, then print it or send it to a print service or a makerspace. Seat the object and take it out five times, marking the shell at the object's own seam each time. Done means the print exists, each inside measurement is written next to the feature it controls, the five marks are photographed, and one line says how far the object drifted.",
+        tools: [
+          { label: "Kaji: an AirPod as a 3D mouse, and what it does for the standup ball", url: "https://vanipy.com/kaji/airpod-3d-mouse/", note: "web, read: the two-part ball, the base, and what the video never shows about the inside" },
+          { label: "Blender", url: "https://www.blender.org/download/", note: "free, runs on an ordinary laptop" },
+        ],
+        toolsNote:
+          "Blender is free and any polygon modeller does the same job. A printed thread is the part a beginner most often replaces with a snap fit, which is fine here: what has to hold is the socket, not the lid. A print service or a makerspace prints it if you have no machine, and PLA is enough for a holder that is not thrown.",
+      },
+      {
+        id: "dm30",
+        sub: "computer input",
+        kind: "practice",
+        title: "Record what a tilt sensor can measure",
+        lesson:
+          "Before designing around a sensor, find out which of your own motions it can see. The video gives no numbers, but its finding is plain: rotation from an earbud steers the model smoothly, while moving the object toward the face to zoom does not work at all, because the accelerations are too small, though the same sensor is good enough to count steps. The reason is the size of what you ask for. A rotation turns the sensor's axes by whole degrees, while a small zoom changes acceleration by a fraction of gravity, and the sensor's own noise sits between the two. So the test is a comparison: three motions against a reading taken while the phone lies still.",
+        practice:
+          "Install phyphox (free, open source) or any app that records the accelerometer and gyroscope and exports a file. Record three 20-second runs holding the phone the way you would hold the object: turn it left and right, then move it toward and away from your face, then slide it sideways. Then record 20 seconds with the phone still on the table. Export all four and, in a spreadsheet, write the range of the rotation rate in degrees per second and of the acceleration in metres per second squared for each run, beside the still run's range. Done means four recordings exist, the three ranges and the still range are written down, and one line says which motion you would hand to the sensor and which to another input.",
+        tools: [
+          { label: "phyphox", url: "https://phyphox.org/", note: "free and open source; reads the phone's sensors and exports the data" },
+          { label: "Kaji: an AirPod as a 3D mouse", url: "https://vanipy.com/kaji/airpod-3d-mouse/", note: "web, read: what he found works and what does not, and what he kept a hand on the trackpad for" },
+        ],
+        toolsNote:
+          "Nothing to buy: the phone is the sensor and the export is a file. The still run is the part not to skip, because without it every reading looks like signal, and the number you want is how far above the still range each motion gets.",
+      },
+      {
+        id: "dm31",
+        sub: "computer input",
+        kind: "practice",
+        title: "Hand the object to someone who does not use 3D software",
+        lesson:
+          "The video ends by ranking three setups, and gives one of them an unambiguous win: the bare earbud in the hand is the easiest way to let another person who is not used to navigating 3D look at your model themselves. That is a claim about people, not about hardware, and it takes ten minutes and one volunteer to test. What it does not settle is what the room sees, because the person holding the object is watching a screen: so the test has to record whether the object helped them talk about the part, or only helped them see it.",
+        practice:
+          "Take a small part with one feature that is only visible from one side, printed or borrowed. Ask someone who does not use 3D software to describe that feature to you, and let them hold the part while they talk; you drive the model on screen to follow what they say and you do not correct them. Time how long until they name the feature, and write the first thing they did with the part. Then repeat with the same person and the same part, but with them using the mouse on the model and no printed part in their hands. Done means both times are written down with that first move, and one line says which of the two made it easier for them to talk about the part.",
+        tools: [
+          { label: "Blender", url: "https://www.blender.org/download/", note: "free; any 3D viewer that opens your model works for this" },
+          { label: "Kaji: an AirPod as a 3D mouse", url: "https://vanipy.com/kaji/airpod-3d-mouse/", note: "web, read: his three options and the one clear win he gives the held object" },
+        ],
+        toolsNote:
+          "Two people, one part and any 3D viewer are the whole kit. The part can come from the holder stage or a print service, and nothing is recorded, printed or thrown for this test.",
       },
       {
         id: "dm-real",
