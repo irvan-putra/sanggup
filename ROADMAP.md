@@ -68,7 +68,6 @@ research numbers live there rather than here.
 - **A Self care stage on sending the first message (idea).** One person, one reason, the message in three lines, sent the same day in whatever app the person uses, and what to do when nobody answers. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#make-the-plan-and-send-the-first-message) page. Nothing built. Issue #57.
 - **A Self care stage on keeping one promise to yourself (idea).** One small promise, the day it is for, what to do when it is not kept, and the record kept where the person will see it, without a streak. From the [nine hopes](https://vanipy.com/kaji/nine-hopes/#stop-making-happiness-wait) page. Nothing built. Issue #56.
 
-- [#34 sanggup: one sheet for the rules the inner pages share](https://github.com/irvan-putra/sanggup/issues/34)
 - [#37 Coverage gate at 100%, no exclusions: JVM unit tests, the ratchet, and the emulator smoke in the check list](https://github.com/irvan-putra/sanggup/issues/37)
 - [#38 Android unit tests fail when Robolectric cannot fetch its android-all jar](https://github.com/irvan-putra/sanggup/issues/38)
 - [#40 3D track: a build project from the $5.28 force-feedback glove finger](https://github.com/irvan-putra/sanggup/issues/40)
@@ -77,13 +76,19 @@ research numbers live there rather than here.
 - [#43 Per-stage addresses, and an index of the stages on every skill page](https://github.com/irvan-putra/sanggup/issues/43)
 - [#44 Hardware tile, with 3D modelling as a tag inside it](https://github.com/irvan-putra/sanggup/issues/44)
 - [#45 Stage addresses in the stage own words, with the stage id kept as an alias](https://github.com/irvan-putra/sanggup/issues/45)
-- [#46 Collect coverage from the browser run that already exists](https://github.com/irvan-putra/sanggup/issues/46)
 - **Mutation testing.** The app's JVM unit tests get a PIT gate, and the web side a Stryker one. Issue [#48](https://github.com/irvan-putra/sanggup/issues/48).
 - [#53 Career: a stage on pay, a raise and a promotion conversation](https://github.com/irvan-putra/sanggup/issues/53)
 - [#54 Decisions: sort what you control from what you influence and what you do not](https://github.com/irvan-putra/sanggup/issues/54)
 - [#55 A practice record that is not a done-means: did it, was bad, enjoyed it](https://github.com/irvan-putra/sanggup/issues/55)
 - [#56 Self care: a stage on keeping one promise to yourself](https://github.com/irvan-putra/sanggup/issues/56)
 - [#57 Self care: a stage on sending the first message](https://github.com/irvan-putra/sanggup/issues/57)
+- [#47 Mutation testing: the gate, the weekly run and the first measurement](https://github.com/irvan-putra/sanggup/issues/47)
+- [#50 Three Coding stages on the three questions before work is automated](https://github.com/irvan-putra/sanggup/issues/50)
+- [#51 Every skill ends at a real credential and a real competition, verified against Indonesian sources](https://github.com/irvan-putra/sanggup/issues/51)
+- [#59 the release gate pin still names a commit patuh no longer holds](https://github.com/irvan-putra/sanggup/issues/59)
+- [#62 Two Coding stages on the Dive into Deep Learning notebooks](https://github.com/irvan-putra/sanggup/issues/62)
+- [#63 Three Craft stages: an AirPod as a 3D mouse](https://github.com/irvan-putra/sanggup/issues/63)
+- [#64 Drawing, the sixth Craft sub-skill, and the stage counts corrected](https://github.com/irvan-putra/sanggup/issues/64)
 
 ## Settled
 
