@@ -3492,6 +3492,9 @@ window.SANGGUP_TRACKS = [
       { label: "Gemini API: Gemini Robotics ER, capabilities and pricing (read 27 Dec 2026)", url: "https://ai.google.dev/gemini-api/docs/robotics-overview" },
       { label: "github: google-deepmind/gemini-robotics-sdk (README: not an officially supported Google product; Trusted Tester Program)", url: "https://github.com/google-deepmind/gemini-robotics-sdk" },
       { label: "github: google-deepmind/mujoco (Apache-2.0, public since August 2021)", url: "https://github.com/google-deepmind/mujoco" },
+      { label: "Dive into Deep Learning, second edition 2026.12.02 (free, chapters as notebooks)", url: "https://d2l.ai/", note: "read 31 Dec 2026" },
+      { label: "Kaji: Dive into Deep Learning, the book read, its licences and what it leaves out", url: "https://vanipy.com/kaji/dive-into-deep-learning/" },
+      { label: "smolix/d2l-neu: the repository the site builds from, LICENSE (CC BY-SA 4.0) and LICENSE-SAMPLECODE (modified MIT)", url: "https://github.com/smolix/d2l-neu" },
     ],
     stages: [
       {
@@ -4180,6 +4183,38 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Nothing has to be bought for this stage: the table and one completed run are the result. Prices move, which is why the table records the day it was read, and a free tier that has gone by the time you look is itself a finding.",
+      },
+      {
+        id: "cd98",
+        kind: "practice",
+        title: "Build the training loop by hand, then let the library do it",
+        lesson:
+          "A training loop is five parts and nothing else: parameters you start somewhere, a forward pass, a loss, a gradient, and an update that moves the parameters down the gradient. A library hides all five, so the usual learner can run a fit and cannot say what happened. Dive into Deep Learning, a free book whose chapters are notebooks, builds the same linear regression three times in one chapter: from raw tensors with a hand-written loop, then factored into its own small Module, DataModule and Trainer classes, then in a few lines with framework layers. Its data is generated from weights you are told (2 and -3.4), a bias of 4.2 and noise of 0.01, so the run has a right answer to measure instead of a plot that looks plausible. Its installation page says the first chapters run on a laptop CPU, and PyTorch covers every chapter. Sanggup does not run your code: you keep the numbers and write them down.",
+        practice:
+          "Run the from-scratch notebook and the concise notebook on the same synthetic data, and keep the numbers each one prints. Write both final parameter pairs beside the true values 2, -3.4 and 4.2, with the epochs each run needed and the learning rate you used. State the tolerance you are calling close enough before you look at the result. Done means both pairs are written, at least one is inside the tolerance you set, and one line names what the concise version hid: the minibatch iterator, the gradient being zeroed, or the update rule.",
+        tools: [
+          { label: "Dive into Deep Learning, 2.3: linear regression from scratch", url: "https://d2l.ai/chapter_linear-regression/linear-regression-scratch.html", note: "web, run: parameters, forward pass, squared loss, autograd and the SGD loop written out" },
+          { label: "Dive into Deep Learning, 2.5: the concise version", url: "https://d2l.ai/chapter_linear-regression/linear-regression-concise.html", note: "web, run: the same fit in a few lines with a framework layer and an optimizer, plus its exercises" },
+          { label: "Kaji: Dive into Deep Learning, the book read", url: "https://vanipy.com/kaji/dive-into-deep-learning/", note: "what the book is, what a first week asks of you, what it costs and what may be copied" },
+        ],
+        toolsNote:
+          "Free to read, and the notebooks ship with saved outputs, so the reading needs nothing installed. Running them needs Python, JupyterLab and one framework, and the book's own zip bundle carries the lock files for that.",
+      },
+      {
+        id: "cd99",
+        kind: "practice",
+        title: "Read a loss curve and say which way it is wrong",
+        lesson:
+          "A loss curve is not a score, it is a diagnosis, and there are two failures it separates. Both errors high means the model cannot represent the pattern. Training error low and validation error high means it memorised the sample. The book makes the difference visible by fitting polynomials of increasing degree to the same data, then splits expected test error into bias, variance and noise, and shows validation splits and K-fold cross-validation as the way to choose complexity without touching the test set. It then adds a squared penalty on the weights, because an overfitting polynomial's weights grow into the millions to cancel near-collinear features against each other, and weight decay shrinks the directions the data determines badly. What the curve says is about this data and this split, not a property of the model in general.",
+        practice:
+          "Fit polynomials of degree 1 to 9 to the same data the previous stage used, and record training and validation error for each degree. Name the degree where validation error turns, and say whether the run before it was underfitting or the run after it was overfitting. Then add weight decay to the worst degree and record the largest weight before and after, and what it cost on training error. Done means the table of degrees with both errors, the turning degree, the two largest-weight numbers, and one sentence on what the penalty bought and what it charged.",
+        tools: [
+          { label: "Dive into Deep Learning, 2.6: generalization", url: "https://d2l.ai/chapter_linear-regression/generalization.html", note: "web, run: polynomial fitting, the bias-variance-noise split, validation splits and K-fold" },
+          { label: "Dive into Deep Learning, 2.7: weight decay", url: "https://d2l.ai/chapter_linear-regression/weight-decay.html", note: "web, run: why the weights explode, and what a squared penalty does to them" },
+          { label: "Kaji: Dive into Deep Learning, the book read", url: "https://vanipy.com/kaji/dive-into-deep-learning/", note: "where the two stages sit in the book's first week, and what the book leaves out" },
+        ],
+        toolsNote:
+          "The two sections are the whole of the diagnosis: one separates the errors, the other gives you the fix to try against the same table.",
       },
       {
         id: "cd69",
