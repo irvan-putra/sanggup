@@ -4894,7 +4894,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Model it, print it, make it by hand",
     status: "prototype",
     note:
-      "Tool-neutral builds written for sanggup, in six sub-skills: 3D modelling, digital facades, post-processing, hand craft, drawing and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics, drawing or sculpting course, and it does not certify anyone. The drawing stages cover colour choice in a painting program, from a video made in Photoshop, with Krita named as the free program: they do not teach line, form or perspective. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup, in six sub-skills: 3D modelling, digital facades, post-processing, hand craft, drawing and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics, drawing or sculpting course, and it does not certify anyone. Three of the drawing stages cover colour choice in a painting program, from a video made in Photoshop, with Krita named as the free program, and one covers a single piece of construction, a hand built from three triangles; they do not teach line, form or perspective, and that one construction is not an anatomy course. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4931,6 +4931,8 @@ window.SANGGUP_TRACKS = [
       { label: "Wikipedia: HSL and HSV (HSB is HSV, and both are criticized for not separating colour attributes)", url: "https://en.wikipedia.org/wiki/HSL_and_HSV" },
       { label: "Adobe: LabColor values, L 0 to 100, a and b -128 to 127", url: "https://developer.adobe.com/photoshop/uxp/2022/ps-reference/colors/labcolor" },
       { label: "Krita manual: the specific colour selector, whose sliders follow the chosen colour space", url: "https://docs.krita.org/en/reference_manual/dockers/specific_color_selector.html" },
+      { label: "Mallow's Art Tricks: Hands Are Just Three Triangles (1:06, published 26 Jun 2026)", url: "https://youtube.com/shorts/rViaMRAO9DI" },
+      { label: "Kaji: hands are just three triangles, the construction drawn out", url: "https://vanipy.com/kaji/hand-three-triangles/" },
       { label: "QuikCuriosity: How People Make Objects Come Alive (projection mapping on a doorway, a snowman, a cube and a lamp, 28 Sep 2026)", url: "https://youtube.com/shorts/L8NvU0gmi_I" },
       { label: "Kaji: projection mapping, making a still object look alive", url: "https://vanipy.com/kaji/projection-mapping/" },
       { label: "Wikipedia: Projection mapping", url: "https://en.wikipedia.org/wiki/Projection_mapping" },
@@ -5500,6 +5502,22 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Nothing is bought for this one: the palette comes from something you already own, and a phone photo of it is enough to sample from. The list is the exercise, so keep it in the same file as the painting, dated, rather than in your head.",
+      },
+      {
+        id: "dw4",
+        sub: "drawing",
+        kind: "practice",
+        title: "Start a hand as three triangles",
+        lesson:
+          "A hand is easier to start from three shapes than from an outline. A one-minute short by Mallow's Art Tricks builds it that way. The biggest triangle runs along the width of the wrist and comes to a point at the base of the index finger, and the video says it does not move. The second shares an edge with it and runs along the base of the other three fingers, and that top edge is the flexible one, which curves down as the hand cups. The third is the thumb, which turns as the thumb bone moves. The useful part is the edge the first two share: in the video's words the hand scrunches with the curve starting from that line, and drawn from the other side the same line is the fold on the palm, so one line serves whichever side you draw. It is a drawing rule and not anatomy. The short gives no proportions and no perspective, and it does not name which crease of the palm it means.",
+        practice:
+          "Draw the same hand three times, on paper or in any drawing program, at about the size of your own hand. For the first, put your own hand in front of you, copy the three triangles, and hang the fingers off the top edge before adding anything else. For the second, draw the hand cupped, so the top edge of the second triangle curves down. For the third, draw the palm instead, and use the shared edge as the fold. Done means all three drawings exist, each started from the three triangles rather than an outline, and one line says which triangle moved first and which one never moved at all.",
+        tools: [
+          { label: "Mallow's Art Tricks: Hands Are Just Three Triangles", url: "https://youtube.com/shorts/rViaMRAO9DI", note: "video, 1:06, published 26 June 2026: the three triangles and the edge the first two share" },
+          { label: "Kaji: hands are just three triangles", url: "https://vanipy.com/kaji/hand-three-triangles/", note: "web, read: the three triangles drawn out, why the shared edge does the work, and what the short does not cover" },
+        ],
+        toolsNote:
+          "Paper and a pencil are the whole kit, and a hand in front of you is the model. No program is needed. The third drawing is the one that tests the idea, because the palm is the view the video does not show.",
       },
       {
         id: "dm-real",

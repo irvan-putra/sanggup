@@ -4,6 +4,48 @@ Rulings that change how the app behaves, with what they replaced and why. If a
 future change assumes the opposite, the reason it is wrong is here rather than in
 a commit message.
 
+## 2026-12-31: One Craft drawing stage for a hand, and the counts corrected
+
+**Asked by Irvan**, with a video: "Kaji and Sanggup Art (Craft) skill", 31
+December 2026. The short is Mallow's Art Tricks, "Hands Are Just Three
+Triangles", 1:06, and it builds a hand from three triangles.
+
+### Why drawing, and not hand craft
+
+The tag was the question. Hand craft is the tag that makes things with the
+hands, and a drawing of a hand is not that; its subject is a picture. 3D
+modelling is the nearest neighbour by subject and the wrong one by medium: its
+stages are about a mesh that will be printed or machined, and this is a
+construction to draw from. Drawing already exists as a tag with three colour
+stages, and a construction stage belongs under the same tag as the other
+drawing work, whatever its subject.
+
+### What went in
+
+One stage, dw4, and it is deliberately the only one. The short teaches a single
+construction in 1:06: the three triangles, the edge the first two share, and the
+order to build them in. A second stage on finger lengths or on the palm would
+have been invented here rather than taken from the video, and the reading behind
+the stage is the Kaji note at
+<https://vanipy.com/kaji/hand-three-triangles/>, linked both ways. The practice
+asks for three drawings, the third of them the palm, because the palm is the
+view the video does not show and it is the one place the learner has to use the
+shared edge rather than copy a frame.
+
+### The track note changed with it
+
+The note said the drawing stages do not teach line, form or perspective. It now
+says three of them cover colour and one covers a single piece of construction,
+a hand from three triangles, and that the construction is not an anatomy course.
+Leaving the old sentence would have made the path's own note wrong about its own
+stages.
+
+### The counts
+
+Craft goes from 40 stages to 41, and the app from 464 to 465. README.md and
+ROADMAP.md both read 463 before this change, one behind data.js, so they are
+corrected to 465 here rather than moved by one.
+
 ## 2026-12-31: Drawing becomes the sixth sub-skill in Craft
 
 **Asked by Irvan**, with a video: "Kaji this and add Sanggup Drawing (part of
