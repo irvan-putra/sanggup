@@ -4931,6 +4931,9 @@ window.SANGGUP_TRACKS = [
       { label: "Wikipedia: HSL and HSV (HSB is HSV, and both are criticized for not separating colour attributes)", url: "https://en.wikipedia.org/wiki/HSL_and_HSV" },
       { label: "Adobe: LabColor values, L 0 to 100, a and b -128 to 127", url: "https://developer.adobe.com/photoshop/uxp/2022/ps-reference/colors/labcolor" },
       { label: "Krita manual: the specific colour selector, whose sliders follow the chosen colour space", url: "https://docs.krita.org/en/reference_manual/dockers/specific_color_selector.html" },
+      { label: "QuikCuriosity: How People Make Objects Come Alive (projection mapping on a doorway, a snowman, a cube and a lamp, 28 Sep 2026)", url: "https://youtube.com/shorts/L8NvU0gmi_I" },
+      { label: "Kaji: projection mapping, making a still object look alive", url: "https://vanipy.com/kaji/projection-mapping/" },
+      { label: "Wikipedia: Projection mapping", url: "https://en.wikipedia.org/wiki/Projection_mapping" },
     ],
     stages: [
       {
@@ -5380,6 +5383,23 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "The same two programs as the earlier stages, and photographs you take yourself. Nothing is printed and nothing leaves the computer: this is a render, so the only cost is the afternoon.",
+      },
+      {
+        id: "dm32",
+        sub: "digital facades",
+        kind: "practice",
+        title: "Put the light on the object, not the wall",
+        lesson:
+          "Projection mapping is a facade you light instead of paint: the surface still reads as something else, but the shape is made by the projector and the object rather than by a camera. The method is one loop repeated. The projector stands still, a test grid goes up, and the image is warped until the grid's lines sit on the object's real edges and corners; only then does the content play. The short behind this stage spends its screen time on that grid, on a doorway, on the snow around a snowman, and on a white brick cube, because a curve needs more than four corners. Brightness sets the limit: about 2,200 lumens is the usual guidance for a room with indoor light, and a dark room is what lets a small, dim projector work at all. Two failures to expect: light already in the room washing the image out, and a projector that moves after the fit, which undoes the alignment.",
+        practice:
+          "Pick an object you can move: a shoe box, a cereal carton, a stack of books. Put it against a wall in the darkest room you have, set a projector on a table or the floor where nobody will knock it, and project a grid you make yourself, a border with evenly spaced lines drawn in a paint program and saved as a picture. Warp that image with the projector's own keystone, or with a free mapping tool, until the border sits on the object's edges and the inner lines bend at its corners. Then swap the grid for a photograph or a drawing and play it for a minute. Done means the object looks like it carries the image rather than like a rectangle of light with an object in front of it, and one line is written down saying what had to be moved and what still does not fit.",
+        tools: [
+          { label: "QuikCuriosity: How People Make Objects Come Alive", url: "https://youtube.com/shorts/L8NvU0gmi_I", note: "video, 0:22: a doorway, a snowman, a brick cube and a wall lamp, each shown with its grid before the image" },
+          { label: "Kaji: projection mapping, making a still object look alive", url: "https://vanipy.com/kaji/projection-mapping/", note: "web, read: the step order, the 2,200-lumen and 20,000-lumen figures, and what the short never shows" },
+          { label: "Wikipedia: Projection mapping", url: "https://en.wikipedia.org/wiki/Projection_mapping", note: "masking with opacity templates, the 3D route, edge blending, and the brightness guidance" },
+        ],
+        toolsNote:
+          "Nothing has to be bought to try it: a borrowed projector, or a phone projector, is enough for a shoe box in a dark room, and the grid is drawn in Krita, which is free. A projector you own is the real cost, and its brightness is what decides how large an object you can light.",
       },
       {
         id: "dm29",
