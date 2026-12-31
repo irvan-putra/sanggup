@@ -4859,7 +4859,7 @@ window.SANGGUP_TRACKS = [
     tagline: "Model it, print it, make it by hand",
     status: "prototype",
     note:
-      "Tool-neutral builds written for sanggup, in four sub-skills: 3D modelling, post-processing, hand craft and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
+      "Tool-neutral builds written for sanggup, in five sub-skills: 3D modelling, digital facades, post-processing, hand craft and computer input. Modelling, printing, and small builds that add a motor, a sensor or a sheet of glass sit beside mending, small repairs and keeping plants alive. Blender is named because it is free and runs on an ordinary laptop, but every modelling exercise works in any polygon modeller, and the planning steps work on paper. This is not a professional CAD, animation, electronics or sculpting course, and it does not certify anyone. Parts that carry load, hold water, seal gas or touch electricity need an engineer's review before anyone relies on them. Printing, materials, ventilation and print safety are covered by the 3D printing stage in this path.",
     sources: [
       { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html" },
       { label: "Blender manual: Mesh primitives", url: "https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html" },
@@ -4883,6 +4883,10 @@ window.SANGGUP_TRACKS = [
       { label: "Kaji: DeepMind's robotics stack, the ten links checked (read 27 Dec 2026)", url: "https://vanipy.com/kaji/deepmind-robotics-stack/" },
       { label: "Yamin Aghayev: She Turns Ordinary Plastic Mesh Into Luxury Handbags (a repost; its description credits solange.desiign)", url: "https://youtube.com/shorts/YcHT7nv94xs" },
       { label: "Kaji: plastic canvas bags, stitched panels and the edge", url: "https://vanipy.com/kaji/plastic-canvas-bags/" },
+      { label: "Joey Toro: I Love Digital Facades !!! (a car painted over a photograph, then a plane in Blender)", url: "https://youtube.com/shorts/hi4sDfCcaLY" },
+      { label: "Kaji: digital facades, the shark in Ocarina of Time and the matte painting behind it", url: "https://vanipy.com/kaji/digital-facades/" },
+      { label: "Wikipedia: Matte painting", url: "https://en.wikipedia.org/wiki/Matte_painting" },
+      { label: "Verve Painter: Taron's fluid dynamics painter, free version for Windows", url: "http://www.taron.de/verve/verve_download.html" },
     ],
     stages: [
       {
@@ -5280,6 +5284,58 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "Nothing to buy: the layout is built into the keyboard app. If your language is not the one the page documents, the line you write about it is the useful part, and it is the same line that would make the limit worth reporting upstream.",
+      },
+      {
+        id: "dm26",
+        sub: "digital facades",
+        kind: "practice",
+        title: "Paint a facade only one camera sees",
+        lesson:
+          "A scene only has to work from the camera. Anything behind the side the camera sees costs modelling, texturing and render time and returns nothing, so the cheapest scene is the one with only the visible faces. Joey Toro's short shows his version of it: a real photograph for the setting, and only the invented object painted, in a program that simulates paint. The photograph does the hard part for free, because a real street already carries the light, the wear and the clutter that make a place look lived in, and painting only the invented object puts the artist's work where the invention is. The craft has a name outside games, matte painting, and Wikipedia dates it to painted glass in 1907 and says the techniques are still used often in games. Two things decide whether the result sits in the photograph: the light on the painted object has to match the light in the picture, and the edge of the object has to be as soft and as imperfect as the photograph around it.",
+        practice:
+          "Take a photograph you took yourself, one clear view down a street, a yard or a room, and copy it. Paint one object that was not there on its own layer with a transparent background: a car, a stall, a sign, anything whose shape you can see whole. Before you start, write down which way the shadows fall in the photograph, and paint the object with its light coming from that side, with a shadow under it where it meets the ground. Save the cut-out as a PNG with the background removed. Done means the cut-out exists, the light direction is written down with the side of the photograph you read it from, and you have named the one place where your object still does not match the photograph and why.",
+        tools: [
+          { label: "Joey Toro: I Love Digital Facades !!!", url: "https://youtube.com/shorts/hi4sDfCcaLY", note: "video, 0:58: the shark on a plane, the painted car, and the settings photograph, read from frames and captions" },
+          { label: "Kaji: digital facades, painting what the camera never sees", url: "https://vanipy.com/kaji/digital-facades/", note: "web, read: the method, the Ocarina of Time shark, matte painting as the named craft, and what the clip leaves out" },
+          { label: "Verve Painter, the program the clip names", url: "http://www.taron.de/verve/verve_download.html", note: "Windows only, OpenGL 3.2 or higher, free version dated 29 June 2023" },
+          { label: "Krita", url: "https://krita.org/", note: "free, Windows, macOS and Linux, if Verve will not run on your machine" },
+        ],
+        toolsNote:
+          "Any painting program with layers and a transparent background will do; Verve is the one the clip names and it is Windows only, so Krita is the fallback. A photograph you took yourself avoids a licence question, and a phone camera is enough. No printer, no tablet, and no paid software are needed.",
+      },
+      {
+        id: "dm27",
+        sub: "digital facades",
+        kind: "practice",
+        title: "Put the painting on a plane",
+        lesson:
+          "The painting becomes scenery when it stands up in 3D at the right depth. In the clip the car is painted, then it goes on a plane in Blender with subdivisions, which is what lets a flat picture bend a little and catch light instead of reading as a poster. A plane is the cheapest geometry there is: one quad, subdivide it a few times, and it will take a shader and a shadow. The rule that makes the trick work is that the plane is only ever seen from the front, so it needs nothing on its back and nothing behind it. Blender's manual covers planes as primitives, subdivision as a modifier, and the shading that goes on them.",
+        practice:
+          "Open Blender, add a plane, and give it the cut-out from the last stage as its material, with the transparent parts set to alpha so the background photograph shows through. Subdivide the plane three or four times and bend it slightly so it is not perfectly flat. Stand it at the depth the photograph implies, put the camera where the photograph was taken, and light it to match. Render two images: one from that camera, and one from ninety degrees to the side. Done means both renders exist, the front one reads as a scene, and you have written one line about what the side view shows and whether that matters for the shot you wanted.",
+        tools: [
+          { label: "Blender", url: "https://www.blender.org/download/", note: "free, runs on an ordinary laptop" },
+          { label: "Blender manual: Modeling", url: "https://docs.blender.org/manual/en/latest/modeling/index.html", note: "planes as primitives, modifiers and subdivision" },
+          { label: "Kaji: digital facades", url: "https://vanipy.com/kaji/digital-facades/", note: "web, read: the six steps of the method and the light that gives a painted object away" },
+        ],
+        toolsNote:
+          "Blender is free and does the whole job; the only file you need from outside it is the cut-out you painted. A photograph for the backdrop can be a phone picture laid on a second plane, and no plugin or add-on is required.",
+      },
+      {
+        id: "dm28",
+        sub: "digital facades",
+        kind: "practice",
+        title: "Build a scene from one photograph",
+        lesson:
+          "The trick scales from one object to a whole view. Distant buildings, mountains and trees are the common case, because nobody walks behind them: in games the camera is fixed or the player is kept away, so the back of a hill is never built. The clip's smallest example is a shark in the original Ocarina of Time, a flat image behind bars at the bottom of the Lakeside Laboratory pool, which the 3DS remake later gave depth to while still only showing its head. The cost is written into the method: the scene is correct from one position only, so the moment the camera moves the illusion is gone. What you get for that cost is a scene that takes an afternoon instead of a week.",
+        practice:
+          "Take one photograph with clear depth, such as a street that runs away from you or a yard with a wall at the back. Rebuild it as layers: a plane for the far background, a plane for the middle distance, and one painted object in front, each at the depth the photograph suggests, each cut out from the photograph or painted. Put one camera where the photograph was taken and render. Then put your render beside the photograph and write three differences: what is missing, what is the wrong colour, and what your render never shows at all. Done means the render exists, the three differences are written, and one line says where the camera could move to before the scene falls apart.",
+        tools: [
+          { label: "Joey Toro: I Love Digital Facades !!!", url: "https://youtube.com/shorts/hi4sDfCcaLY", note: "video, 0:58: buildings, mountains and trees as facades, and the painted car scene he built this way" },
+          { label: "Kaji: digital facades, painting what the camera never sees", url: "https://vanipy.com/kaji/digital-facades/", note: "web, read: the one-camera rule, the matte painting history, and the unverified parts of the clip" },
+          { label: "Wikipedia: Matte painting", url: "https://en.wikipedia.org/wiki/Matte_painting", note: "the craft's history, and the note that its techniques are used often in games" },
+        ],
+        toolsNote:
+          "The same two programs as the earlier stages, and photographs you take yourself. Nothing is printed and nothing leaves the computer: this is a render, so the only cost is the afternoon.",
       },
       {
         id: "dm-real",
