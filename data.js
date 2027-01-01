@@ -4933,6 +4933,10 @@ window.SANGGUP_TRACKS = [
       { label: "Krita manual: the specific colour selector, whose sliders follow the chosen colour space", url: "https://docs.krita.org/en/reference_manual/dockers/specific_color_selector.html" },
       { label: "Mallow's Art Tricks: Hands Are Just Three Triangles (1:06, published 26 Jun 2026)", url: "https://youtube.com/shorts/rViaMRAO9DI" },
       { label: "Kaji: hands are just three triangles, the construction drawn out", url: "https://vanipy.com/kaji/hand-three-triangles/" },
+      { label: "Kaji: a printed frame that turns two IKEA filters into a purifier", url: "https://vanipy.com/kaji/nukit-starkvind-frame/" },
+      { label: "MakerWorld: Nukit Tempest Euro Frame Air Purifier (STARKVIND)", url: "https://makerworld.com/en/models/2470181-nukit-tempest-euro-frame-air-purifier-starkvind" },
+      { label: "GitHub: opennukit/Nukit-Open-Air-Purifier", url: "https://github.com/opennukit/Nukit-Open-Air-Purifier" },
+      { label: "IKEA Indonesia: STARKVIND particle filter 004.936.10", url: "https://www.ikea.co.id/en/products/electronics-and-accessories/air-and-air-accessories/starkvind-art-00493610" },
       { label: "QuikCuriosity: How People Make Objects Come Alive (projection mapping on a doorway, a snowman, a cube and a lamp, 28 Sep 2026)", url: "https://youtube.com/shorts/L8NvU0gmi_I" },
       { label: "Kaji: projection mapping, making a still object look alive", url: "https://vanipy.com/kaji/projection-mapping/" },
       { label: "Wikipedia: Projection mapping", url: "https://en.wikipedia.org/wiki/Projection_mapping" },
@@ -5166,6 +5170,26 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "PVA needs a printer that can feed a second material, and it wants dry storage between prints. Without a multi-material machine the split-model comparison teaches the same thing about support marks with the filament you already have.",
+      },
+      {
+        id: "dm33",
+        sub: "post-processing",
+        kind: "practice",
+        title: "Build a purifier frame from a print and two filters",
+        lesson:
+          "A box frame with two IKEA STARKVIND HEPA filters for walls and four 140 mm fans for a lid is an air purifier, and it is the cheapest kind to own: the filter is the expensive part of any purifier and the fan is not. This frame is AoD Designer's FDM version of the Nukit Tempest Euro, Naomi Wu's open-hardware design, and he says he changed as little as possible beyond splitting large faces so they fit a printer. That split is the whole difficulty. He added no alignment or connection features, so the halves are joined by hand, by melting the seam with a soldering iron, fusing it with a 3D printing pen, gluing shim plates across it, or epoxy, and a seam that leaks is air that never goes through the filter. The upload is licensed CC BY-NC 4.0, so print it for yourself and do not sell it. It also has no reviews at all, so nothing on the page has been checked by anyone but the designer: no clean air delivery rate, no noise figure, no seal test, no filter life, and no bill for the filters, fans and power supply.",
+        practice:
+          "Order the two filters before you print anything, because the frame holds one specific filter and is worthless without them. Slice the designer's profile, mark every plate that is half of a face, and print the frame and the four TPU feet. Join the halves with the method you chose, set the M3 heat-set inserts with a soldering iron, then assemble: filters in the two filter faces, four fans on the exhaust face pulling air through the filters and pushing it out, the carbon filters taped outside if you have them, and a cotton pre-filter across the intake. Check it three ways while it runs. Hold a tissue at each seam: if it flutters, the seam leaks and the join needs another pass. Hold it at a filter face and at the fan face: it should be pulled in at the filter and pushed away at the fan. Then run it for an hour and check that no panel has come loose, no insert has pulled out and nothing rattles against the floor. Done means the frame is assembled, all three checks are written down with what you saw, and your print is set beside the designer's profile, ten plates, about 15.5 hours and roughly 670 g of PLA, with a note on where yours differed and why.",
+        tools: [
+          { label: "Kaji: a printed frame that turns two IKEA filters into a purifier", url: "https://vanipy.com/kaji/nukit-starkvind-frame/", note: "web, read: what the part is, what it fits, the licence, the Indonesian filter listings, and what nobody has reported" },
+          { label: "MakerWorld: Nukit Tempest Euro Frame Air Purifier (STARKVIND)", url: "https://makerworld.com/en/models/2470181-nukit-tempest-euro-frame-air-purifier-starkvind", note: "free model, CC BY-NC 4.0, one print profile, the split-panel warning, and a review tab with nothing in it" },
+          { label: "GitHub: opennukit/Nukit-Open-Air-Purifier", url: "https://github.com/opennukit/Nukit-Open-Air-Purifier", note: "the open-hardware family, GPL-3.0, and the claims about quietness and cost of ownership" },
+          { label: "FilterBoxBuilder: design a Nukit frame around a filter you can buy", url: "https://www.filterboxbuilder.com/", note: "the parametric builder, if the STARKVIND filters stay out of stock" },
+          { label: "IKEA Indonesia: STARKVIND particle filter 004.936.10", url: "https://www.ikea.co.id/en/products/electronics-and-accessories/air-and-air-accessories/starkvind-art-00493610", note: "Rp 199,000, out of stock online on 1 Jan 2027" },
+          { label: "NIOSH: Safe 3D printing is for everyone, everywhere", url: "https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html", note: "ventilation, particles, and the hot end" },
+        ],
+        toolsNote:
+          "The print is the cheap half. Two filters, four static-pressure fans, a 12 V supply rated at 2 A or more, M3 heat-set inserts and a soldering iron with an insert tip are the rest, and the fan spec that matters is static pressure, not airflow: an ordinary case fan stalls against a HEPA filter. The mains side is a real hazard, so check polarity and insulation before it is plugged in.",
       },
       {
         id: "j5",

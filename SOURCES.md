@@ -12,6 +12,14 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 1 January 2027: <https://makerworld.com/en/models/2470181-nukit-tempest-euro-frame-air-purifier-starkvind> - AoD Designer, "Nukit Tempest Euro Frame Air Purifier (STARKVIND)": an FDM version of the Nukit Tempest Euro frame for 2x IKEA STARKVIND HEPA filters and 4x 140 mm fans as exhaust, ten plates at about 15.5 hours and 670 g of PLA, the split panels with no alignment features and the four ways to join them, CC BY-NC 4.0, with the designer's record of Naomi Wu's permission and a review tab with nothing in it. Read on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://vanipy.com/kaji/nukit-starkvind-frame/> - Kaji: a printed frame that turns two IKEA filters into a purifier, written with the stage: what the part is, what it fits, the licence, the Indonesian filter listings, and what nobody has reported. Used in `data.js`.
+- 1 January 2027: <https://github.com/opennukit/Nukit-Open-Air-Purifier> - opennukit/Nukit-Open-Air-Purifier: the open-hardware family the Tempest belongs to, GPL-3.0, with its claims about quietness per unit of clean air and cost of ownership. Read on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://www.filterboxbuilder.com/> - FilterBoxBuilder: the parametric builder for designing a Nukit frame around a filter you can buy. Read on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://www.ikea.co.id/en/products/electronics-and-accessories/air-and-air-accessories/starkvind-art-00493610> - IKEA Indonesia, STARKVIND particle filter 004.936.10, Rp 199,000, out of stock online on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://www.ikea.co.id/en/products/electronics-and-accessories/air-and-air-accessories/starkvind-art-20493609> - IKEA Indonesia, STARKVIND gas filter 204.936.09, Rp 299,000, out of stock online on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://creativecommons.org/licenses/by-nc/4.0/> - Creative Commons Attribution-NonCommercial 4.0, the licence the model page links to. Used in `data.js`.
+
 - 24 December 2026: <https://haskell.web.id> - Haskell Indonesia: an Indonesian translation of Brent Yorgey's spring 2013 CIS 194 course in twelve chapters, with a combined PDF and two 2015 slide decks by Erik Dominikus. The chapters are CC BY 3.0; the decks state no licence. Used in `data.js`.
 
 - 23 December 2026: <https://youtu.be/eax7zgx3JAM> - MinikPide, "Feeling an Object That Doesn't Exist ($5 VR Glove)": a one-finger force-feedback rig, its four-bar linkage, the parts and the $5.28 bill. Used in `data.js`.
