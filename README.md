@@ -4,8 +4,6 @@ Learn real-life skills by doing them. Short lessons, then practice in real
 life. A finished lesson shows you know the steps; practical milestones only
 count when a real instructor or mentor signs off.
 
-Live prototype: https://vanipy.com/sanggup/
-
 Android APKs (prereleases): [releases page](https://github.com/irvan-putra/sanggup/releases),
 also listed in the [kaji gallery](https://vanipy.com/kaji/apk/). The trusted
 checksum is GitHub's per-asset digest; older releases carry a `.sha256`
