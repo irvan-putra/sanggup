@@ -4937,6 +4937,9 @@ window.SANGGUP_TRACKS = [
       { label: "MakerWorld: Nukit Tempest Euro Frame Air Purifier (STARKVIND)", url: "https://makerworld.com/en/models/2470181-nukit-tempest-euro-frame-air-purifier-starkvind" },
       { label: "GitHub: opennukit/Nukit-Open-Air-Purifier", url: "https://github.com/opennukit/Nukit-Open-Air-Purifier" },
       { label: "IKEA Indonesia: STARKVIND particle filter 004.936.10", url: "https://www.ikea.co.id/en/products/electronics-and-accessories/air-and-air-accessories/starkvind-art-00493610" },
+      { label: "Kaji: PhotoBomb3D turns a photo into a foldable paper cube", url: "https://vanipy.com/kaji/photobomb3d/" },
+      { label: "PhotoBomb3D, the free web app", url: "https://henrygetz.github.io/PhotoBomb3D/" },
+      { label: "GitHub: HenryGetz/PhotoBomb3D", url: "https://github.com/HenryGetz/PhotoBomb3D" },
       { label: "QuikCuriosity: How People Make Objects Come Alive (projection mapping on a doorway, a snowman, a cube and a lamp, 28 Sep 2026)", url: "https://youtube.com/shorts/L8NvU0gmi_I" },
       { label: "Kaji: projection mapping, making a still object look alive", url: "https://vanipy.com/kaji/projection-mapping/" },
       { label: "Wikipedia: Projection mapping", url: "https://en.wikipedia.org/wiki/Projection_mapping" },
@@ -5170,6 +5173,23 @@ window.SANGGUP_TRACKS = [
         ],
         toolsNote:
           "PVA needs a printer that can feed a second material, and it wants dry storage between prints. Without a multi-material machine the split-model comparison teaches the same thing about support marks with the filament you already have.",
+      },
+      {
+        id: "dm34",
+        sub: "hand craft",
+        kind: "practice",
+        title: "Fold a printed photo into a waterbomb cube",
+        lesson:
+          "PhotoBomb3D is a free web app that wraps a picture onto a waterbomb crease pattern, shows the fold in 3D and prints one page that becomes a 2-inch cube. It is not a cube net with tabs and glue: it is the traditional waterbomb base, folded through six stages, and the picture is mapped so that no triangle crosses a crease, which is why the photo does not warp as the paper closes. Everything runs in the browser, the picture is never uploaded, and the last two stages tuck the tips into pockets, so the cube needs no glue. What the tool does not tell you is anything about the paper: no weight, no folding time, no photograph of a cube folded from a printed sheet rather than a render. It also prints on A4 as well as US Letter, which matters here, and it must print at 100%: a sheet scaled to fit makes a smaller cube than the size line promised.",
+        practice:
+          "Choose an image, either a photo of your own or one of the planet presets, and preview it in 3D. Before printing, write down what you expect to see on each of the six faces and which way up. Print one page on A4 at 100%, with the fold guides switched on for this first attempt, and note the printed size and the cube edge the app gives you. Fold through the stages: the waterbomb base, the diamond, the pockets, tucking the tips, then inflating the cube. Then check it four ways. Measure one edge and compare it with the size the app printed. Look at each face and say whether it is the part you expected and the right way up, because a mirrored face is the mistake this pattern invites. Squeeze the cube gently and see whether the tucked tips stay in. And set the paper cube beside the app's 3D preview and compare face by face. Done means the cube exists, the measured edge is written down next to the app's figure, all six faces are checked off against what you wrote before printing, and there is one note on what the paper did at the creases.",
+        tools: [
+          { label: "Kaji: PhotoBomb3D turns a photo into a foldable paper cube", url: "https://vanipy.com/kaji/photobomb3d/", note: "web, read: what the tool does, what it needs, the tests it passes, and what it leaves out" },
+          { label: "PhotoBomb3D", url: "https://henrygetz.github.io/PhotoBomb3D/", note: "free web app, no account: preview the fold, print the sheet on A4 or Letter" },
+          { label: "GitHub: HenryGetz/PhotoBomb3D", url: "https://github.com/HenryGetz/PhotoBomb3D", note: "MIT, the crease pattern and its six fold stages, the print exporter, and the tests" },
+        ],
+        toolsNote:
+          "A printer that will hold 100% scale, one sheet of paper and a hard edge for the creases are the whole kit; the back of a spoon works if you have no bone folder. Ordinary 80 gsm office paper folds but does not hold an edge sharply, and heavier paper creases better and cracks more along the line, so the first attempt is worth making on the paper you actually have before buying any.",
       },
       {
         id: "dm33",

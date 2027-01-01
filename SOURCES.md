@@ -12,6 +12,10 @@ was fetched once on 21 December 2026.
 
 ## Sources
 
+- 1 January 2027: <https://github.com/HenryGetz/PhotoBomb3D> - HenryGetz/PhotoBomb3D: a client-side React and Three.js app that maps an image onto a waterbomb crease pattern, previews the fold and prints a one-page PDF for US Letter or A4, MIT licensed, with the six fold stages, the zero-distortion octant tiling, and 40 tests. Read on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://henrygetz.github.io/PhotoBomb3D/> - PhotoBomb3D, the live app: the 3D cube, the 2D print sheet with crop marks, the A4 and Letter options and the size line under the sheet, opened on 1 January 2027. Used in `data.js`.
+- 1 January 2027: <https://vanipy.com/kaji/photobomb3d/> - Kaji: PhotoBomb3D turns a photo into a foldable paper cube, written with the stage: what the tool does, what it needs, the tests it passes, and what it leaves out. Used in `data.js`.
+
 - 1 January 2027: <https://makerworld.com/en/models/2470181-nukit-tempest-euro-frame-air-purifier-starkvind> - AoD Designer, "Nukit Tempest Euro Frame Air Purifier (STARKVIND)": an FDM version of the Nukit Tempest Euro frame for 2x IKEA STARKVIND HEPA filters and 4x 140 mm fans as exhaust, ten plates at about 15.5 hours and 670 g of PLA, the split panels with no alignment features and the four ways to join them, CC BY-NC 4.0, with the designer's record of Naomi Wu's permission and a review tab with nothing in it. Read on 1 January 2027. Used in `data.js`.
 - 1 January 2027: <https://vanipy.com/kaji/nukit-starkvind-frame/> - Kaji: a printed frame that turns two IKEA filters into a purifier, written with the stage: what the part is, what it fits, the licence, the Indonesian filter listings, and what nobody has reported. Used in `data.js`.
 - 1 January 2027: <https://github.com/opennukit/Nukit-Open-Air-Purifier> - opennukit/Nukit-Open-Air-Purifier: the open-hardware family the Tempest belongs to, GPL-3.0, with its claims about quietness per unit of clean air and cost of ownership. Read on 1 January 2027. Used in `data.js`.
