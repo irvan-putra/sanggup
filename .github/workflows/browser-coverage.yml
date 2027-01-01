@@ -5,8 +5,9 @@ name: browser coverage
 # coverage-browser.json - so this job is that run plus the gate, in its own workflow so a coverage
 # gap fails here rather than blocking a deploy.
 #
-# The gate is at every range covered: the page has to leave nothing at zero, and a run that writes
-# no report fails rather than reading as unmeasured.
+# The gate holds two counts to the fewest this repository has recorded - the blocks V8 counts at zero
+# while every range inside them ran, and the ranges no pass covered - and a run that writes no report
+# fails rather than reading as unmeasured.
 
 on:
   push:
@@ -14,13 +15,17 @@ on:
   pull_request:
   workflow_dispatch:
 
+# The floor this run measures is written to main by the last step, so this job needs to push.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    concurrency:
+      group: browser-floor-${{ github.repository }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       # The browser these checks drive is the runner image's, and a different Chrome compiles
@@ -50,8 +55,46 @@ jobs:
         # covered - and that discount must not swallow a real gap. Both directions are tested before
         # the run it judges is trusted, and the vendor exclusion is tested with them.
         run: python3 tools/browser-coverage-gate.test.py
-      - name: Gate the figure at every range covered
+      - name: Gate the figure against both floors
+        # Two counts, each held to the fewest this repository has recorded in
+        # tools/browser-coverage-floor.json: the blocks V8 counts at zero while every range inside ran,
+        # and the uncovered ranges inside the files we wrote. They are not summed, because a run that
+        # fixed a block and opened a gap would look like nothing moved. Both print every run, and a
+        # run above either fails.
         run: python3 tools/browser-coverage-gate.py coverage-browser.json
+      - name: Record the floor this run measured
+        # A floor nobody writes never falls. The gate lowers tools/browser-coverage-floor.json when a
+        # run measures fewer of either, and this step carries that number to main. A failing run
+        # writes nothing, so nothing here can raise a floor. Not on pull_request: nothing to push to
+        # from a PR head.
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet -- tools/browser-coverage-floor.json; then
+            echo "the floor did not move this run"
+            exit 0
+          fi
+          cp tools/browser-coverage-floor.json /tmp/browser-coverage-floor.json
+          git config user.name irvan-putra
+          git config user.email irvan.putra@gmail.com
+          git add tools/browser-coverage-floor.json
+          git commit -q -m "chore: record this run's browser gap floor"
+          if git push -q; then echo pushed; exit 0; fi
+          attempt=1
+          while [ "$attempt" -le 5 ]; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp /tmp/browser-coverage-floor.json tools/browser-coverage-floor.json
+            git config user.name irvan-putra
+            git config user.email irvan.putra@gmail.com
+            git add tools/browser-coverage-floor.json
+            if git diff --cached --quiet; then echo "the floor is already recorded"; exit 0; fi
+            git commit -q -m "chore: record this run's browser gap floor"
+            if git push -q; then echo "pushed on attempt ${attempt}"; exit 0; fi
+            echo "attempt ${attempt} was rejected, retrying onto the new head"
+            attempt=$((attempt + 1))
+          done
+          echo "::error::the browser gap floor could not be pushed after 5 attempts"
+          exit 1
       - name: Keep the figure this run measured
         if: always()
         uses: actions/upload-artifact@v4

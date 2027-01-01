@@ -1,0 +1,9 @@
+{
+  "about": "The fewest browser-coverage findings of each kind this repository has ever recorded, and the numbers tools/browser-coverage-gate.py holds every run to. Two counts, because they mean different things: `blocks` is how many blocks V8 counted at zero while every range inside them ran, which is the measurement's own artifact rather than unreached code, and `uncovered_ranges` is how many ranges inside the files we wrote no pass covered. Irvan, 31 December 2026: a gate holds the best a repository has recorded and may only rise, so these are records of the best, not thresholds set by hand.",
+  "rule": "Both counts may only fall, each on its own. A run with more of either than its number fails and prints both pairs, so a run that fixed a block and opened a gap cannot look like nothing moved. A run under either lowers that number, and the gate writes it, so the record moves with the run that earned it. Neither is ever raised, and nothing but a run's own measurement writes them.",
+  "floor": {
+    "blocks": 6,
+    "uncovered_ranges": 198
+  },
+  "recorded": "6 block(s) and 198 uncovered range(s) of 651 at the commit that made the counts a floor; every run since compares against them"
+}

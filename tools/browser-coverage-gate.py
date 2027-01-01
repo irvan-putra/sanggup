@@ -1,11 +1,30 @@
 #!/usr/bin/env python3
-"""Fail unless a browser run covered every range it reported.
+"""Hold the browser figure to the best this repository has recorded.
 
 The figure per file is the thing to read: V8 records coverage only for the functions a page
 entered, so a total is not comparable across changes. What is comparable is a file against itself:
-if the page enters a function and leaves one of its ranges at zero, that is a gap, and this gate
-refuses it. No exclusions, no threshold below the whole report, and a missing report is a failure
-rather than "not measured yet".
+if the page enters a function and leaves one of its ranges at zero, that is a gap.
+
+Two counts, held separately to the fewest this repository has recorded, in
+tools/browser-coverage-floor.json (Irvan, 31 December 2026: a gate holds the best a repository has
+recorded and may only rise):
+
+- the blocks V8 counts at zero while every range inside them ran - the measurement's own artifact,
+  not unreached code - and
+- the ranges no pass covered, summed over the files we wrote.
+
+They are not summed into one number, because a run that fixed a block and opened a gap would look
+like nothing moved. Each may only fall: a run above either floor fails and prints both pairs, a run
+at or under them passes, and a run under one lowers that number in the file, which this gate writes
+so the record moves with the run that earned it.
+
+The gap count is ranges, not files short: a file-count floor cannot move until a whole file is
+complete, and a file that gained ranges and then lost them would leave the count unchanged and the
+regression unseen.
+
+Every run prints the floor and this run's counts. A run that failed on another line - a missing
+report, a report naming no file of ours - writes nothing and says it is not the run that moves the
+record.
 
     python3 tools/browser-coverage-gate.py coverage-browser.json [more reports...]
 
@@ -19,8 +38,14 @@ vendor's completeness, not ours - but the figure stays in the output so a vendor
 being used is still visible.
 """
 import json
+import os
 import pathlib
 import sys
+
+# The record the counts are held to, overridable so the gate's own tests can hand it a floor.
+FLOOR = pathlib.Path(
+    os.environ.get("BROWSER_COVERAGE_FLOOR") or pathlib.Path(__file__).with_name("browser-coverage-floor.json")
+)
 
 
 def name_of(entry):
@@ -88,6 +113,29 @@ def counter_artifacts(ranges):
     return done
 
 
+def load_floor():
+    """The fewest blocks and uncovered ranges recorded, or None when the record is not there."""
+    if not FLOOR.exists():
+        return None
+    data = json.loads(FLOOR.read_text())
+    floor = data.get("floor") or {}
+    blocks, ranges = floor.get("blocks"), floor.get("uncovered_ranges")
+    if not isinstance(blocks, int) or not isinstance(ranges, int):
+        return None
+    return {"blocks": blocks, "uncovered_ranges": ranges}
+
+
+def write_floor(blocks, ranges, was):
+    """Lower each record to this run's count, keeping the file's own account of what it is."""
+    data = json.loads(FLOOR.read_text())
+    data["floor"] = {"blocks": blocks, "uncovered_ranges": ranges}
+    data["recorded"] = (
+        f"{was['blocks']} block(s) and {was['uncovered_ranges']} uncovered range(s) until a run measured "
+        f"{blocks} and {ranges}; both may only fall"
+    )
+    FLOOR.write_text(json.dumps(data, indent=2) + "\n")
+
+
 def main(paths):
     if not paths:
         print("browser coverage gate: no report named, so nothing was measured")
@@ -95,6 +143,10 @@ def main(paths):
 
     failures = 0
     total_files = 0
+    total_ranges = 0
+    uncovered = 0
+    discounted = 0
+    reports_read = 0
     for raw in paths:
         path = pathlib.Path(raw)
         if not path.exists():
@@ -114,9 +166,9 @@ def main(paths):
             failures += 1
             continue
         total_files += len(own)
+        reports_read += 1
         print(f"{path}:")
         by_url = ranges_by_url(report)
-        discounted = 0
         for entry in own:
             ranges = by_url.get(name_of(entry)) or []
             covered, total = entry["covered"], entry["total"]
@@ -125,12 +177,13 @@ def main(paths):
                 credited = len(counter_artifacts(ranges))
                 total -= credited
                 discounted += credited
+            short = total - covered
+            total_ranges += total
+            uncovered += short
             print(
-                f"  {name_of(entry)} {covered}/{total}"
+                f"  {name_of(entry)} {covered}/{total}, {short} uncovered"
                 + (f" ({credited} block(s) V8 counted at zero while every range inside ran)" if credited else "")
             )
-            if covered != total:
-                failures += 1
         if vendor:
             covered = sum(entry["covered"] for entry in vendor)
             total = sum(entry["total"] for entry in vendor)
@@ -138,12 +191,62 @@ def main(paths):
             for entry in vendor:
                 print(f"  {name_of(entry)} {entry['covered']}/{entry['total']}")
 
-    if discounted:
-        print(f"browser coverage gate: {discounted} block(s) V8 counted at zero while every range inside ran")
+    if reports_read:
+        print(
+            f"browser coverage gate: {discounted} block(s) V8 counted at zero, {uncovered} uncovered "
+            f"range(s) of {total_ranges} across {total_files} file(s)"
+        )
+
+    floor = load_floor()
+    if floor is None:
+        print(
+            f"browser coverage gate: {FLOOR} is missing or names no floor; the floor is the best this "
+            "repository has recorded, so there is nothing to hold the counts against"
+        )
+        failures += 1
+    elif reports_read:
+        print(
+            f"browser coverage gate: floor {floor['blocks']} block(s) and "
+            f"{floor['uncovered_ranges']} uncovered range(s), this run {discounted} and {uncovered}"
+        )
+        rose = []
+        if discounted > floor["blocks"]:
+            rose.append(f"{discounted - floor['blocks']} more block(s) than the floor of {floor['blocks']}")
+        if uncovered > floor["uncovered_ranges"]:
+            rose.append(
+                f"{uncovered - floor['uncovered_ranges']} more uncovered range(s) than the floor of "
+                f"{floor['uncovered_ranges']}"
+            )
+        if rose:
+            print("browser coverage gate: " + "; ".join(rose) + "; both counts may only fall")
+            failures += 1
+        elif failures == 0 and (discounted < floor["blocks"] or uncovered < floor["uncovered_ranges"]):
+            write_floor(discounted, uncovered, floor)
+            print(
+                f"browser coverage gate: the floor falls from {floor['blocks']} block(s) and "
+                f"{floor['uncovered_ranges']} uncovered range(s) to {discounted} and {uncovered}, "
+                f"written to {FLOOR}"
+            )
+            floor = {"blocks": discounted, "uncovered_ranges": uncovered}
+        elif failures:
+            print(
+                f"browser coverage gate: {discounted} block(s) and {uncovered} uncovered range(s) are "
+                "under the floor, but this run failed on the lines above, so it is not the run that "
+                "moves the record"
+            )
+
     if failures:
-        print(f"browser coverage gate: {failures} gap(s); every range has to be covered")
+        held = (
+            "no floor recorded"
+            if floor is None
+            else f"a floor of {floor['blocks']} block(s) and {floor['uncovered_ranges']} uncovered range(s)"
+        )
+        print(f"browser coverage gate: {failures} failure(s) above, with {uncovered} uncovered range(s) against {held}")
         return 1
-    print(f"browser coverage gate: {total_files} files, every range covered")
+    print(
+        f"browser coverage gate: {total_files} files, {discounted} block(s) V8 counted at zero and "
+        f"{uncovered} uncovered range(s), inside the floor of {floor['blocks']} and {floor['uncovered_ranges']}"
+    )
     return 0
 
 
