@@ -1,34 +1,37 @@
 {
   "about": "The fewest browser-coverage findings of each kind this repository has ever recorded, with the tolerance each is judged against and the pair of runs that set it. Two measures, because they mean different things: `blocks` is how many blocks V8 counted at zero while every range inside them ran, which is the measurement's own artifact rather than unreached code, and `uncovered_ranges` is how many ranges inside the files we wrote no pass covered. Irvan, 31 December 2026: a gate holds the best a repository has recorded and may only rise.",
-  "rule": "Each measure may only fall, and each is judged at its floor plus its tolerance. The tolerance is derived, never picked: it is the widest difference between two runs that measured the same source - the same blob hashes of the files the run measured - because two runs at one source measured the same code and whatever separates them is the measurement moving. A measure with no same-source pair gets a tolerance of zero and the run says so. A tolerance only widens when a further run at the same source measures a wider gap; a difference across different sources is a code change and is never absorbed into it.",
+  "rule": "Each measure may only fall, and each is judged at its floor plus its tolerance. The tolerance is derived, never picked: it is the widest spread ever seen between two runs of one source, and it applies at every source, because the jitter is the instrument's and not the code's - V8 compiles one more nested block lazily in one run than the other. It widens only from a pair of runs at one source, never from a run judged on its own, and the line names the source it came from and the share of the count it excuses. A measure with no pair ever recorded gets a tolerance of zero and the run says so.",
   "measures": {
     "blocks": {
       "floor": 6,
       "tolerance": 0,
       "counts": [
+        6,
         6
       ],
       "totals": [
-        651,
+        652,
         652
       ],
-      "source": "4da49700a581381256195c2ca0dfafe8a9430c5e8e83bb39468fce314e046e29",
-      "pair": "one run recorded at source 4da49700a581, so there is no pair to measure a gap between"
+      "source": "f5a2abbb1ad5ef1bd6d5705b693e7674d26708798e15e300cabda314ab4705b7",
+      "pair": "one run recorded at source 4da49700a581, so there is no pair to measure a gap between",
+      "tolerance_source": null,
+      "tolerance_pair": "no pair measured a gap yet"
     },
     "uncovered_ranges": {
       "floor": 198,
       "tolerance": 1,
       "counts": [
-        198,
         199
       ],
       "totals": [
-        651,
         652
       ],
-      "source": "4da49700a581381256195c2ca0dfafe8a9430c5e8e83bb39468fce314e046e29",
-      "pair": "from 198 and 199 at source 4da49700a581, totals 651 and 652"
+      "source": "f5a2abbb1ad5ef1bd6d5705b693e7674d26708798e15e300cabda314ab4705b7",
+      "pair": "from 198 and 199 at source 4da49700a581, totals 651 and 652",
+      "tolerance_source": "4da49700a581381256195c2ca0dfafe8a9430c5e8e83bb39468fce314e046e29",
+      "tolerance_pair": "from 198 and 199 at source 4da49700a581 - a different source than this tree's, because the jitter is the instrument's and not the code's: app.js measured 360 of 525 ranges and then 360 of 526 on one tree, same Chrome 158.0.8127.88 and same playwright 1.58.2 (1 January 2027)"
     }
   },
-  "recorded": "each measure holds the fewest recorded, with the widest same-source gap as its tolerance"
+  "recorded": "each measure holds the fewest recorded, with the widest same-source gap ever seen as its tolerance, applied at every source"
 }

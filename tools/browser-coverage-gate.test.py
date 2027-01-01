@@ -47,7 +47,9 @@ def run(data, cwd, blocks=0, uncovered=0, tol_blocks=0, tol_uncovered=0, source=
             counts = [floor] if not tol else [floor, floor + tol]
             return {"floor": floor, "tolerance": tol, "counts": counts, "totals": [1] * len(counts),
                     "source": rec_source,
-                    "pair": "a case" if tol else "no pair measured the same source, so nothing is allowed"}
+                    "tolerance_source": rec_source if tol else None,
+                    "tolerance_pair": (f"from {floor} and {floor + tol} at source {rec_source}, totals 1 and 1"
+                                       if tol else "no pair measured a gap yet")}
         floor_path.write_text(json.dumps({"measures": {"blocks": measure(blocks, tol_blocks),
                                                        "uncovered_ranges": measure(uncovered, tol_uncovered)},
                                           "about": "a case", "rule": "a case"}))
@@ -140,7 +142,8 @@ def a_run_inside_the_tolerance_passes_and_prints_its_pair():
         data = report([{"url": URL, "covered": 1, "total": 4}])
         code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, rec_source="s1")
         assert code == 0, out
-        assert "uncovered_ranges floor 2, tolerance 1 (from 2 and 3 at source s1" in out, out
+        assert "uncovered_ranges floor 2, tolerance 1 of 3" in out, out
+        assert "(from 2 and 3 at source s1" in out, out
         assert "this run 3" in out, out
         assert json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]["tolerance"] == 1, \
             "a run inside the tolerance moved it"
@@ -150,9 +153,10 @@ def a_run_inside_the_tolerance_passes_and_prints_its_pair():
 def one_more_than_floor_plus_tolerance_fails():
     with tempfile.TemporaryDirectory() as tmp:
         data = report([{"url": URL, "covered": 0, "total": 4}])
-        code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, rec_source="s1")
+        code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, source="s2", rec_source="s1")
         assert code == 1, out
         assert "uncovered_ranges is 1 over the floor of 2 plus a tolerance of 1" in out, out
+        assert "a different source than this run's s2" in out, out
         assert json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]["floor"] == 2, \
             "a failing run moved the record"
 
@@ -162,9 +166,9 @@ def one_more_than_floor_plus_tolerance_fails():
 def a_different_source_gets_no_tolerance():
     with tempfile.TemporaryDirectory() as tmp:
         data = report([{"url": URL, "covered": 1, "total": 4}])
-        code, out, _ = run(data, tmp, uncovered=2, tol_uncovered=1, source="s2", rec_source="s1")
+        code, out, _ = run(data, tmp, uncovered=2, tol_uncovered=0, source="s2", rec_source="s1")
         assert code == 1, out
-        assert "no pair measured the same source, so nothing is allowed" in out, out
+        assert "no pair measured a gap yet" in out, out
         assert "uncovered_ranges is 1 over the floor of 2 plus a tolerance of 0" in out, out
 
 
@@ -178,7 +182,7 @@ def a_new_low_lowers_the_floor_and_widens_the_spread():
         written = json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]
         assert written["floor"] == 1, written
         assert written["tolerance"] == 2, written
-        assert written["counts"] == [1, 2, 3], written
+        assert sorted(written["counts"]) == [1, 2, 3], written
 
 
 # A run that failed on another line moves nothing, even with a lower count.

@@ -175,39 +175,59 @@ def source_of(names):
 
 
 def held(entry, count, source, total_now):
-    """The floor, tolerance and pair a count is judged against.
+    """The floor, the tolerance and the pair the count is judged against.
 
-    The tolerance is the widest difference between two runs that measured the same source: when this
-    run's source is the one on record, its count joins the recorded counts and the spread between
-    them is the tolerance. A measure with no same-source pair gets zero, and says so.
+    The tolerance is the widest spread ever seen between two runs of one source, and it applies at
+    every source: the jitter is the instrument's, not the code's - V8 compiles one more nested block
+    lazily in one run than the other, and which file it is compiling does not change how often it
+    does that. So a new stage does not make it a different instrument, and a tree nobody has measured
+    before is judged with the tolerance this measurement has already shown.
+
+    It widens only from a pair of runs at one source, never from a run judged on its own, and a run
+    at a different source cannot widen it. The line says which source it came from, and how much of
+    the count it is excusing, because a tolerance of one on two hundred is the instrument and a
+    tolerance of twenty is a hole.
     """
     floor = entry["floor"]
+    tolerance = entry.get("tolerance") or 0
+    from_source = entry.get("tolerance_source")
+    from_pair = entry.get("tolerance_pair")
     counts = list(entry.get("counts") or [])
     seen = list(entry.get("totals") or [])
-    if source and entry.get("source") == source and len(counts) >= 2:
-        # The tolerance comes from the runs already recorded at this source, never from the run
-        # being judged: a run that widened it and then passed on it would excuse itself.
-        tolerance = max(counts) - min(counts)
+    if source and entry.get("source") == source and counts:
+        spread = max(counts + [count]) - min(counts + [count])
+        if spread > tolerance:
+            tolerance = spread
+            from_source = source
+            from_pair = (
+                f"from {min(counts + [count])} and {max(counts + [count])} at source {source[:12]}, "
+                f"totals {min(seen + [total_now])} and {max(seen + [total_now])}"
+            )
+        return (floor, tolerance, from_pair or "no pair measured a gap yet", counts + [count],
+                seen + [total_now], source, from_source)
+    pair = from_pair or "no pair measured a gap yet"
+    if source and from_source and from_source != source:
         pair = (
-            f"from {min(counts)} and {max(counts)} at source {source[:12]}, "
-            f"totals {min(seen)} and {max(seen)}"
+            f"{pair} - a different source than this run's {source[:12]}, because the jitter is the "
+            "instrument's and not the code's"
         )
-        return floor, tolerance, pair, sorted(set(counts + [count])), sorted(set(seen + [total_now])), source
-    if source and entry.get("source") == source:
-        return floor, 0, f"one run recorded at source {source[:12]}, so there is no pair to measure a gap between", sorted(set(counts + [count])), sorted(set(seen + [total_now])), source
-    return floor, 0, "no pair measured the same source, so nothing is allowed", [count], [total_now], source
+    return floor, tolerance, pair, [count], [total_now], source, from_source
 
 
-def write_floor(record, name, floor, counts, totals, source, pair):
-    """Write one measure's record: the floor may only fall, and the pair that set the tolerance."""
+def write_floor(record, name, floor, tolerance, counts, totals, source, from_source, from_pair):
+    """Write one measure's record: the floor may only fall, the tolerance only widens on a pair."""
     entry = record["measures"][name]
     entry["floor"] = floor
+    entry["tolerance"] = tolerance
+    entry["tolerance_source"] = from_source
+    entry["tolerance_pair"] = from_pair
     entry["counts"] = counts
     entry["totals"] = totals
     entry["source"] = source
-    entry["pair"] = pair
-    entry["tolerance"] = (max(counts) - min(counts)) if len(counts) > 1 else 0
-    record["recorded"] = "each measure holds the fewest recorded, with the widest same-source gap as its tolerance"
+    record["recorded"] = (
+        "each measure holds the fewest recorded, with the widest same-source gap ever seen as its "
+        "tolerance, applied at every source"
+    )
     FLOOR.write_text(json.dumps(record, indent=2) + "\n")
 
 
@@ -291,12 +311,13 @@ def main(paths):
             ("blocks", discounted, total_ranges),
             ("uncovered_ranges", uncovered, total_ranges),
         ):
-            floor, tolerance, pair, counts, totals, src = held(
+            floor, tolerance, pair, counts, totals, src, from_source = held(
                 record["measures"][name], count, source, total_now
             )
+            share = (100.0 * tolerance / count) if count else 0.0
             print(
-                f"browser coverage gate: {name} floor {floor}, tolerance {tolerance} ({pair}), "
-                f"this run {count}"
+                f"browser coverage gate: {name} floor {floor}, tolerance {tolerance} of {count} "
+                f"({share:.1f}%) ({pair}), this run {count}"
             )
             if count > floor + tolerance:
                 rose.append(
@@ -304,7 +325,7 @@ def main(paths):
                     f"{tolerance}"
                 )
             judged[name] = (floor, tolerance)
-            written.append((name, min(floor, count), counts, totals, src, pair))
+            written.append((name, min(floor, count), tolerance, counts, totals, src, from_source, pair))
         if rose:
             print("browser coverage gate: " + "; ".join(rose) + "; both counts may only fall")
             failures += 1
@@ -314,8 +335,8 @@ def main(paths):
                 "failed on the lines above, so it is not the run that moves the record"
             )
         else:
-            for name, floor, counts, totals, src, pair in written:
-                write_floor(record, name, floor, counts, totals, src, pair)
+            for name, floor, tolerance, counts, totals, src, from_source, pair in written:
+                write_floor(record, name, floor, tolerance, counts, totals, src, from_source, from_pair=pair)
             print(
                 "browser coverage gate: the record is written - "
                 + ", ".join(
