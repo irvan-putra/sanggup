@@ -18,6 +18,15 @@ like nothing moved. Each may only fall: a run above either floor fails and print
 at or under them passes, and a run under one lowers that number in the file, which this gate writes
 so the record moves with the run that earned it.
 
+Each count also carries a tolerance, and it is derived, never picked: it is the widest difference
+between two runs that measured the same source - the same blob hashes of the files this run
+measured - because two runs at one source measured the same code, and whatever separates them is
+the measurement moving rather than a regression. This repository has one such pair: app.js measured
+360 of 525 ranges in one run and 360 of 526 in the next, with the page's scripts identical between
+the two commits, the same Chrome and the same playwright. A measure with no same-source pair gets a
+tolerance of zero and says so, and a tolerance only widens when a further run at the same source
+measures a wider gap.
+
 The gap count is ranges, not files short: a file-count floor cannot move until a whole file is
 complete, and a file that gained ranges and then lost them would leave the count unchanged and the
 regression unseen.
@@ -37,10 +46,14 @@ be held to our standard - qrcode.js alone is 295 ranges, and a gate that refuses
 vendor's completeness, not ours - but the figure stays in the output so a vendored file that stops
 being used is still visible.
 """
+import hashlib
 import json
 import os
 import pathlib
+import subprocess
 import sys
+
+MEASURES = ("blocks", "uncovered_ranges")
 
 # The record the counts are held to, overridable so the gate's own tests can hand it a floor.
 FLOOR = pathlib.Path(
@@ -114,26 +127,88 @@ def counter_artifacts(ranges):
 
 
 def load_floor():
-    """The fewest blocks and uncovered ranges recorded, or None when the record is not there."""
+    """The recorded floor, tolerance and source of each measure, or None when the record is absent."""
     if not FLOOR.exists():
         return None
     data = json.loads(FLOOR.read_text())
-    floor = data.get("floor") or {}
-    blocks, ranges = floor.get("blocks"), floor.get("uncovered_ranges")
-    if not isinstance(blocks, int) or not isinstance(ranges, int):
+    measures = data.get("measures")
+    if not isinstance(measures, dict):
         return None
-    return {"blocks": blocks, "uncovered_ranges": ranges}
+    for name in MEASURES:
+        entry = measures.get(name)
+        if not isinstance(entry, dict) or not isinstance(entry.get("floor"), int):
+            return None
+    return data
 
 
-def write_floor(blocks, ranges, was):
-    """Lower each record to this run's count, keeping the file's own account of what it is."""
-    data = json.loads(FLOOR.read_text())
-    data["floor"] = {"blocks": blocks, "uncovered_ranges": ranges}
-    data["recorded"] = (
-        f"{was['blocks']} block(s) and {was['uncovered_ranges']} uncovered range(s) until a run measured "
-        f"{blocks} and {ranges}; both may only fall"
-    )
-    FLOOR.write_text(json.dumps(data, indent=2) + "\n")
+def repo_path(name):
+    """The repository path a report names, or None when it is not a file here.
+
+    A report names its files as a URL the browser asked for (`/app.js?v=0.2.5`) or as the page's own
+    path (`/web/app.js`); both reduce to a path in this tree.
+    """
+    path = name.split("#")[0].split("?")[0]
+    path = path.split("://")[-1]
+    if "://" in name:
+        path = path.split("/", 1)[-1] if "/" in path else path
+    path = path.lstrip("/")
+    return path or None
+
+
+def source_of(names):
+    """A hash of the files this run measured, so two runs can be known to have measured one source."""
+    override = os.environ.get("BROWSER_COVERAGE_SOURCE")
+    if override:
+        return override
+    pairs = []
+    for name in sorted(set(names)):
+        path = repo_path(name)
+        if not path or not pathlib.Path(path).is_file():
+            continue
+        done = subprocess.run(["git", "hash-object", path], capture_output=True, text=True)
+        if done.returncode != 0:
+            continue
+        pairs.append(f"{path}:{done.stdout.strip()}")
+    if not pairs:
+        return None
+    return hashlib.sha256("\n".join(pairs).encode()).hexdigest()
+
+
+def held(entry, count, source, total_now):
+    """The floor, tolerance and pair a count is judged against.
+
+    The tolerance is the widest difference between two runs that measured the same source: when this
+    run's source is the one on record, its count joins the recorded counts and the spread between
+    them is the tolerance. A measure with no same-source pair gets zero, and says so.
+    """
+    floor = entry["floor"]
+    counts = list(entry.get("counts") or [])
+    seen = list(entry.get("totals") or [])
+    if source and entry.get("source") == source and len(counts) >= 2:
+        # The tolerance comes from the runs already recorded at this source, never from the run
+        # being judged: a run that widened it and then passed on it would excuse itself.
+        tolerance = max(counts) - min(counts)
+        pair = (
+            f"from {min(counts)} and {max(counts)} at source {source[:12]}, "
+            f"totals {min(seen)} and {max(seen)}"
+        )
+        return floor, tolerance, pair, sorted(set(counts + [count])), sorted(set(seen + [total_now])), source
+    if source and entry.get("source") == source:
+        return floor, 0, f"one run recorded at source {source[:12]}, so there is no pair to measure a gap between", sorted(set(counts + [count])), sorted(set(seen + [total_now])), source
+    return floor, 0, "no pair measured the same source, so nothing is allowed", [count], [total_now], source
+
+
+def write_floor(record, name, floor, counts, totals, source, pair):
+    """Write one measure's record: the floor may only fall, and the pair that set the tolerance."""
+    entry = record["measures"][name]
+    entry["floor"] = floor
+    entry["counts"] = counts
+    entry["totals"] = totals
+    entry["source"] = source
+    entry["pair"] = pair
+    entry["tolerance"] = (max(counts) - min(counts)) if len(counts) > 1 else 0
+    record["recorded"] = "each measure holds the fewest recorded, with the widest same-source gap as its tolerance"
+    FLOOR.write_text(json.dumps(record, indent=2) + "\n")
 
 
 def main(paths):
@@ -147,6 +222,7 @@ def main(paths):
     uncovered = 0
     discounted = 0
     reports_read = 0
+    measured = []
     for raw in paths:
         path = pathlib.Path(raw)
         if not path.exists():
@@ -178,6 +254,7 @@ def main(paths):
                 total -= credited
                 discounted += credited
             short = total - covered
+            measured.append(name_of(entry))
             total_ranges += total
             uncovered += short
             print(
@@ -197,58 +274,81 @@ def main(paths):
             f"range(s) of {total_ranges} across {total_files} file(s)"
         )
 
-    floor = load_floor()
-    if floor is None:
+    judged = {}
+    record = load_floor()
+    if record is None:
         print(
             f"browser coverage gate: {FLOOR} is missing or names no floor; the floor is the best this "
             "repository has recorded, so there is nothing to hold the counts against"
         )
         failures += 1
     elif reports_read:
-        print(
-            f"browser coverage gate: floor {floor['blocks']} block(s) and "
-            f"{floor['uncovered_ranges']} uncovered range(s), this run {discounted} and {uncovered}"
-        )
+        source = source_of(measured)
         rose = []
-        if discounted > floor["blocks"]:
-            rose.append(f"{discounted - floor['blocks']} more block(s) than the floor of {floor['blocks']}")
-        if uncovered > floor["uncovered_ranges"]:
-            rose.append(
-                f"{uncovered - floor['uncovered_ranges']} more uncovered range(s) than the floor of "
-                f"{floor['uncovered_ranges']}"
+        written = []
+        judged = {}
+        for name, count, total_now in (
+            ("blocks", discounted, total_ranges),
+            ("uncovered_ranges", uncovered, total_ranges),
+        ):
+            floor, tolerance, pair, counts, totals, src = held(
+                record["measures"][name], count, source, total_now
             )
+            print(
+                f"browser coverage gate: {name} floor {floor}, tolerance {tolerance} ({pair}), "
+                f"this run {count}"
+            )
+            if count > floor + tolerance:
+                rose.append(
+                    f"{name} is {count - floor - tolerance} over the floor of {floor} plus a tolerance of "
+                    f"{tolerance}"
+                )
+            judged[name] = (floor, tolerance)
+            written.append((name, min(floor, count), counts, totals, src, pair))
         if rose:
             print("browser coverage gate: " + "; ".join(rose) + "; both counts may only fall")
             failures += 1
-        elif failures == 0 and (discounted < floor["blocks"] or uncovered < floor["uncovered_ranges"]):
-            write_floor(discounted, uncovered, floor)
-            print(
-                f"browser coverage gate: the floor falls from {floor['blocks']} block(s) and "
-                f"{floor['uncovered_ranges']} uncovered range(s) to {discounted} and {uncovered}, "
-                f"written to {FLOOR}"
-            )
-            floor = {"blocks": discounted, "uncovered_ranges": uncovered}
         elif failures:
             print(
-                f"browser coverage gate: {discounted} block(s) and {uncovered} uncovered range(s) are "
-                "under the floor, but this run failed on the lines above, so it is not the run that "
-                "moves the record"
+                "browser coverage gate: the counts are inside their floors and tolerances, but this run "
+                "failed on the lines above, so it is not the run that moves the record"
+            )
+        else:
+            for name, floor, counts, totals, src, pair in written:
+                write_floor(record, name, floor, counts, totals, src, pair)
+            print(
+                "browser coverage gate: the record is written - "
+                + ", ".join(
+                    f"{name} floor {record['measures'][name]['floor']} with a tolerance of "
+                    f"{record['measures'][name]['tolerance']}"
+                    for name in MEASURES
+                )
             )
 
     if failures:
-        held = (
-            "no floor recorded"
-            if floor is None
-            else f"a floor of {floor['blocks']} block(s) and {floor['uncovered_ranges']} uncovered range(s)"
+        if record is None:
+            held_text = "no floor recorded"
+        elif reports_read:
+            held_text = ", ".join(
+                f"{name} floor {floor} plus a tolerance of {tolerance}"
+                for name, (floor, tolerance) in judged.items()
+            )
+        else:
+            held_text = ", ".join(
+                f"{name} floor {record['measures'][name]['floor']} plus a tolerance of "
+                f"{record['measures'][name].get('tolerance', 0)}"
+                for name in MEASURES
+            )
+        print(
+            f"browser coverage gate: {failures} failure(s) above, with {discounted} block(s) and "
+            f"{uncovered} uncovered range(s) against {held_text}"
         )
-        print(f"browser coverage gate: {failures} failure(s) above, with {uncovered} uncovered range(s) against {held}")
         return 1
     print(
         f"browser coverage gate: {total_files} files, {discounted} block(s) V8 counted at zero and "
-        f"{uncovered} uncovered range(s), inside the floor of {floor['blocks']} and {floor['uncovered_ranges']}"
+        f"{uncovered} uncovered range(s), inside the floors and tolerances above"
     )
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

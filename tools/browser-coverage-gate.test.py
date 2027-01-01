@@ -6,8 +6,9 @@ That discount must not swallow a real gap, so both directions are tested - the a
 discounted, and a block with any uncovered range inside it still fails. Vendor code stays out of
 the gated figure either way.
 
-The two floors are tested as floors: a run at either passes, one more of either fails with both
-pairs printed, a run under one lowers that number in the file, and a failed run moves nothing.
+The floors and their tolerances are tested as floors: a run at floor plus tolerance passes, one
+more fails with the count named, a tolerance is only read from a run that measured the same source,
+a wider same-source gap widens it, and a failed run moves nothing.
 """
 import json
 import os
@@ -34,15 +35,23 @@ def entry(url, ranges):
     return {"url": url, "functions": [{"functionName": "f", "ranges": ranges}]}
 
 
-def run(data, cwd, blocks=0, uncovered=0, floor_file=True):
+def run(data, cwd, blocks=0, uncovered=0, tol_blocks=0, tol_uncovered=0, source="s1", rec_source=None,
+        floor_file=True):
+    """Run the gate with a record whose counts encode the tolerance it was derived from."""
     path = pathlib.Path(cwd) / "coverage-browser.json"
     if data is not None:
         path.write_text(json.dumps(data))
     floor_path = pathlib.Path(cwd) / "floor.json"
     if floor_file:
-        floor_path.write_text(json.dumps({"floor": {"blocks": blocks, "uncovered_ranges": uncovered},
+        def measure(floor, tol):
+            counts = [floor] if not tol else [floor, floor + tol]
+            return {"floor": floor, "tolerance": tol, "counts": counts, "totals": [1] * len(counts),
+                    "source": rec_source,
+                    "pair": "a case" if tol else "no pair measured the same source, so nothing is allowed"}
+        floor_path.write_text(json.dumps({"measures": {"blocks": measure(blocks, tol_blocks),
+                                                       "uncovered_ranges": measure(uncovered, tol_uncovered)},
                                           "about": "a case", "rule": "a case"}))
-    env = dict(os.environ, BROWSER_COVERAGE_FLOOR=str(floor_path))
+    env = dict(os.environ, BROWSER_COVERAGE_FLOOR=str(floor_path), BROWSER_COVERAGE_SOURCE=source)
     done = subprocess.run([sys.executable, str(GATE), str(path)], cwd=cwd, capture_output=True, text=True, env=env)
     return done.returncode, done.stdout + done.stderr, floor_path
 
@@ -69,7 +78,7 @@ def a_zero_block_whose_children_all_ran_is_discounted():
         assert code == 0, out
         assert "app.js 2/2" in out, out
         assert "1 block(s) V8 counted at zero" in out, out
-        assert "floor 1 block(s) and 0 uncovered range(s), this run 1 and 0" in out, out
+        assert "blocks floor 1, tolerance 0" in out, out
 
 
 def a_zero_block_with_an_uncovered_child_still_fails():
@@ -85,7 +94,7 @@ def a_zero_block_with_an_uncovered_child_still_fails():
         )
         code, out, _ = run(data, tmp)
         assert code != 0, out
-        assert "1 more uncovered range(s) than the floor of 0" in out, out
+        assert "uncovered_ranges is 1 over the floor of 0 plus a tolerance of 0" in out, out
 
 
 def a_leaf_range_nothing_reached_still_fails():
@@ -124,75 +133,73 @@ def a_report_without_ranges_falls_back_to_its_counts():
         assert "app.js 2/3, 1 uncovered" in out, out
 
 
-# A run at both floors passes, and prints the pair it holds and the pair it measured.
-def a_run_at_both_floors_passes():
+# A run one over the floor passes inside a tolerance of one, and the pair that set the tolerance is
+# printed beside it rather than the number alone.
+def a_run_inside_the_tolerance_passes_and_prints_its_pair():
     with tempfile.TemporaryDirectory() as tmp:
-        data = report(
-            [{"url": URL, "covered": 2, "total": 4}],
-            [entry(URL, [
-                {"startOffset": 0, "endOffset": 200, "count": 1},
-                {"startOffset": 10, "endOffset": 90, "count": 0},
-                {"startOffset": 20, "endOffset": 50, "count": 4},
-                {"startOffset": 55, "endOffset": 88, "count": 2},
-            ])],
-        )
-        code, out, floor_path = run(data, tmp, blocks=1, uncovered=1)
+        data = report([{"url": URL, "covered": 1, "total": 4}])
+        code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, rec_source="s1")
         assert code == 0, out
-        assert "floor 1 block(s) and 1 uncovered range(s), this run 1 and 1" in out, out
-        written = json.loads(floor_path.read_text())
-        assert written["floor"] == {"blocks": 1, "uncovered_ranges": 1}, "a run at the floor moved the record"
+        assert "uncovered_ranges floor 2, tolerance 1 (from 2 and 3 at source s1" in out, out
+        assert "this run 3" in out, out
+        assert json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]["tolerance"] == 1, \
+            "a run inside the tolerance moved it"
 
 
-# The two counts are held separately: one more block fails even with no new uncovered range, and
-# the line says which count rose.
-def one_more_block_fails_on_its_own():
+# One more than floor plus tolerance fails, and the line names the count and the pair it broke.
+def one_more_than_floor_plus_tolerance_fails():
     with tempfile.TemporaryDirectory() as tmp:
-        data = report(
-            [{"url": URL, "covered": 2, "total": 4}],
-            [entry(URL, [
-                {"startOffset": 0, "endOffset": 200, "count": 1},
-                {"startOffset": 10, "endOffset": 90, "count": 0},
-                {"startOffset": 20, "endOffset": 50, "count": 4},
-                {"startOffset": 55, "endOffset": 88, "count": 2},
-            ])],
-        )
-        code, out, floor_path = run(data, tmp, blocks=0, uncovered=2)
+        data = report([{"url": URL, "covered": 0, "total": 4}])
+        code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, rec_source="s1")
         assert code == 1, out
-        assert "1 more block(s) than the floor of 0" in out, out
-        assert "uncovered range(s) than the floor" not in out, out
-        assert json.loads(floor_path.read_text())["floor"]["blocks"] == 0, "a failing run moved the record"
+        assert "uncovered_ranges is 1 over the floor of 2 plus a tolerance of 1" in out, out
+        assert json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]["floor"] == 2, \
+            "a failing run moved the record"
 
 
-# One more uncovered range fails on its own, and the block count is not blamed for it.
-def one_more_uncovered_range_fails_on_its_own():
+# A run that measured a different source gets no tolerance at all, and says so: a difference across
+# sources is a code change, never measurement noise.
+def a_different_source_gets_no_tolerance():
     with tempfile.TemporaryDirectory() as tmp:
-        data = report([{"url": URL, "covered": 2, "total": 4}])
-        code, out, _ = run(data, tmp, blocks=0, uncovered=1)
+        data = report([{"url": URL, "covered": 1, "total": 4}])
+        code, out, _ = run(data, tmp, uncovered=2, tol_uncovered=1, source="s2", rec_source="s1")
         assert code == 1, out
-        assert "1 more uncovered range(s) than the floor of 1" in out, out
-        assert "more block(s)" not in out, out
+        assert "no pair measured the same source, so nothing is allowed" in out, out
+        assert "uncovered_ranges is 1 over the floor of 2 plus a tolerance of 0" in out, out
 
 
-# Fewer of both lowers both, and the gate writes the numbers itself.
-def a_run_under_both_floors_lowers_both():
+# A new low at the same source lowers the floor and widens the spread the tolerance is read from,
+# because both numbers are runs rather than choices.
+def a_new_low_lowers_the_floor_and_widens_the_spread():
     with tempfile.TemporaryDirectory() as tmp:
         data = report([{"url": URL, "covered": 3, "total": 4}])
-        code, out, floor_path = run(data, tmp, blocks=4, uncovered=9)
+        code, out, floor_path = run(data, tmp, uncovered=2, tol_uncovered=1, rec_source="s1")
         assert code == 0, out
-        assert "the floor falls from 4 block(s) and 9 uncovered range(s) to 0 and 1" in out, out
-        written = json.loads(floor_path.read_text())
-        assert written["floor"] == {"blocks": 0, "uncovered_ranges": 1}, written
-        assert written["about"] == "a case", "the file's own account of itself was lost"
+        written = json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]
+        assert written["floor"] == 1, written
+        assert written["tolerance"] == 2, written
+        assert written["counts"] == [1, 2, 3], written
 
 
-# A run that failed on another line moves nothing, even with fewer of both.
+# A run that failed on another line moves nothing, even with a lower count.
 def a_failed_run_does_not_lower_the_floor():
     with tempfile.TemporaryDirectory() as tmp:
         code, out, floor_path = run(None, tmp, blocks=6, uncovered=198)
         assert code == 1, out
         assert "is missing" in out, out
-        assert json.loads(floor_path.read_text())["floor"] == {"blocks": 6, "uncovered_ranges": 198}, \
+        written = json.loads(floor_path.read_text())["measures"]
+        assert written["uncovered_ranges"]["floor"] == 198 and written["blocks"]["floor"] == 6, \
             "a failed run moved the record"
+
+
+# A lower count lowers the floor, and the gate writes it.
+def a_lower_count_lowers_the_floor():
+    with tempfile.TemporaryDirectory() as tmp:
+        data = report([{"url": URL, "covered": 4, "total": 5}])
+        code, out, floor_path = run(data, tmp, uncovered=9)
+        assert code == 0, out
+        assert "the record is written - blocks floor 0 with a tolerance of 0, uncovered_ranges floor 1" in out, out
+        assert json.loads(floor_path.read_text())["measures"]["uncovered_ranges"]["floor"] == 1
 
 
 # A floor that is not there is a failure, not a free pass.
@@ -209,11 +216,12 @@ check("a zero block with an uncovered child still fails", a_zero_block_with_an_u
 check("a leaf range nothing reached still fails", a_leaf_range_nothing_reached_still_fails)
 check("vendor stays out of the gated figure", vendor_stays_out_of_the_gated_figure)
 check("a report without ranges falls back to its counts", a_report_without_ranges_falls_back_to_its_counts)
-check("a run at both floors passes", a_run_at_both_floors_passes)
-check("one more block fails on its own", one_more_block_fails_on_its_own)
-check("one more uncovered range fails on its own", one_more_uncovered_range_fails_on_its_own)
-check("a run under both floors lowers both", a_run_under_both_floors_lowers_both)
+check("a run inside the tolerance passes and prints its pair", a_run_inside_the_tolerance_passes_and_prints_its_pair)
+check("one more than floor plus tolerance fails", one_more_than_floor_plus_tolerance_fails)
+check("a different source gets no tolerance", a_different_source_gets_no_tolerance)
+check("a new low lowers the floor and widens the spread", a_new_low_lowers_the_floor_and_widens_the_spread)
 check("a failed run does not lower the floor", a_failed_run_does_not_lower_the_floor)
+check("a lower count lowers the floor", a_lower_count_lowers_the_floor)
 check("a missing floor fails", a_missing_floor_fails)
 
 print(f"browser-coverage-gate: {checks} checks passed")

@@ -1,9 +1,34 @@
 {
-  "about": "The fewest browser-coverage findings of each kind this repository has ever recorded, and the numbers tools/browser-coverage-gate.py holds every run to. Two counts, because they mean different things: `blocks` is how many blocks V8 counted at zero while every range inside them ran, which is the measurement's own artifact rather than unreached code, and `uncovered_ranges` is how many ranges inside the files we wrote no pass covered. Irvan, 31 December 2026: a gate holds the best a repository has recorded and may only rise, so these are records of the best, not thresholds set by hand.",
-  "rule": "Both counts may only fall, each on its own. A run with more of either than its number fails and prints both pairs, so a run that fixed a block and opened a gap cannot look like nothing moved. A run under either lowers that number, and the gate writes it, so the record moves with the run that earned it. Neither is ever raised, and nothing but a run's own measurement writes them.",
-  "floor": {
-    "blocks": 6,
-    "uncovered_ranges": 198
+  "about": "The fewest browser-coverage findings of each kind this repository has ever recorded, with the tolerance each is judged against and the pair of runs that set it. Two measures, because they mean different things: `blocks` is how many blocks V8 counted at zero while every range inside them ran, which is the measurement's own artifact rather than unreached code, and `uncovered_ranges` is how many ranges inside the files we wrote no pass covered. Irvan, 31 December 2026: a gate holds the best a repository has recorded and may only rise.",
+  "rule": "Each measure may only fall, and each is judged at its floor plus its tolerance. The tolerance is derived, never picked: it is the widest difference between two runs that measured the same source - the same blob hashes of the files the run measured - because two runs at one source measured the same code and whatever separates them is the measurement moving. A measure with no same-source pair gets a tolerance of zero and the run says so. A tolerance only widens when a further run at the same source measures a wider gap; a difference across different sources is a code change and is never absorbed into it.",
+  "measures": {
+    "blocks": {
+      "floor": 6,
+      "tolerance": 0,
+      "counts": [
+        6
+      ],
+      "totals": [
+        651,
+        652
+      ],
+      "source": "4da49700a581381256195c2ca0dfafe8a9430c5e8e83bb39468fce314e046e29",
+      "pair": "one run recorded at source 4da49700a581, so there is no pair to measure a gap between"
+    },
+    "uncovered_ranges": {
+      "floor": 198,
+      "tolerance": 1,
+      "counts": [
+        198,
+        199
+      ],
+      "totals": [
+        651,
+        652
+      ],
+      "source": "4da49700a581381256195c2ca0dfafe8a9430c5e8e83bb39468fce314e046e29",
+      "pair": "from 198 and 199 at source 4da49700a581, totals 651 and 652"
+    }
   },
-  "recorded": "6 block(s) and 198 uncovered range(s) of 651 at the commit that made the counts a floor; every run since compares against them"
+  "recorded": "each measure holds the fewest recorded, with the widest same-source gap as its tolerance"
 }
