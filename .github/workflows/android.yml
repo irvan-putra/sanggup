@@ -4,10 +4,17 @@ on:
     branches: [main]
     paths: ['android/**', 'app.js', 'data.js', 'index.html', 'styles.css', '.github/workflows/android.yml']
   workflow_dispatch:
+    # "bundle" builds the Robolectric bundle from what the resolver fetches and writes nothing
+    # outside the run (sanggup#38); anything else runs the normal build.
+    inputs:
+      target:
+        description: 'bundle, or all'
+        default: 'all'
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event.inputs.target != 'bundle'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -101,3 +108,46 @@ jobs:
         with:
           name: sanggup-emulator-evidence
           path: emu-out/
+
+  bundle:
+    # sanggup#38: the framework jars Robolectric runs against, built from what the resolver itself
+    # fetched, so no version is written down by hand. Manual, because it is the one step that needs
+    # the network: it runs the tests once with the mirror reachable and copies every Robolectric
+    # artifact the resolver cached into a bundle. It writes nothing outside the run; publishing that
+    # bundle as an asset is a separate decision.
+    #
+    # It still asks Maven for something, so a 429 there is possible. That is acceptable only because
+    # it runs when someone refreshes the bundle, never on a push - it is not a dependency-free path.
+    if: github.event.inputs.target == 'bundle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Run the tests once, so the resolver fetches what it needs
+        working-directory: android
+        run: gradle --no-daemon testDebugUnitTest
+      - name: Build the bundle from what the resolver fetched
+        working-directory: android
+        run: python3 tools/bundle_robolectric.py --out build/robolectric-bundle
+      - name: Say what the bundle holds, and how big it is
+        working-directory: android
+        run: |
+          ls -la build/robolectric-bundle
+          echo "--- framework jar:"
+          ls build/robolectric-bundle | grep '^android-all' || { echo "no android-all jar in the bundle" >&2; exit 1; }
+          echo "--- total:"
+          du -sh build/robolectric-bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robolectric-bundle
+          path: android/build/robolectric-bundle
+          retention-days: 7
