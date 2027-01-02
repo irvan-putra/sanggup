@@ -32,9 +32,15 @@ jobs:
         with:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-m2-v1
+      - name: Fetch the Robolectric Android runtime
+        # Its own step (sanggup#38): the framework jar used to be downloaded at test time, so a
+        # failed download read as every test failing before an assertion ran. It is fetched here,
+        # by name, and the tests then run against the copy with nothing to download.
+        working-directory: android
+        run: gradle --no-daemon :app:bundleRobolectric
       - name: Unit tests and debug APK
         working-directory: android
-        run: gradle --no-daemon testDebugUnitTest assembleDebug
+        run: gradle --no-daemon -ProbolectricBundleDir=app/build/robolectric-bundle testDebugUnitTest assembleDebug
       - name: Keep the unit test report
         # always(): a failing test is the one whose report matters, and an upload
         # that only runs when everything passed keeps nothing on the run that

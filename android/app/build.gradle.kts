@@ -71,6 +71,24 @@ android {
     }
 }
 
+// sanggup#38: the Android framework jar the Robolectric tests run against, resolved by a task of its
+// own. A download that fails then fails this one named step, instead of every test failing at once
+// with an IOException from inside Robolectric. The version is the one Robolectric 4.14.1 asks for at
+// targetSdk 34, and the tests read the directory through -ProbolectricBundleDir.
+val robolectricRuntime by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
+dependencies {
+    robolectricRuntime("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+}
+
+val bundleRobolectric = tasks.register<Copy>("bundleRobolectric") {
+    from(robolectricRuntime)
+    into(layout.buildDirectory.dir("robolectric-bundle"))
+}
+
 // The learning paths are the repo's own web app, bundled so everything works offline.
 val copyWeb = tasks.register<Copy>("copyWeb") {
     from(rootProject.projectDir.parentFile) {
