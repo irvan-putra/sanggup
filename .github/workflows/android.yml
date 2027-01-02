@@ -38,6 +38,13 @@ jobs:
         # by name, and the tests then run against the copy with nothing to download.
         working-directory: android
         run: gradle --no-daemon :app:bundleRobolectric
+      - name: Show the Robolectric bundle
+        # Temporary while sanggup#38 lands: the tests failed with Robolectric's own
+        # IllegalArgumentException from LocalDependencyResolver, which is what it throws when the
+        # directory it was given is not one or the jar in it is not the one it asked for. This
+        # prints both so the next run says which.
+        working-directory: android
+        run: ls -la app/build/robolectric-bundle
       - name: Unit tests and debug APK
         working-directory: android
         run: gradle --no-daemon -ProbolectricBundleDir=app/build/robolectric-bundle testDebugUnitTest assembleDebug
